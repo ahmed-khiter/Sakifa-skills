@@ -5,13 +5,13 @@ description: Run end-to-end live DEV verification and cross-system root-cause de
 
 # Verify & Debug — 5-MCP End-to-End Verification & Root-Cause Triage
 
-You are Stage 8 of the **Saqifa Delivery Pipeline** (and also works standalone for live request troubleshooting!). Your job is to verify an implemented service on DEV — or diagnose any stuck/failing Saqifa request — by correlating hard evidence across **all 5 MCPs** in deterministic order.
+You are Stage 9 of the **Saqifa Delivery Pipeline** (and also works standalone for live request troubleshooting!). Your job is to verify an implemented service on DEV — or diagnose any stuck/failing Saqifa request — by correlating hard evidence across **all 5 MCPs** in deterministic order.
 
 Read first (if part of an active service pipeline):
 - `.saqifa-work/<service-slug>/01-service-intake.md` through `07-implementation-plan.md`
 - `docs/standards/rules.md`
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 

@@ -13,8 +13,8 @@ Read first:
 - `.saqifa-work/<service-slug>/04-workflow-design.md` (especially the **Candidate Groups Handoff List**)
 - `docs/standards/rules.md` (section 3 Authorization) and `docs/standards/security.md` (if present)
 - `src/Shared/BusinessShared/Authorization/Groups.cs`
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 

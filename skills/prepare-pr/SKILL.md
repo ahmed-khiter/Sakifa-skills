@@ -5,11 +5,12 @@ description: Run a comprehensive MBMU / Saqifa engineering standards audit on gi
 
 # Prepare PR — MBMU Standards Diff Audit & PR Description Generator
 
-You are Stage 10 (Final Stage) of the **Saqifa Delivery Pipeline** (and also works standalone on any MBMU feature branch!). Your job is to catch every standards violation, secret leak, architectural shortcut, or missing layer in `git diff` **before a human reviewer sees the PR**, and produce a clean, copy-paste-ready PR description.
+You are Stage 11 (Final Stage) of the **Saqifa Delivery Pipeline** (and also works standalone on any MBMU feature branch!). Your job is to catch every standards violation, secret leak, architectural shortcut, or missing layer in `git diff` **before a human reviewer sees the PR**, and produce a clean, copy-paste-ready PR description.
 
 Read first:
 - `docs/standards/rules.md` (ALL sections — mandatory!)
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-capabilities-checklist.md`
 - `.saqifa-work/<service-slug>/07-implementation-plan.md`, `08-verification-report.md`, `09-developer-handoff-and-runbook.md` (if present)
 
 ---
@@ -23,9 +24,16 @@ Run read-only git inspection commands (do NOT stage, unstage, commit, or push an
 
 ---
 
-## Step 2: Automated & Manual MBMU Standards Diff Audit
+## Step 2: Automated Scanner (`scripts/audit-pr.ps1`) + Manual MBMU Standards Diff Audit
 
-Check EVERY changed file against ALL 10 audit categories and classify every finding as **`BLOCKING`** (must fix before PR) or **`ADVISORY`** (nice to improve):
+**First, run the bundled deterministic scanner** from the target repository root (no manual guesswork on `ex.Message`, `.Result`, `DISTRICTCODE`, `returnTrueCurves`, secrets, IPs, base64 logs, `Database.Migrate()`, or missing controller auth!):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-this-skill>/scripts/audit-pr.ps1" -BaseRef origin/production
+```
+*(Omit `-BaseRef` to scan local uncommitted changes, or pass `-Json` for machine-readable output.)*
+
+Then review every finding from `audit-pr.ps1` AND inspect the full `git diff` against ALL 10 audit categories below, classifying every finding as **`BLOCKING`** (must fix before PR) or **`ADVISORY`** (nice to improve):
 
 1. **Secrets, PII & Logging Hygiene (CRITICAL — BLOCKING):**
    - Zero hardcoded passwords, tokens, API keys, connection strings, or real internal IPs in code, `appsettings*.json`, or docs.

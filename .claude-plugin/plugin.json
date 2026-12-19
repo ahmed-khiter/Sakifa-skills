@@ -1,7 +1,7 @@
 {
   "name": "saqifa-skills",
-  "version": "1.0.0",
-  "description": "End-to-end MBMU / Saqifa service delivery skills plugin: 10 chained slash commands covering intake, Matt Pocock-style SRS grilling, DB, Camunda 7 BPMN, Keycloak IAM, ArcGIS GIS, phased implementation planning, live 5-MCP verification, developer/Arabic user guides, and MBMU PR auditing.",
+  "version": "1.1.0",
+  "description": "End-to-end MBMU / Saqifa service delivery skills plugin: 12 slash commands (11-step greenfield pipeline from SRS grilling & gated implementation to PR audit + daily enhance-service workflow) with 5-MCP integration.",
   "author": {
     "name": "Ahmed Khaled Atyia"
   },

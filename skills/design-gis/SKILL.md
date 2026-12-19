@@ -15,14 +15,14 @@ Read first:
 - `.saqifa-work/<service-slug>/03-database-design.md`
 - `docs/standards/rules.md` (section 3 GIS Backend Rules & section 4 GIS Components)
 - `docs/standards/gis.md` (if present in repo)
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 
 ## Step 1: Live DEV ArcGIS Inspection (Strictly Read-Only)
 
-Use the GIS MCP (`arcgis_*` or `gis_*` — see `../../references/mcp-tool-map.md`):
+Use the GIS MCP (`arcgis_*` or `gis_*` — see `references/mcp-tool-map.md`):
 1. Check health/connection (`arcgis_server_info` on npm, or `gis_connection` / `gis_health` on NuGet).
 2. Browse service catalog (`gis_catalog` / `arcgis_list_services` / `gis_list_services`) to locate every MapServer / FeatureServer referenced in the SRS or sibling `appsettings.json`.
 3. For EVERY target layer, inspect live metadata:

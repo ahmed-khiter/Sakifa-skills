@@ -1,11 +1,12 @@
 # `saqifa-skills`
 
-> **An installable, Matt Pocock-style AI skills plugin for end-to-end municipal / enterprise service delivery — chaining 10 slash commands from BA handoff (`User Story + SRS + GIS Layers + Camunda Draft`) all the way to live 5-MCP verification, Developer/Arabic User Guides, and an audited Pull Request.**
+> **An installable, Matt Pocock-style AI skills plugin for end-to-end MBMU / Saqifa service delivery — 12 skills covering BOTH a chained 11-step new-service pipeline (`BA Handoff -> SRS Grilling -> DB/BPMN/IAM/GIS Blueprints -> Gated Implementation -> 5-MCP Verification -> Dev/Arabic User Guides -> Automated PR Audit`) AND a daily existing-service enhancement / bug-fix workflow.**
 >
-> **حزمة مهارات احترافية قابلة للتثبيت بأسلوب Matt Pocock** تقود المطوّر والوكيل الذكي خطوة بخطوة من لحظة استلام متطلبات الـ Business Analyst (`User Story + SRS + GIS Layers + Camunda`) حتى فتح الـ Pull Request، مع ربط مباشر بـ **5 خوادم MCP** (Camunda، Keycloak، ArcGIS، SQL Server، Elasticsearch) وتطبيق صارم لمعايير هندسة منصة سقيفة (MBMU).
+> **حزمة مهارات احترافية قابلة للتثبيت بأسلوب Matt Pocock** تقود المطوّر والوكيل الذكي خطوة بخطوة — سواءً عند بناء **خدمة جديدة بالكامل** من متطلبات الـ BA (`User Story + SRS + GIS Layers + Camunda`) حتى فتح الـ Pull Request، أو في **الشغل اليومي لتعديل خدمة قائمة وإصلاح الأخطاء** — مع ربط مباشر بـ **5 خوادم MCP** وفحص حتمي آلي للـ PR وتطبيق صارم لمعايير هندسة منصة سقيفة (MBMU).
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Skills: 10 Chained](https://img.shields.io/badge/Skills-10%20Chained-brightgreen.svg)
+![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational.svg)
+![Skills: 12](https://img.shields.io/badge/Skills-12%20(11%20Pipeline%20%2B%20Daily%20Enhance)-brightgreen.svg)
 ![MCP Servers: 5](https://img.shields.io/badge/MCP%20Servers-5%20(npm%20%26%20NuGet)-orange.svg)
 ![Compatible](https://img.shields.io/badge/Works%20With-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Codex-purple.svg)
 
@@ -13,13 +14,14 @@
 
 ## لماذا `saqifa-skills`؟ | Why This Exists
 
-عند استلام خدمة جديدة من الـ Business Analyst، يقضي المطوّر أياماً في قراءة الـ SRS المتفرّق، اكتشاف أسئلة غامضة متأخراً أثناء الكود، مطابقة طبقات الـ GIS يدوياً، رسم الـ ERD والـ BPMN وهيكل مجموعات Keycloak، ثم كتابة الـ Handoff ودليل المستخدم ومراجعة الـ PR.
+عند استلام خدمة جديدة أو تذكرة تطوير يومية، يقضي المطوّر وقتاً طويلاً في قراءة الـ SRS المتفرّق، اكتشاف أسئلة غامضة متأخراً أثناء الكود، مطابقة طبقات الـ GIS يدوياً، رسم الـ ERD والـ BPMN وهيكل مجموعات Keycloak، ثم كتابة الـ Handoff ودليل المستخدم ومراجعة الـ PR.
 
-**`saqifa-skills` تحوّل هذه الرحلة إلى 10 مهارات متسلسلة كل مهارة فيها:**
+**`saqifa-skills` تحوّل هذا كله إلى مهارات متسلسلة ذاتية الاكتفاء — كل مهارة فيها:**
 1. **تقرأ مخرجات المهارة السابقة** تلقائياً من `.saqifa-work/<service-slug>/`.
-2. **تتصل حياً ببيئة DEV** عبر الـ 5 MCPs لاكتشاف الأخطاء والفجوات قبل كتابة سطر كود واحد.
-3. **تشيل العبء الثقيل عن المطوّر** وتنتج ملف Blueprint منظّم مع رسومات `Mermaid` + ملخص تنفيذي قصير.
+2. **تتصل حياً ببيئة DEV** عبر الـ 5 MCPs لاكتشاف الفجوات والتعارضات قبل كتابة سطر كود واحد.
+3. **تشيل العبء الثقيل عن المطوّر** وتنتج ملفات Blueprint منظّمة بمخططات `Mermaid` + ملخص تنفيذي قصير.
 4. **تنتهي بتسليم صريح (`Next Skill Handoff`)** يخبر المطوّر بالأمر التالي مباشرةً.
+5. **محمولة 100%:** كل مهارة تضم نسخها المرجعية داخل مجلدها (`skills/<name>/references/`) فتعمل بدون أي روابط مكسورة سواء ثبّتها عبر Claude Code Marketplace أو `npx skills add` أو Antigravity.
 
 ---
 
@@ -32,7 +34,7 @@
 /plugin install saqifa-skills@saqifa-skills
 ```
 
-بعد التثبيت، اكتب `/` داخل Claude Code لتظهر لك كل المهارات العشر مباشرةً (`/saqifa-skills:start-service`, `/saqifa-skills:grill-srs`, ...).
+*(ملاحظة: اسم مستودع GitHub هو `Sakifa-skills` بينما اسم الـ Plugin والـ Slash Commands هو `saqifa-skills`.)*
 
 ### 2. Cross-Agent CLI (`npx skills add`) *(Claude Code, Cursor, Codex, Windsurf, Antigravity)*
 
@@ -47,11 +49,13 @@ npx skills add ahmed-khiter/Sakifa-skills
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-local.ps1 -Target all -RepoPath "D:\path\to\MBMU_System" -Force
 ```
 
-> **لـ Antigravity فقط:** استخدم `-Target antigravity` (ينسخ الإضافة إلى `%USERPROFILE%\.gemini\config\plugins\saqifa-skills`).
+> **لـ Antigravity فقط:** استخدم `-Target antigravity` (ينسخ الإضافة شاملاً `rules/AGENTS.md` و `mcp_config.json` إلى `%USERPROFILE%\.gemini\config\plugins\saqifa-skills`).
 
 ---
 
-## مسار التسليم المتسلسل | The 10-Step Chained Pipeline
+## مساران متكاملان | Two Complete Workflows
+
+### المسار الأول: بناء خدمة جديدة بالكامل (11-Step Chained Pipeline)
 
 ```mermaid
 flowchart TD
@@ -64,32 +68,48 @@ flowchart TD
     S5["5. /saqifa-skills:design-iam<br/>Keycloak Realm amana, Groups.cs & Auth Matrix<br/>-> 05-iam-design.md"]
     S6["6. /saqifa-skills:design-gis<br/>ArcGIS Live Layers, WKID 9357, DISTRICT_ID & Locks<br/>-> 06-gis-design.md"]
     S7["7. /saqifa-skills:plan-implementation<br/>Gated Full-Stack Delivery Plan & Test Strategy<br/>-> 07-implementation-plan.md"]
-    S8["8. /saqifa-skills:verify-and-debug<br/>Live 5-MCP E2E Verification & Root-Cause Triage<br/>-> 08-verification-report.md"]
-    S9["9. /saqifa-skills:handoff-and-guides<br/>Developer AGENTS.md + Runbook + Arabic User Guide<br/>-> 09-developer-handoff-and-runbook.md<br/>-> 10-user-guide-ar.md"]
-    S10["10. /saqifa-skills:prepare-pr<br/>MBMU Diff Audit & Ready-to-Paste PR Description<br/>-> 11-pr-audit-and-description.md"]
+    S8["8. /saqifa-skills:implement-phase<br/>Execute ONE Gated Phase + Tests + Build Proof<br/>-> Updates 07-implementation-plan.md"]
+    G8{"More Phases?"}
+    S9["9. /saqifa-skills:verify-and-debug<br/>Live 5-MCP E2E Verification & Root-Cause Triage<br/>-> 08-verification-report.md"]
+    S10["10. /saqifa-skills:handoff-and-guides<br/>Developer AGENTS.md + Runbook + Arabic User Guide<br/>-> 09-developer-handoff-and-runbook.md<br/>-> 10-user-guide-ar.md"]
+    S11["11. /saqifa-skills:prepare-pr<br/>Deterministic audit-pr.ps1 + MBMU PR Description<br/>-> 11-pr-audit-and-description.md"]
 
     BA --> S1 --> S2 --> G0
     G0 -- "Open Questions -> Send Brief to BA / GIS / Security" --> S2
     G0 -- "Decisions Locked" --> S3
-    S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> S9 --> S10
+    S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> G8
+    G8 -- "Next Phase (PR every 2-3 phases)" --> S8
+    G8 -- "All Phases Done" --> S9 --> S10 --> S11
+```
+
+### المسار الثاني: الشغل اليومي على خدمة قائمة أو إصلاح Bug (`/saqifa-skills:enhance-service`)
+
+```mermaid
+flowchart LR
+    T["Daily Ticket / Bug Fix<br/>Existing Service"] --> E["/saqifa-skills:enhance-service<br/>Read AGENTS.md + 5-MCP Baseline<br/>Characterization Tests + Minimal Fix"]
+    E --> V["/saqifa-skills:verify-and-debug<br/>Live 5-MCP Check (Optional)"]
+    V --> P["/saqifa-skills:prepare-pr<br/>audit-pr.ps1 + PR Description"]
+    E --> P
 ```
 
 ---
 
-## دليل المهارات العشر | Command Reference
+## دليل المهارات الـ 12 | Command Reference
 
 | # | الأمر (Slash Command) | الوظيفة الأساسية | الـ MCPs المستخدمة | ملف المخرج (`.saqifa-work/<slug>/`) |
 |---|---|---|---|---|
 | 1 | `/saqifa-skills:start-service` | استلام ملفات الـ BA، اختيار الخدمة المرجعية، فحص اتصال الـ 5 MCPs، التأكد من الفرع | All 5 (Preflight) | `01-service-intake.md` |
-| 2 | `/saqifa-skills:grill-srs` | مطابقة الـ SRS حياً مع DEV، استجواب صارم سؤالاً بسؤال بأسلوب `grill-me`، توليد خطاب استفسارات للـ BA/GIS/Security، وقفل سجل قرارات **Phase 0** | Camunda, Keycloak, ArcGIS, SQL | `02-ba-clarification-brief.md` + `02-phase-0-decision-log.md` |
+| 2 | `/saqifa-skills:grill-srs` | مطابقة الـ SRS حياً مع DEV، استجواب صارم سؤالاً بسؤال بأسلوب `grill-me`، توليد أسئلة للـ BA/GIS/Security، وقفل سجل قرارات **Phase 0** | Camunda, Keycloak, ArcGIS, SQL | `02-ba-clarification-brief.md` + `02-phase-0-decision-log.md` |
 | 3 | `/saqifa-skills:design-db` | رسم الـ ERD، تصميم كيانات EF Core والـ DTOs والهجرات المحمية (`Up` محمي + `Down` معلّق) مع فحص حي لـ SQL Server | SQL Server | `03-database-design.md` |
 | 4 | `/saqifa-skills:design-workflow` | تحويل مسودة الـ Business إلى BPMN مطابق لقواعد **HB 11** (`${decision == 2}`, `DecisionStatusEnum`, `formKey="details"`) + معاينة النشر | Camunda, Keycloak | `04-workflow-design.md` |
 | 5 | `/saqifa-skills:design-iam` | تصميم شجرة مجموعات Keycloak (`amana`)، ثوابت `Groups.cs`، ومصفوفة `[GroupAuthorize]` و `HasReadAccess`/`HasEditAccess` | Keycloak, Camunda | `05-iam-design.md` |
 | 6 | `/saqifa-skills:design-gis` | التحقق الحي من كل طبقة وحقل و Domain في ArcGIS، فرض `WKID 9357` و `DISTRICT_ID` و `returnTrueCurves: false` وقفل القطع وتكامل Angular | ArcGIS / GIS | `06-gis-design.md` |
-| 7 | `/saqifa-skills:plan-implementation` | دمج كل التصميمات السابقة في خطة تنفيذ مرحلية Full-Stack (DB → BusinessShared → API → Workflow/GIS/Jobs → Ocelot → Angular → Tests) | Optional read | `07-implementation-plan.md` |
-| 8 | `/saqifa-skills:verify-and-debug` | تحقق حي وتتبع أي طلب (شاملاً قلب رقم الطلب RTL) عبر الأنظمة الخمسة وتحديد السبب الجذري بالأدلة | All 5 MCPs | `08-verification-report.md` |
-| 9 | `/saqifa-skills:handoff-and-guides` | توليد دليل المطوّر (`AGENTS.md` + Runbook النشر) + **دليل مستخدم عربي احترافي** للموظفين | Camunda, Keycloak, ArcGIS | `09-developer-handoff-and-runbook.md` + `10-user-guide-ar.md` |
-| 10 | `/saqifa-skills:prepare-pr` | تدقيق شامل لـ `git diff` ضد قواعد MBMU (الأمان، `ex.Message`، المعاملات، GIS، اكتمال الطبقات، الاختبارات) وتوليد وصف PR جاهز | Git diff | `11-pr-audit-and-description.md` |
+| 7 | `/saqifa-skills:plan-implementation` | دمج التصميمات في خطة تنفيذ مرحلية Full-Stack شاملة PDF/Payments/Integrations/`AmanaServiceRecords`/Ocelot/Angular/Tests | Optional read | `07-implementation-plan.md` |
+| 8 | `/saqifa-skills:implement-phase` | تنفيذ **مرحلة واحدة فقط** مع الاختبارات، فحص بوابات الموافقة البشرية، تشغيل Build/Tests، وتسجيل إثبات `Done When` ثم التوقف للمراجعة | Optional read | Updates `07-implementation-plan.md` |
+| 9 | `/saqifa-skills:verify-and-debug` | تحقق حي وتتبع أي طلب (شاملاً قلب رقم الطلب RTL) عبر الأنظمة الخمسة وتحديد السبب الجذري بالأدلة | All 5 MCPs | `08-verification-report.md` |
+| 10 | `/saqifa-skills:handoff-and-guides` | توليد دليل المطوّر (`AGENTS.md` + Runbook النشر) + **دليل مستخدم عربي احترافي** للموظفين | Camunda, Keycloak, ArcGIS | `09-developer-handoff-and-runbook.md` + `10-user-guide-ar.md` |
+| 11 | `/saqifa-skills:prepare-pr` | تشغيل الفاحص الحتمي [`audit-pr.ps1`](skills/prepare-pr/scripts/audit-pr.ps1) + تدقيق شامل لـ `git diff` وتوليد وصف PR جاهز | Git diff | `11-pr-audit-and-description.md` |
+| ★ | `/saqifa-skills:enhance-service` | **المسار اليومي للخدمات القائمة وإصلاح الأخطاء:** قراءة `AGENTS.md` وسجل الأخطاء، فحص DEV، اختبارات توصيفية أولاً، تعديل محصور نظيف | All 5 (Read-only) | `enhance-<work-item>.md` |
 
 ---
 
@@ -114,76 +134,71 @@ flowchart TD
 
 ---
 
-## سيناريو عملي سريع | End-to-End Walkthrough
+## الفاحص الحتمي للـ PR | Deterministic PR Scanner (`audit-pr.ps1`)
 
-```text
-1. تسلّم ملفات الـ BA في مجلد المشروع (مثلاً docs/services/MyNewService/srs.md)
-2. افتح Claude Code أو Antigravity واكتب:
-   /saqifa-skills:start-service
-   "عندي خدمة جديدة اسمها MyNewService وده مسار الـ SRS والـ BPMN وطبقات الـ GIS..."
+يمكن تشغيل الفاحص المرفق مع مهارة `prepare-pr` مباشرةً من أي فرع تطوير في مشروع MBMU قبل فتح الـ PR:
 
-3. بعد ما يجهز ملف الاستلام، شغّل:
-   /saqifa-skills:grill-srs
-   -> الوكيل يفحص DEV حياً (ArcGIS + Camunda + Keycloak + SQL)
-   -> يناقشك سؤال بسؤال لحد ما يغطي كل حالة غامضة
-   -> يطلعلك ملف أسئلة جاهز تبعته للـ BA + يقفل Phase 0 Decision Log
-
-4. كمّل السلسلة خطوة بخطوة:
-   /saqifa-skills:design-db
-   /saqifa-skills:design-workflow
-   /saqifa-skills:design-iam
-   /saqifa-skills:design-gis
-   /saqifa-skills:plan-implementation
-
-5. بعد تنفيذ المراحل على DEV:
-   /saqifa-skills:verify-and-debug
-   /saqifa-skills:handoff-and-guides
-   /saqifa-skills:prepare-pr
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-saqifa-skills>\skills\prepare-pr\scripts\audit-pr.ps1" -BaseRef origin/production
 ```
+
+يفحص الفاحص تلقائياً الأسطر المضافة في `git diff` ويكشف بدقة:
+- تسريب `ex.Message` أو استخدام `SetErrorDetails` / `LoadErrorDetails` / `Generate_ErrorResponse`
+- استدعاءات `.Result` / `.Wait()` / `GetAwaiter().GetResult()` و `Database.Migrate()` و `new TransactionScope`
+- استخدام `DISTRICTCODE` بدل `DISTRICT_ID` أو `returnTrueCurves: true`
+- تسريب الأسرار أو IPs الداخلية أو `base64` في السجلات
+- Controller جديد بدون `[GroupAuthorize]` / `[UserAuthorize]` أو عناصر BPMN ممنوعة في HB 11
+- وجود ملفات `.saqifa-work/` أو `bin/` / `obj/` / `.env` في `git status`
 
 ---
 
 ## ضمانات الأمان والمعايير الهندسية | Safety & Guardrails
 
-- **قراءة فقط افتراضياً (`MCP_MODE=read-only`):** خوادم SQL و ArcGIS و Elasticsearch لا تملك أي أدوات كتابة على الإطلاق.
-- **حماية الكتابة بخطوتين (DEV فقط):** أي تعديل على Camunda أو Keycloak يتم دائماً عبر `preview` → مراجعة وموافقة صريحة من المطوّر → `execute`. يُحظر التنفيذ ضد Stage أو Production نهائياً.
-- **عدم تسريب الأسرار:** لا تحتوي الحزمة على أي عناوين داخلية أو كلمات مرور أو Tokens، وتفحص مهارة `prepare-pr` الـ diff للتأكد من خلو الكود والسجلات من الأسرار و `base64` وتسريب `ex.Message`.
-- **توافق كامل مع معايير MBMU / Saqifa:** راجع الملخص المرجعي في [`references/mbmu-standards-cheatsheet.md`](references/mbmu-standards-cheatsheet.md) (المعمارية الطبقية، قواعد البيانات، HB 11 BPMN، Keycloak `amana`، `WKID 9357` و `DISTRICT_ID`، `CreateExecutionStrategy()`، `[AutomaticRetry(Attempts = 0)]` على الـ Interface، وواجهة عربية RTL بدون محرك ترجمة).
-- **عمل مرن بدون اتصال (Graceful Offline Fallback):** إذا كان أحد الـ MCPs غير متاح مؤقتاً، تسجّل المهارة ذلك بوضوح كـ `NOT CHECKED` وتكمل الفحص من الكود والأنظمة المتاحة دون افتراضات وهمية.
+- **قواعد دائمة التفعيل ([`rules/AGENTS.md`](rules/AGENTS.md)):** تبقى فعّالة طوال تشغيل الإضافة في Antigravity.
+- **تغطية قدرات سقيفة المتقدمة ([`references/mbmu-capabilities-checklist.md`](references/mbmu-capabilities-checklist.md)):** تقارير PDF (مسودة `مسودة` مقابل نهائي)، الفواتير والدفع (`hasToPay`/`hasAlreadyPayedInvoice`)، التكاملات الخارجية (`BusinessShared/Integrations` و `SuspendedDeed` و `Holidays`)، وتسجيل `AmanaServiceRecords` و `ocelot.json`.
+- **تحقق آلي مستمر (CI — [`.github/workflows/validate.yml`](.github/workflows/validate.yml)):** يفحص تلقائياً مع كل Push/PR صحة ملفات JSON، تزامن مراجع المهارات الذاتية (`sync-skill-refs.ps1 -Check`)، صحة Frontmatter والروابط، صياغة PowerShell، وخلو الريبو من الأسرار أو IPs الداخلية.
 
 ---
 
 ## هيكل المستودع | Repository Structure
 
 ```text
-saqifa-skills/
+Sakifa-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json               # Claude Code Plugin Marketplace manifest
 │   └── plugin.json                    # Claude Code Plugin manifest
+├── .github/workflows/
+│   └── validate.yml                   # Automated CI validation (JSON, frontmatter, links, PS1, secrets)
 ├── plugin.json                        # Antigravity Plugin manifest
 ├── mcp_config.json                    # Antigravity 5-MCP config (npx -y, ${ENV_VAR})
+├── rules/
+│   └── AGENTS.md                      # Always-on Antigravity plugin safety guardrails
 ├── .env.example                       # Placeholder env vars for all 5 MCPs
 ├── .gitignore                         # Ignores .env, .mcp.json, .saqifa-work/
 ├── LICENSE                            # MIT License
 ├── mcp-templates/
 │   ├── .mcp.npm.json                  # Ready-to-copy .mcp.json (npm / npx)
 │   └── .mcp.nuget.json                # Ready-to-copy .mcp.json (NuGet / dnx)
-├── references/
+├── references/                        # Canonical reference sources (synced into each skill)
 │   ├── mcp-tool-map.md                # Unified npm & NuGet 5-MCP tool mapping
-│   └── mbmu-standards-cheatsheet.md   # Distilled MBMU / Saqifa engineering rules
+│   ├── mbmu-standards-cheatsheet.md   # Distilled MBMU / Saqifa engineering rules
+│   └── mbmu-capabilities-checklist.md # PDF, Payments, Integrations & CoreAPI/Ocelot checklist
 ├── scripts/
-│   └── install-local.ps1              # Local installer (-Target claude|antigravity|repo|all)
-├── skills/
-│   ├── start-service/SKILL.md
-│   ├── grill-srs/SKILL.md
-│   ├── design-db/SKILL.md
-│   ├── design-workflow/SKILL.md
-│   ├── design-iam/SKILL.md
-│   ├── design-gis/SKILL.md
-│   ├── plan-implementation/SKILL.md
-│   ├── verify-and-debug/SKILL.md
-│   ├── handoff-and-guides/SKILL.md
-│   └── prepare-pr/SKILL.md
+│   ├── install-local.ps1              # Local installer (-Target claude|antigravity|repo|all)
+│   └── sync-skill-refs.ps1            # Keeps skills/<name>/references/ synced for npx skills add
+├── skills/                            # 12 self-contained skills (each with own references/)
+│   ├── start-service/
+│   ├── grill-srs/
+│   ├── design-db/
+│   ├── design-workflow/
+│   ├── design-iam/
+│   ├── design-gis/
+│   ├── plan-implementation/
+│   ├── implement-phase/               # NEW: Gated phase-by-phase code + tests execution
+│   ├── verify-and-debug/
+│   ├── handoff-and-guides/
+│   ├── prepare-pr/                    # Includes deterministic scripts/audit-pr.ps1
+│   └── enhance-service/               # NEW: Daily workflow for existing services & bug fixes
 └── README.md
 ```
 
@@ -192,9 +207,6 @@ saqifa-skills/
 ## المساهمة وتطوير مهارة جديدة | Contributing
 
 1. أنشئ مجلداً جديداً تحت `skills/<skill-name>/` باسم `kebab-case`.
-2. أضف ملف `SKILL.md` يبدأ بـ YAML Frontmatter (`name` مطابق لاسم المجلد، و `description` واضح يحدّد متى تُستدعى المهارة).
-3. تأكد أن المهارة:
-   - تقرأ المدخلات من `.saqifa-work/<service-slug>/`
-   - لا تحتوي على أي أسرار أو عناوين داخلية
-   - تنتهي بقسم `## Next Skill Handoff` يربطها بسلسلة التسليم
-4. أضف المهارة لجدول الأوامر في `README.md` وافتح Pull Request.
+2. أضف `SKILL.md` بـ YAML Frontmatter (`name` مطابق للمجلد، `description` واضح) وقسم `## Next Skill Handoff`.
+3. إذا عدّلت أي ملف في `references/`، شغّل `powershell -NoProfile -File .\scripts\sync-skill-refs.ps1` لتحديث النسخ الذاتية داخل المهارات.
+4. تأكد من مرور كل فحوصات `.github/workflows/validate.yml` قبل فتح Pull Request.

@@ -13,8 +13,9 @@ Read first:
 - `.saqifa-work/<service-slug>/01-service-intake.md`
 - All source documents listed in `01-service-intake.md` (SRS, User Stories, GIS layer list, Business BPMN draft)
 - `docs/standards/rules.md` (note: if the service is `ShopSigns`, its User Stories V0.4 override everything else — see `docs/services/ShopSigns/AGENTS.md`)
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-capabilities-checklist.md` (when PDF reports, Payments/Invoices, External Integrations, or `AmanaServiceRecords` are in scope)
 
 ---
 

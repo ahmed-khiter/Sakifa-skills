@@ -15,7 +15,8 @@ Read first:
 - `.saqifa-work/<service-slug>/05-iam-design.md`
 - `.saqifa-work/<service-slug>/06-gis-design.md`
 - `docs/standards/rules.md` and `docs/standards/testing.md` (if present in repo)
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-capabilities-checklist.md` (PDF reports, Payments/Invoices, External Integrations, `AmanaServiceRecords` & Ocelot)
 
 ---
 
@@ -89,4 +90,4 @@ End your response with:
 
 > ### Next Step
 > Full-Stack Implementation Plan is ready in `.saqifa-work/<service-slug>/07-implementation-plan.md`.
-> Implement phases one by one (building, testing, and reviewing after each gate). Once implemented on DEV (or whenever you need to test/trace a live request), run **`/saqifa-skills:verify-and-debug`** to verify the service end-to-end across all 5 MCPs.
+> Run **`/saqifa-skills:implement-phase`** next to execute **Phase 1** (and then each subsequent phase one at a time, stopping at every review gate and opening a PR every 2–3 phases). Once implemented on DEV, run **`/saqifa-skills:verify-and-debug`**.

@@ -5,7 +5,7 @@ description: Generate complete post-verification documentation for a Saqifa / MB
 
 # Handoff & Guides — Developer Runbook, Service `AGENTS.md` & Arabic User Guide
 
-You are Stage 9 of the **Saqifa Delivery Pipeline**. Your job is to eliminate documentation drift by producing TWO crisp, production-grade deliverables directly from the verified artifacts (`01` through `08`) and actual implemented source files:
+You are Stage 10 of the **Saqifa Delivery Pipeline**. Your job is to eliminate documentation drift by producing TWO crisp, production-grade deliverables directly from the verified artifacts (`01` through `08`) and actual implemented source files:
 
 1. **Developer Handoff, Service `AGENTS.md` & Deployment Runbook** (`.saqifa-work/<service-slug>/09-developer-handoff-and-runbook.md`)
 2. **Polished Arabic User Guide for Municipal Employees / Operators** (`.saqifa-work/<service-slug>/10-user-guide-ar.md`)
@@ -14,7 +14,7 @@ Read first:
 - `.saqifa-work/<service-slug>/01-service-intake.md` through `08-verification-report.md`
 - Actual implemented files in `src/Services/<ServiceName>/`, `src/Shared/BusinessShared/`, `src/Web/ClientApp/`, `src/CitizenSPA/` (verify every route, config key, BPMN path, and group path against real code — never trust stale drafts!)
 - `docs/standards/rules.md` (section 7 Documentation Rules — GMT+3 timestamps, code+title links, zero sensitive info)
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 

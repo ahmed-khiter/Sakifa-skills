@@ -12,8 +12,8 @@ Read first:
 - `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
 - `.saqifa-work/<service-slug>/03-database-design.md`
 - `docs/standards/rules.md` (section 3 Camunda BPMN)
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 

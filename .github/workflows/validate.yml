@@ -1,0 +1,101 @@
+name: Validate saqifa-skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON manifests & MCP templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $jsons = @(
+            '.claude-plugin/marketplace.json',
+            '.claude-plugin/plugin.json',
+            'plugin.json',
+            'mcp_config.json',
+            'mcp-templates/.mcp.npm.json',
+            'mcp-templates/.mcp.nuget.json'
+          )
+          foreach ($file in $jsons) {
+            if (-not (Test-Path $file)) { throw "Missing JSON file: $file" }
+            Get-Content -Raw $file | ConvertFrom-Json | Out-Null
+            Write-Host "[OK] JSON valid: $file"
+          }
+
+      - name: Verify self-contained skill references are in sync
+        shell: pwsh
+        run: pwsh -NoProfile -File ./scripts/sync-skill-refs.ps1 -Check
+
+      - name: Validate SKILL.md frontmatter, handoffs, and relative links
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $skills = Get-ChildItem -Path './skills' -Directory | Sort-Object Name
+          if ($skills.Count -lt 12) { throw "Expected at least 12 skills, found $($skills.Count)" }
+          foreach ($dir in $skills) {
+            $skillFile = Join-Path $dir.FullName 'SKILL.md'
+            if (-not (Test-Path $skillFile)) { throw "Missing SKILL.md in $($dir.Name)" }
+            $raw = Get-Content -Raw $skillFile
+            if ($raw -notmatch '(?s)^---\r?\n(.*?)\r?\n---') { throw "Missing YAML frontmatter in $($dir.Name)/SKILL.md" }
+            $fm = $Matches[1]
+            if ($fm -notmatch "(?m)^name:\s*$([regex]::Escape($dir.Name))\s*$") {
+              throw "Frontmatter 'name' does not match folder '$($dir.Name)'"
+            }
+            if ($fm -notmatch '(?m)^description:\s*\S+') {
+              throw "Missing frontmatter 'description' in $($dir.Name)/SKILL.md"
+            }
+            if ($raw -notmatch '(?m)^## Next Skill Handoff') {
+              throw "Missing '## Next Skill Handoff' section in $($dir.Name)/SKILL.md"
+            }
+            if ($raw -match '\.\./\.\./references/') {
+              throw "Found non-portable '../../references/' path in $($dir.Name)/SKILL.md (use self-contained 'references/')"
+            }
+            # Verify every referenced local file under references/ exists inside the skill folder
+            $refMatches = [regex]::Matches($raw, 'references/[A-Za-z0-9_.\-]+\.md')
+            foreach ($m in $refMatches) {
+              $expected = Join-Path $dir.FullName $m.Value
+              if (-not (Test-Path $expected)) {
+                throw "Broken skill reference '$($m.Value)' in $($dir.Name)/SKILL.md"
+              }
+            }
+            Write-Host "[OK] Skill validated: $($dir.Name)"
+          }
+
+      - name: Validate PowerShell scripts syntax
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = Get-ChildItem -Path '.' -Recurse -Filter '*.ps1'
+          foreach ($s in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              throw "PowerShell syntax error in $($s.FullName): $($errors[0].Message)"
+            }
+            Write-Host "[OK] PowerShell syntax valid: $($s.Name)"
+          }
+
+      - name: Scan for leaked secrets or private IPs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = Get-ChildItem -Path '.' -Recurse -File | Where-Object { $_.FullName -notmatch '[/\\]\.git[/\\]' }
+          $ipRegex = '\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b'
+          $secretRegex = '(?i)(ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)'
+          foreach ($f in $files) {
+            if ($f.Name -eq 'audit-pr.ps1' -or $f.Name -eq 'validate.yml') { continue }
+            $content = Get-Content -Raw $f.FullName
+            if ($content -match $ipRegex) { throw "Private IP detected in $($f.FullName)" }
+            if ($content -match $secretRegex) { throw "Possible secret/key detected in $($f.FullName)" }
+          }
+          Write-Host "[OK] Zero leaked secrets or private IPs."

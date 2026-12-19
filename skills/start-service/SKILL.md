@@ -5,13 +5,13 @@ description: Initialize a new MBMU / Saqifa domain service delivery pipeline: ga
 
 # Start Service — Pipeline Intake & 5-MCP Preflight
 
-You are launching Stage 1 of the 10-step **Saqifa Delivery Pipeline**. Your job is to remove setup friction, verify live DEV connectivity across all 5 MCPs, validate repository & platform prerequisites, and write the canonical intake artifact that every downstream skill will consume.
+You are launching Stage 1 of the 11-step **Saqifa Delivery Pipeline**. Your job is to remove setup friction, verify live DEV connectivity across all 5 MCPs, validate repository & platform prerequisites, and write the canonical intake artifact that every downstream skill will consume.
 
 Read first (when present in the repo):
 - `docs/standards/rules.md`
 - `docs/standards/ai-assisted-delivery.md`
-- `../../references/mcp-tool-map.md`
-- `../../references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`
+- `references/mbmu-standards-cheatsheet.md`
 
 ---
 
@@ -40,13 +40,13 @@ Read first (when present in the repo):
 
 ## Step 1: 5-MCP Live Preflight Check (Read-Only)
 
-Probe all 5 MCP servers in read-only mode (using whichever npm or NuGet tool name is registered — see `../../references/mcp-tool-map.md`):
+Probe all 5 MCP servers in read-only mode (using whichever npm or NuGet tool name is registered — see `references/mcp-tool-map.md`):
 
 1. **Camunda:** `camunda_server_info` (or `camunda_connection` with `action: "status"`). Verify version (`7.x`), mode (`read-only` vs `read-write`), and confirm environment is **DEV / local** (never Stage or Production for writes).
 2. **Keycloak:** `keycloak_server_info` (or `keycloak_connection`), then verify realm `amana` and read `/Services` (`keycloak_get_group` with `groupPath: "Services"`, `includeChildren: true`).
 3. **ArcGIS / GIS:** `arcgis_server_info` (npm) or `gis_connection` / `gis_health` (NuGet). Verify server reachability (no secrets or raw internal IPs written to artifacts).
 4. **SQL Server:** `sql_server_info` / `sql_list_databases` (npm) or `sql_connection` / `sql_catalog` (NuGet). Verify read-only DB access.
-5. **Elasticsearch:** `elasticsearch_connection`. Verify log search availability.
+5. **Elasticsearch:** `elasticsearch_server_info` (npm) or `elasticsearch_connection` (NuGet). Verify log search availability.
 
 > **Fallback Rule:** If any MCP is offline, unauthenticated, or disabled, record it as `NOT CHECKED` with the exact reason — never mark it healthy, and continue.
 

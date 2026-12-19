@@ -81,10 +81,13 @@ function Copy-PluginBundle {
 
     $itemsToCopy = @(
         '.claude-plugin',
+        '.env.example',
+        'LICENSE',
         'plugin.json',
         'mcp_config.json',
         'mcp-templates',
         'references',
+        'rules',
         'skills',
         'README.md'
     )
