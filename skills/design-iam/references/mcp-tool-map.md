@@ -1,5 +1,9 @@
 # 5-MCP Tool Map (npm & NuGet Variants)
 
+- **Last Reviewed:** 2026-12-19
+- **Owner:** Platform Engineering / MCP Maintainers
+- **Update Trigger:** Any tool rename, version-gate change, or new release of the 5 npm or NuGet MCP servers (`scripts/sync-skill-refs.ps1` MUST be re-run after every edit).
+
 Every skill in `saqifa-skills` works identically whether the developer runs the **npm (`npx -y`)** MCP packages or the **NuGet (`dnx --yes`)** MCP packages. Where a tool name or preview parameter differs slightly between the two distributions, use the mapping table below and check whichever tool is registered in your active session.
 
 ---

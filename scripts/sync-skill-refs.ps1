@@ -38,6 +38,23 @@ $skillRefMap = @{
 
 $driftCount = 0
 
+# Enforce metadata header (Last Reviewed + Owner + Update Trigger) on every canonical reference
+foreach ($canon in (Get-ChildItem -LiteralPath $CanonicalDir -Filter '*.md' | Sort-Object Name)) {
+    $cRaw = Get-Content -Raw -LiteralPath $canon.FullName
+    if ($cRaw -notmatch '\*\*Last Reviewed:\*\*\s*[0-9]{4}-[0-9]{2}-[0-9]{2}') {
+        Write-Host "[METADATA] references/$($canon.Name) is missing '**Last Reviewed:** YYYY-MM-DD'." -ForegroundColor Red
+        $driftCount++
+    }
+    if ($cRaw -notmatch '\*\*Owner:\*\*\s*\S+') {
+        Write-Host "[METADATA] references/$($canon.Name) is missing '**Owner:** ...'." -ForegroundColor Red
+        $driftCount++
+    }
+    if ($cRaw -notmatch '\*\*Update Trigger:\*\*\s*\S+') {
+        Write-Host "[METADATA] references/$($canon.Name) is missing '**Update Trigger:** ...'." -ForegroundColor Red
+        $driftCount++
+    }
+}
+
 foreach ($skill in ($skillRefMap.Keys | Sort-Object)) {
     $targetRefDir = Join-Path (Join-Path $SkillsDir $skill) 'references'
     if (-not $Check -and -not (Test-Path -LiteralPath $targetRefDir)) {

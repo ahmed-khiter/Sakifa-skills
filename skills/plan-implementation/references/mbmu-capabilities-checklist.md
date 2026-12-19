@@ -1,5 +1,9 @@
 # MBMU / Saqifa Domain Capabilities Checklist
 
+- **Last Reviewed:** 2026-12-19
+- **Owner:** Platform Owner & Domain Service Leads
+- **Update Trigger:** Any change to `BusinessShared/Integrations`, `BusinessShared/Invoices`, `BusinessShared/AmanaServiceRecords`, Core PDF adapter, or Ocelot gateway conventions (`scripts/sync-skill-refs.ps1` MUST be re-run after every edit).
+
 Use this reference alongside `mbmu-standards-cheatsheet.md` whenever a service involves **PDF Reports**, **Payments / Invoices**, **External Integrations**, or **Platform / Gateway Registration**.
 
 ---

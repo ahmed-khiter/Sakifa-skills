@@ -1,5 +1,9 @@
 # MBMU / Saqifa Engineering Standards Cheatsheet
 
+- **Last Reviewed:** 2026-12-19
+- **Owner:** Platform Owner & Architecture Leads
+- **Update Trigger:** Any approved change to `docs/standards/rules.md`, `docs/standards/development-handbook.md`, `docs/standards/gis.md`, `docs/standards/security.md`, or `docs/standards/testing.md` (`scripts/sync-skill-refs.ps1` MUST be re-run after every edit).
+
 Distilled normative rules from `docs/standards/rules.md`, `docs/standards/development-handbook.md` (HB), and `docs/standards/ai-assisted-delivery.md`. Where this cheatsheet and the repository's `docs/standards/rules.md` or handbook ever differ, the repository documents win.
 
 ---
