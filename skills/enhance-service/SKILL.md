@@ -12,7 +12,7 @@ Read first:
 - `docs/services/<ServiceName>/AGENTS.md` (if present — if missing, state clearly that no service guide exists and carry on)
   - **Special Authority Rule:** If the service is `ShopSigns`, its **User Stories V0.4** override code, older docs, and earlier answers — read `docs/services/ShopSigns/AGENTS.md` section "Requirements authority" FIRST.
 - If fixing a registered production bug: `docs/production-bugs/services/<ServiceName>.md` and `docs/production-bugs/bug-fixing-agent-prompt.md`
-- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, and `references/mbmu-capabilities-checklist.md`
+- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/mbmu-capabilities-checklist.md`, and `references/failure-and-resume-rules.md`
 
 ---
 
@@ -58,7 +58,7 @@ Apply the change across EVERY affected layer (`rules.md` §6 Full-Stack Complete
 ## Step 4: Verify Build, Tests & Save Mini Change Brief
 
 1. Run `dotnet build` and `dotnet test` (and Angular build/typecheck if frontend changed).
-2. Save a concise change summary in `.saqifa-work/<service-slug>/enhance-<work-item-or-slug>.md` (timestamp in GMT+3, layers changed, files modified & why, live DEV MCP checks, test proof, risks/manual checks).
+2. Save a concise change summary in `.saqifa-work/<service-slug>/enhance-<work-item-or-slug>.md` (timestamp in GMT+3, layers changed, files modified & why, live DEV MCP checks, test proof, risks/manual checks, and mandatory `## Checked vs Assumed` table).
 3. If you learned a new service-specific invariant worth keeping, note the exact lines to add to `docs/services/<ServiceName>/AGENTS.md`.
 
 ---

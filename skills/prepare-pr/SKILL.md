@@ -12,6 +12,7 @@ Read first:
 - `docs/standards/rules.md` (ALL sections — mandatory!)
 - `references/mbmu-standards-cheatsheet.md`
 - `references/mbmu-capabilities-checklist.md`
+- `references/failure-and-resume-rules.md`
 - `.saqifa-work/<service-slug>/07-implementation-plan.md`, `08-verification-report.md`, `09-developer-handoff-and-runbook.md` (if present)
 
 ---
@@ -95,6 +96,7 @@ Create `.saqifa-work/<service-slug>/11-pr-audit-and-description.md` (or `.saqifa
    - Manual Deployment / Admin Prerequisites (Migrations, `ocelot.json`, Keycloak groups & Portal permissions, Camunda BPMN & authorizations, GIS config)
    - Risks, Assumptions & Follow-ups
    - Reviewer Checklist (explicitly confirming zero secrets, zero `ex.Message` leaks, HB 11 BPMN, `DISTRICT_ID`, DB-before-remote transactions, Arabic RTL UI)
+5. **`## Checked vs Assumed` table** + update `stages.prepare-pr` in `service-manifest.yaml` and `prAudit` in `run-metrics.yaml`.
 
 ---
 

@@ -16,6 +16,7 @@ Read first:
 - Actual implemented files in `src/Services/<ServiceName>/`, `src/Shared/BusinessShared/`, `src/Web/ClientApp/`, `src/CitizenSPA/` (verify every route, config key, BPMN path, and group path against real code — never trust stale drafts!)
 - `docs/standards/rules.md` (section 7 Documentation Rules — GMT+3 timestamps, code+title links, zero sensitive info)
 - `references/mbmu-standards-cheatsheet.md`
+- `references/failure-and-resume-rules.md`
 
 ---
 

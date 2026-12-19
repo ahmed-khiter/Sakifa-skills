@@ -8,10 +8,10 @@ description: Run end-to-end live DEV verification and cross-system root-cause de
 You are Stage 9 of the **Saqifa Delivery Pipeline** (and also works standalone for live request troubleshooting!). Your job is to verify an implemented service on DEV — or diagnose any stuck/failing Saqifa request — by correlating hard evidence across **all 5 MCPs** in deterministic order.
 
 Read first (if part of an active service pipeline):
-- `.saqifa-work/<service-slug>/01-service-intake.md` through `07-implementation-plan.md`
+- Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage verify-and-debug` (or pass `-Standalone` when debugging an existing live request).
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `07-implementation-plan.md`
 - `docs/standards/rules.md`
-- `references/mcp-tool-map.md`
-- `references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/failure-and-resume-rules.md`
 
 ---
 
@@ -94,6 +94,7 @@ Create `.saqifa-work/<service-slug>/08-verification-report.md` containing:
 4. **End-to-End Request Trace** (Business key, process version, decision history in order, DB row status, Keycloak eligibility, GIS features & locks, ES log summary).
 5. **Root-Cause Diagnosis & Fixes** (Source, Certainty, Exact Evidence, Code/Config Fix or Previewed DEV Repair).
 6. **Build & Test Results** (Backend build/tests, Frontend build/lint, Standards spot-check).
+7. **`## Checked vs Assumed` table** + update `stages.verify-and-debug` in `service-manifest.yaml` and `run-metrics.yaml` (following `references/failure-and-resume-rules.md`).
 
 ---
 

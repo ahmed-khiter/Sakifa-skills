@@ -22,18 +22,18 @@ $SkillsDir = Join-Path $RepoRoot 'skills'
 
 # Map each skill to the exact canonical references it cites
 $skillRefMap = @{
-    'start-service'       = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'grill-srs'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md')
-    'design-db'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'design-workflow'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'design-iam'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'design-gis'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'plan-implementation' = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md')
-    'implement-phase'     = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md')
-    'verify-and-debug'    = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md')
-    'handoff-and-guides'  = @('mbmu-standards-cheatsheet.md')
-    'prepare-pr'          = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md')
-    'enhance-service'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md')
+    'start-service'       = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'grill-srs'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'design-db'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'design-workflow'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'design-iam'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'design-gis'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'plan-implementation' = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'implement-phase'     = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'verify-and-debug'    = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'handoff-and-guides'  = @('mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
+    'prepare-pr'          = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'enhance-service'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
 }
 
 $driftCount = 0

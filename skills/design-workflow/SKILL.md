@@ -13,6 +13,7 @@ Read first:
 - `docs/standards/rules.md` (section 3 Camunda BPMN)
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
+- `references/failure-and-resume-rules.md`
 
 ---
 
@@ -87,6 +88,7 @@ Create `.saqifa-work/<service-slug>/04-workflow-design.md` containing:
 6. **Complete HB 11 BPMN XML Blueprint** (ready to save to `WorkFlow/<process_key>.bpmn`).
 7. **Camunda Preview Validation Result** (conventions errors/warnings, comparison with deployed version if any, and explicit note that deployment requires human confirmation).
 8. **Candidate Groups Handoff List** (exact character-for-character strings extracted from the BPMN for `/saqifa-skills:design-iam`).
+9. **`## Checked vs Assumed` table** + update `stages.design-workflow` in `service-manifest.yaml` and `run-metrics.yaml`.
 
 ---
 

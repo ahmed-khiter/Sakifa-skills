@@ -12,6 +12,7 @@ Read first (when present in the repo):
 - `docs/standards/ai-assisted-delivery.md`
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
+- `references/failure-and-resume-rules.md`
 
 ---
 

@@ -8,11 +8,10 @@ description: Design the SQL Server database schema, EF Core models, DTOs, reposi
 You are Stage 3 of the **Saqifa Delivery Pipeline**. Your job is to turn the locked Phase 0 decisions into an airtight, MBMU-compliant database and data-access blueprint — grounded in real DEV SQL Server schemas rather than guesswork.
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage design-db` first. If Phase 0 is not `LOCKED` or prerequisites fail, **STOP immediately**.
+- `.saqifa-work/<service-slug>/service-manifest.yaml`, `01-service-intake.md`, `02-phase-0-decision-log.md`
 - `docs/standards/rules.md` (section 3 Database Standards & Transaction Management)
-- `references/mcp-tool-map.md`
-- `references/mbmu-standards-cheatsheet.md`
+- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/failure-and-resume-rules.md`
 
 ---
 
@@ -70,6 +69,7 @@ Create `.saqifa-work/<service-slug>/03-database-design.md` containing:
 6. **DTO & Validation Blueprint** (`{Entity}Dto`, `{Entity}CreateDto`, `{Entity}UpdateDto`).
 7. **Guarded EF Migration Template** (showing guarded `Up` + commented-out `Down`, plus `AmanaServices` / `BusinessShared` seed checklist if applicable).
 8. **Transaction & Repository Boundaries** (strict `Controller -> Service -> Repository` map + where `CreateExecutionStrategy()` wraps multi-table writes).
+9. **`## Checked vs Assumed` table** (`Item | Source | Status | Evidence`) + update `stages.design-db` in `service-manifest.yaml` and `run-metrics.yaml` (following `references/failure-and-resume-rules.md` on re-runs or MCP failures).
 
 ---
 

@@ -17,6 +17,7 @@ Read first:
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
 - `references/mbmu-capabilities-checklist.md` (when PDF reports, Payments/Invoices, External Integrations, or `AmanaServiceRecords` are in scope)
+- `references/failure-and-resume-rules.md` (resume without duplicating `Q-xxx` / `D-xxx` IDs)
 
 ---
 

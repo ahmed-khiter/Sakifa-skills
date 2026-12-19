@@ -8,11 +8,11 @@ description: Execute strictly ONE gated implementation phase at a time from a Sa
 You are Stage 8 of the **Saqifa Delivery Pipeline**. Your job is to turn **exactly ONE phase** of `.saqifa-work/<service-slug>/07-implementation-plan.md` into clean, compiled, tested, MBMU-compliant code — and then **STOP at the gate** for developer diff review before touching the next phase.
 
 Read first:
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md` (verify no unresolved blocker for this phase)
-- `.saqifa-work/<service-slug>/07-implementation-plan.md` (identify the requested phase number and its exact "Done When" criteria)
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage implement-phase` first.
+- `.saqifa-work/<service-slug>/service-manifest.yaml`, `02-phase-0-decision-log.md`, `07-implementation-plan.md`
 - The matching design blueprint(s) for this phase (`03-database-design.md`, `04-workflow-design.md`, `05-iam-design.md`, `06-gis-design.md`)
 - `docs/standards/rules.md` and the specific standard guide for this phase (`docs/standards/gis.md`, `docs/standards/security.md`, `docs/standards/architecture.md`, `docs/standards/testing.md`)
-- `references/mbmu-standards-cheatsheet.md` and `references/mbmu-capabilities-checklist.md`
+- `references/mbmu-standards-cheatsheet.md`, `references/mbmu-capabilities-checklist.md`, `references/failure-and-resume-rules.md`
 
 ---
 

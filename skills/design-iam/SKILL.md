@@ -14,6 +14,7 @@ Read first:
 - `src/Shared/BusinessShared/Authorization/Groups.cs`
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
+- `references/failure-and-resume-rules.md`
 
 ---
 
@@ -81,6 +82,7 @@ Create `.saqifa-work/<service-slug>/05-iam-design.md` containing:
 5. **Endpoint & Service Authorization Matrix:**
    - `Endpoint / Action | HTTP | [GroupAuthorize] / [UserAuthorize] | HasReadAccess / HasEditAccess Rule | Citizen / EngOffice Notes`
 6. **Preview Execution Plan & Post-Deploy Manual Checklist** (Camunda authorizations, Portal permissions UI setup for real managers/employees, ~20s cache note).
+7. **`## Checked vs Assumed` table** + update `stages.design-iam` in `service-manifest.yaml` and `run-metrics.yaml`.
 
 ---
 

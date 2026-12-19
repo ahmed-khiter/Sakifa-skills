@@ -16,6 +16,7 @@ Read first:
 - `docs/standards/gis.md` (if present in repo)
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
+- `references/failure-and-resume-rules.md`
 
 ---
 
@@ -78,6 +79,7 @@ Create `.saqifa-work/<service-slug>/06-gis-design.md` containing:
 4. **Configuration Blueprint (`appsettings.json` structure with placeholder URLs — ZERO real internal IPs/tokens)** for `GISServerConfig`, `GISServicesConfig`, and Angular `GisConfigurations`.
 5. **Backend `Core.GIS` + Locking + D239 Failure Logging + Hangfire Blueprint** (concise C# contracts and failure-compensation sequence).
 6. **Angular Map Component Reuse & Disposal Checklist** (`core/gis` helpers reused, layers managed, `ngOnDestroy` cleanup checklist).
+7. **`## Checked vs Assumed` table** + update `stages.design-gis` in `service-manifest.yaml` and `run-metrics.yaml`.
 
 ---
 

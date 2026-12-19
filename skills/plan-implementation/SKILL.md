@@ -8,15 +8,10 @@ description: Synthesize the locked Phase 0 decision log and all DB, Workflow, IA
 You are Stage 7 of the **Saqifa Delivery Pipeline**. Your job is to unify every prior design artifact (`01` through `06`) into a crisp, executable, phase-by-phase Full-Stack Implementation Plan that obeys `docs/standards/rules.md`, `docs/standards/ai-assisted-delivery.md`, and `docs/standards/testing.md`.
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
-- `.saqifa-work/<service-slug>/03-database-design.md`
-- `.saqifa-work/<service-slug>/04-workflow-design.md`
-- `.saqifa-work/<service-slug>/05-iam-design.md`
-- `.saqifa-work/<service-slug>/06-gis-design.md`
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage plan-implementation` first. If blocked, **STOP** until all design artifacts (`03`..`06`) and Phase 0 lock pass.
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `06-gis-design.md`
 - `docs/standards/rules.md` and `docs/standards/testing.md` (if present in repo)
-- `references/mbmu-standards-cheatsheet.md`
-- `references/mbmu-capabilities-checklist.md` (PDF reports, Payments/Invoices, External Integrations, `AmanaServiceRecords` & Ocelot)
+- `references/mbmu-standards-cheatsheet.md`, `references/mbmu-capabilities-checklist.md`, `references/failure-and-resume-rules.md`
 
 ---
 
@@ -70,6 +65,7 @@ Create `.saqifa-work/<service-slug>/07-implementation-plan.md` (formatted so it 
    - Exact **"Done When"** build, test, and manual verification evidence required before moving to the next phase
    - Suggested PR boundary
 6. **Non-Functional Safety Checklist** (Logging hygiene, Error handling, Transactions, Hangfire retries, GIS disposal, Zero secrets).
+7. **`## Checked vs Assumed` table** + update `stages.plan-implementation` & promote to `docs/services/<ServiceName>/implementation-prompt-plan.md` once approved (`service-manifest.yaml` + `run-metrics.yaml`).
 
 ---
 
