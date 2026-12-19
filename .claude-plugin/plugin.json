@@ -1,0 +1,21 @@
+{
+  "name": "saqifa-skills",
+  "version": "1.0.0",
+  "description": "End-to-end MBMU / Saqifa service delivery skills plugin: 10 chained slash commands covering intake, Matt Pocock-style SRS grilling, DB, Camunda 7 BPMN, Keycloak IAM, ArcGIS GIS, phased implementation planning, live 5-MCP verification, developer/Arabic user guides, and MBMU PR auditing.",
+  "author": {
+    "name": "Saqifa Engineering Team"
+  },
+  "license": "MIT",
+  "keywords": [
+    "saqifa",
+    "mbmu",
+    "skills",
+    "camunda",
+    "keycloak",
+    "arcgis",
+    "sql",
+    "elasticsearch",
+    "mcp"
+  ],
+  "skills": "./skills"
+}

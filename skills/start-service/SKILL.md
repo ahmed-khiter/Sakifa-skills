@@ -1,0 +1,92 @@
+---
+name: start-service
+description: Initialize a new MBMU / Saqifa domain service delivery pipeline: gather SRS/User Story/BPMN inputs, verify all 5 DEV MCP connections (Camunda, Keycloak, ArcGIS, SQL Server, Elasticsearch), choose the closest reference sibling, validate branch and platform prerequisites, and create the initial intake artifact. Use when starting a new Saqifa service or major workflow feature (خدمة جديدة) before grilling the SRS.
+---
+
+# Start Service — Pipeline Intake & 5-MCP Preflight
+
+You are launching Stage 1 of the 10-step **Saqifa Delivery Pipeline**. Your job is to remove setup friction, verify live DEV connectivity across all 5 MCPs, validate repository & platform prerequisites, and write the canonical intake artifact that every downstream skill will consume.
+
+Read first (when present in the repo):
+- `docs/standards/rules.md`
+- `docs/standards/ai-assisted-delivery.md`
+- `../../references/mcp-tool-map.md`
+- `../../references/mbmu-standards-cheatsheet.md`
+
+---
+
+## Inputs to Collect (Ask Only What Is Missing — Never Invent)
+
+1. **Service identity:**
+   - English folder / PascalCase name (e.g., `ShopSigns`, `LandParcelVerification`)
+   - Slug for workspace tracking (`<service-slug>`, kebab-case, e.g., `shop-signs`)
+   - Official Arabic service name (for `AmanaServices` and Keycloak `arabic` attribute)
+   - Proposed Camunda `process_definition_key` (`snake_case`, e.g., `shop_signs`)
+2. **Source documents:**
+   - Paths to the SRS, User Stories, GIS layer list, and any Business Camunda BPMN draft (if provided)
+3. **Platform owner prerequisites (note as `PENDING PLATFORM OWNER` if not yet issued — never guess):**
+   - Service ID (`AmanaServices`)
+   - Ocelot gateway prefix & service port
+   - Azure DevOps Work Item ID (for branch `feature/<Service>/<WorkItemId>-<description>`)
+4. **Closest reference sibling (HB 4.3 — no service is a clean reference):**
+   - `RegulateGovernmentalParcel.API` — default service layout & structure
+   - `OrganizedAndPlannedZawayidPurchasing` — workflow involving engineering offices (`xtp/engineering offices`)
+   - `UpdateApprovedPlanned` — long Hangfire jobs (`FinalizeUpdateGISBackgroundJob`) & distributed GIS locking (`SqlDistributedLockService`)
+5. **Portals & capabilities scope (initial flags):**
+   - Employee Portal (`src/Web/ClientApp`)? Citizen Portal (`src/CitizenSPA`)? Engineering Offices?
+   - GIS / ArcGIS layers involved? Payment / Invoice integration? PDF Reports / SMS / Hangfire jobs?
+
+---
+
+## Step 1: 5-MCP Live Preflight Check (Read-Only)
+
+Probe all 5 MCP servers in read-only mode (using whichever npm or NuGet tool name is registered — see `../../references/mcp-tool-map.md`):
+
+1. **Camunda:** `camunda_server_info` (or `camunda_connection` with `action: "status"`). Verify version (`7.x`), mode (`read-only` vs `read-write`), and confirm environment is **DEV / local** (never Stage or Production for writes).
+2. **Keycloak:** `keycloak_server_info` (or `keycloak_connection`), then verify realm `amana` and read `/Services` (`keycloak_get_group` with `groupPath: "Services"`, `includeChildren: true`).
+3. **ArcGIS / GIS:** `arcgis_server_info` (npm) or `gis_connection` / `gis_health` (NuGet). Verify server reachability (no secrets or raw internal IPs written to artifacts).
+4. **SQL Server:** `sql_server_info` / `sql_list_databases` (npm) or `sql_connection` / `sql_catalog` (NuGet). Verify read-only DB access.
+5. **Elasticsearch:** `elasticsearch_connection`. Verify log search availability.
+
+> **Fallback Rule:** If any MCP is offline, unauthenticated, or disabled, record it as `NOT CHECKED` with the exact reason — never mark it healthy, and continue.
+
+---
+
+## Step 2: Repository & Git Hygiene Check
+
+1. Check current git branch. If the developer is on `production`, `main`, `StageNew`, or `amro/work`, flag it and recommend creating `feature/<Service>/<WorkItemId>-<description>` (HB 6).
+2. Check whether `src/Services/<ServiceName>` or `docs/services/<ServiceName>/AGENTS.md` already exists.
+   - If the service already exists and the user is enhancing it rather than creating a greenfield service, note existing files and read `docs/services/<ServiceName>/AGENTS.md` before proceeding.
+3. Check the chosen reference sibling folder in the repository to verify it exists and note the exact patterns to borrow (and anti-patterns to avoid, e.g., never copy `Database.Migrate()` at startup or `ex.Message` leaks).
+
+---
+
+## Step 3: Write the Intake Artifact
+
+Create `.saqifa-work/<service-slug>/01-service-intake.md` with:
+- Timestamp in GMT+3 (`YYYY-MM-DD HH:mm GMT+3`)
+- Service Identity & Platform Prerequisites table
+- Source Documents Inventory (paths + brief summary of each input)
+- Reference Sibling & Borrowed Patterns table
+- Scope Flags (Portals, GIS, Payment, PDF, SMS, Hangfire, External Integrations)
+- 5-MCP Live Preflight Status table (System, Variant npm/NuGet, Environment, Mode, Status, Notes — **zero secrets, zero tokens, zero internal IPs**)
+- Initial Risk / Prerequisite Watchlist (missing Service ID, gateway prefix, port, or offline MCPs)
+
+---
+
+## Output Format to Developer
+
+Present:
+1. A **concise Executive Summary** (5-8 bullets: service name, slug, branch status, sibling chosen, 5-MCP preflight scorecard, and any missing platform prerequisites).
+2. The link/path to `.saqifa-work/<service-slug>/01-service-intake.md`.
+3. The explicit **Next Skill Handoff** block below.
+
+---
+
+## Next Skill Handoff
+
+End your response with:
+
+> ### Next Step
+> Intake is locked in `.saqifa-work/<service-slug>/01-service-intake.md`.
+> Run **`/saqifa-skills:grill-srs`** next to cross-check your SRS, GIS layers, and BPMN draft against live DEV systems and lock the Phase 0 Decision Log before any design or code begins.

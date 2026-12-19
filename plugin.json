@@ -1,0 +1,14 @@
+{
+  "name": "saqifa-skills",
+  "displayName": "Saqifa Delivery Skills",
+  "version": "1.0.0",
+  "description": "Chained 10-step MBMU / Saqifa service delivery workflow integrated with the 5 enterprise MCP servers (Camunda, Keycloak, ArcGIS, SQL Server, Elasticsearch).",
+  "author": {
+    "name": "Saqifa Engineering Team"
+  },
+  "suggestedPrompts": [
+    "/saqifa-skills:start-service Start a new Saqifa service intake from my SRS and check all 5 DEV MCP connections",
+    "/saqifa-skills:grill-srs Cross-check my SRS, GIS layers, and BPMN draft against live DEV MCPs and grill every ambiguity into a Phase 0 decision log",
+    "/saqifa-skills:verify-and-debug Trace a stuck Saqifa request across Camunda, SQL Server, Keycloak, ArcGIS, and Elasticsearch logs"
+  ]
+}

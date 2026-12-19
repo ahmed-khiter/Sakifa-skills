@@ -1,0 +1,15 @@
+# Secrets and local developer overrides (NEVER commit)
+.env
+.env.*
+!.env.example
+.mcp.json
+
+# Per-service working artifacts generated during delivery
+.saqifa-work/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

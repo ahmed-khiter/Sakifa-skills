@@ -1,0 +1,77 @@
+{
+  "mcpServers": {
+    "camunda": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "camunda-workflow-mcp"
+      ],
+      "env": {
+        "CAMUNDA_BASE_URL": "${CAMUNDA_BASE_URL}",
+        "CAMUNDA_VERSION": "${CAMUNDA_VERSION}",
+        "CAMUNDA_AUTH": "${CAMUNDA_AUTH}",
+        "CAMUNDA_USERNAME": "${CAMUNDA_USERNAME}",
+        "CAMUNDA_PASSWORD": "${CAMUNDA_PASSWORD}",
+        "CAMUNDA_HISTORY_TTL_DAYS": "180",
+        "MCP_MODE": "${CAMUNDA_MCP_MODE}"
+      }
+    },
+    "keycloak": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "keycloak-iam-mcp"
+      ],
+      "env": {
+        "KEYCLOAK_BASE_URL": "${KEYCLOAK_BASE_URL}",
+        "KEYCLOAK_REALM": "${KEYCLOAK_REALM}",
+        "KEYCLOAK_AUTH": "${KEYCLOAK_AUTH}",
+        "KEYCLOAK_CLIENT_ID": "${KEYCLOAK_CLIENT_ID}",
+        "KEYCLOAK_CLIENT_SECRET": "${KEYCLOAK_CLIENT_SECRET}",
+        "KEYCLOAK_REALM_ALLOWLIST": "${KEYCLOAK_REALM_ALLOWLIST}",
+        "KEYCLOAK_PROTECTED_REALMS": "master",
+        "MCP_MODE": "${KEYCLOAK_MCP_MODE}"
+      }
+    },
+    "arcgis": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "arcgis-server-mcp"
+      ],
+      "env": {
+        "ARCGIS_SERVER_URL": "${ARCGIS_SERVER_URL}",
+        "ARCGIS_AUTH": "${ARCGIS_AUTH}",
+        "ARCGIS_PROXY_URL": "${ARCGIS_PROXY_URL}"
+      }
+    },
+    "sql": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sqlserver-readonly-mcp"
+      ],
+      "env": {
+        "SQL_SERVER": "${SQL_SERVER}",
+        "SQL_DATABASES": "${SQL_DATABASES}",
+        "SQL_USERNAME": "${SQL_USERNAME}",
+        "SQL_PASSWORD": "${SQL_PASSWORD}",
+        "SQL_ENCRYPT": "true",
+        "SQL_TRUST_SERVER_CERTIFICATE": "${SQL_TRUST_SERVER_CERTIFICATE}"
+      }
+    },
+    "elasticsearch": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "elasticsearch-logs-mcp"
+      ],
+      "env": {
+        "ELASTICSEARCH_BASE_URL": "${ELASTICSEARCH_BASE_URL}",
+        "ELASTICSEARCH_AUTH": "${ELASTICSEARCH_AUTH}",
+        "ELASTICSEARCH_API_KEY": "${ELASTICSEARCH_API_KEY}",
+        "ELASTICSEARCH_TARGETS": "${ELASTICSEARCH_TARGETS}"
+      }
+    }
+  }
+}

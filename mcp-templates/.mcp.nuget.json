@@ -1,0 +1,82 @@
+{
+  "mcpServers": {
+    "camunda": {
+      "command": "dnx",
+      "args": [
+        "GenericMcp.Camunda",
+        "--yes"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "CAMUNDA_BASE_URL": "${CAMUNDA_BASE_URL}",
+        "CAMUNDA_VERSION": "auto",
+        "CAMUNDA_AUTH": "${CAMUNDA_AUTH}",
+        "CAMUNDA_USERNAME": "${CAMUNDA_USERNAME}",
+        "CAMUNDA_PASSWORD": "${CAMUNDA_PASSWORD}",
+        "MCP_MODE": "read-only"
+      }
+    },
+    "keycloak": {
+      "command": "dnx",
+      "args": [
+        "GenericMcp.Keycloak",
+        "--yes"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "KEYCLOAK_BASE_URL": "${KEYCLOAK_BASE_URL}",
+        "KEYCLOAK_REALM": "${KEYCLOAK_REALM}",
+        "KEYCLOAK_AUTH": "${KEYCLOAK_AUTH}",
+        "KEYCLOAK_CLIENT_ID": "${KEYCLOAK_CLIENT_ID}",
+        "KEYCLOAK_CLIENT_SECRET": "${KEYCLOAK_CLIENT_SECRET}",
+        "KEYCLOAK_REALM_ALLOWLIST": "${KEYCLOAK_REALM_ALLOWLIST}",
+        "KEYCLOAK_PROTECTED_REALMS": "master",
+        "MCP_MODE": "read-only"
+      }
+    },
+    "arcgis": {
+      "command": "dnx",
+      "args": [
+        "GenericMcp.ArcGis",
+        "--yes"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "ARCGIS_SERVER_URL": "${ARCGIS_SERVER_URL}",
+        "ARCGIS_AUTH": "${ARCGIS_AUTH}",
+        "ARCGIS_PROXY_URL": "${ARCGIS_PROXY_URL}",
+        "ARCGIS_LOCK_LAYER": "${ARCGIS_LOCK_LAYER}"
+      }
+    },
+    "sql": {
+      "command": "dnx",
+      "args": [
+        "GenericMcp.SqlServer",
+        "--yes"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "SQL_SERVER": "${SQL_SERVER}",
+        "SQL_DATABASES": "${SQL_DATABASES}",
+        "SQL_AUTHENTICATION": "${SQL_AUTHENTICATION}",
+        "SQL_USERNAME": "${SQL_USERNAME}",
+        "SQL_PASSWORD": "${SQL_PASSWORD}",
+        "SQL_TRUST_SERVER_CERTIFICATE": "true"
+      }
+    },
+    "elasticsearch": {
+      "command": "dnx",
+      "args": [
+        "GenericMcp.Elasticsearch",
+        "--yes"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "ELASTICSEARCH_BASE_URL": "${ELASTICSEARCH_BASE_URL}",
+        "ELASTICSEARCH_AUTH_SCHEME": "${ELASTICSEARCH_AUTH_SCHEME}",
+        "ELASTICSEARCH_API_KEY": "${ELASTICSEARCH_API_KEY}",
+        "ELASTICSEARCH_TARGETS": "${ELASTICSEARCH_TARGETS}"
+      }
+    }
+  }
+}
