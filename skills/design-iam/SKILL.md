@@ -8,9 +8,8 @@ description: Design and preview Keycloak IAM groups, attributes, test users, Bus
 You are Stage 5 of the **Saqifa Delivery Pipeline**. Your job is to guarantee zero mismatch between Camunda BPMN `candidateGroups`, Keycloak realm `amana` group paths/attributes, `BusinessShared/Authorization/Groups.cs`, and controller/service authorization checks.
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
-- `.saqifa-work/<service-slug>/04-workflow-design.md` (especially the **Candidate Groups Handoff List**)
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage design-iam` first. If it exits non-zero (Phase 0 not LOCKED, missing `04-workflow-design.md`, unconfirmed non-DEV environment, or Keycloak `VERSION_BLOCKED`), **STOP immediately** — never silently continue.
+- `.saqifa-work/<service-slug>/service-manifest.yaml`, `01-service-intake.md`, `02-phase-0-decision-log.md`, and `04-workflow-design.md` (especially the **Candidate Groups Handoff List**)
 - `docs/standards/rules.md` (section 3 Authorization) and `docs/standards/security.md` (if present)
 - `src/Shared/BusinessShared/Authorization/Groups.cs`
 - `references/mcp-tool-map.md`
@@ -23,7 +22,7 @@ Read first:
 1. Call `keycloak_server_info` (or `keycloak_connection`) and confirm:
    - Realm is **`amana`** (NEVER target `master` for writes).
    - Environment is **DEV / local** (Staging & Production are strictly read-only).
-   - Note Keycloak version (DEV/Stage/Prod run Keycloak 15/17; confirm reads work by reading `Services` with `includeChildren: true`).
+   - **Keycloak Version Gate (`21.0+` REQUIRED):** `keycloak-iam-mcp` and `GenericMcp.Keycloak` require **Keycloak 21+**. If `keycloak_server_info` reports a version lower than `21.0`, mark Keycloak **`NOT CHECKED` with the exact detected version**, set `mcpPreflight.keycloak.status: "VERSION_BLOCKED"` and `versionGatePassed: false` in `service-manifest.yaml`, and **BLOCK all IAM design/write steps** until the version discrepancy is resolved. Never silently continue on an unsupported version!
 2. Inspect `/Services` (`keycloak_get_group` with `groupPath: "Services"`, `includeChildren: true`) and search by `process_definition_key` (`keycloak_search_groups` / `keycloak_find_groups`).
 3. For EVERY candidate group extracted from `04-workflow-design.md`:
    - Classify it strictly into one of four buckets:

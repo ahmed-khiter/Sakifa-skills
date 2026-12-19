@@ -10,9 +10,8 @@ You are Stage 6 of the **Saqifa Delivery Pipeline**. Your job is to ground every
 *(If Phase 0 explicitly locked that this service has ZERO GIS touchpoints, write a brief `06-gis-design.md` recording "No GIS touchpoints — confirmed in Phase 0" and hand off immediately to `/saqifa-skills:plan-implementation`.)*
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
-- `.saqifa-work/<service-slug>/03-database-design.md`
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage design-gis` first. If it exits non-zero (Phase 0 not LOCKED, missing `05-iam-design.md`, or ArcGIS `VERSION_BLOCKED`), **STOP immediately** — never silently continue.
+- `.saqifa-work/<service-slug>/service-manifest.yaml`, `01-service-intake.md`, `02-phase-0-decision-log.md`, `03-database-design.md`
 - `docs/standards/rules.md` (section 3 GIS Backend Rules & section 4 GIS Components)
 - `docs/standards/gis.md` (if present in repo)
 - `references/mcp-tool-map.md`
@@ -23,7 +22,7 @@ Read first:
 ## Step 1: Live DEV ArcGIS Inspection (Strictly Read-Only)
 
 Use the GIS MCP (`arcgis_*` or `gis_*` — see `references/mcp-tool-map.md`):
-1. Check health/connection (`arcgis_server_info` on npm, or `gis_connection` / `gis_health` on NuGet).
+1. Check health/connection and REST version (`arcgis_server_info` on npm, or `gis_connection` / `gis_health` on NuGet). **Version Gate (`10.6+` REQUIRED):** If ArcGIS Server reports a version below `10.6`, mark ArcGIS **`NOT CHECKED` with the exact detected version**, set `mcpPreflight.arcgis.status: "VERSION_BLOCKED"` and `versionGatePassed: false` in `service-manifest.yaml`, and **BLOCK** GIS design until resolved. Never silently continue.
 2. Browse service catalog (`gis_catalog` / `arcgis_list_services` / `gis_list_services`) to locate every MapServer / FeatureServer referenced in the SRS or sibling `appsettings.json`.
 3. For EVERY target layer, inspect live metadata:
    - `arcgis_layer_info` / `gis_layer_info`: exact layer ID, geometry type (Point / Polyline / Polygon), spatial reference WKID, capabilities (Query / Create / Update / Delete), exact field names, SQL/ESRI types, lengths, nullable flags, and `OBJECTID` / `GLOBALID` fields.

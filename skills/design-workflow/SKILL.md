@@ -8,9 +8,8 @@ description: Design, validate, and preview-check a Camunda 7 BPMN workflow for a
 You are Stage 4 of the **Saqifa Delivery Pipeline**. Your job is to turn the locked Phase 0 workflow rules and database states into a 100% HB 11-compliant Camunda 7 BPMN definition, decision-validation matrix, and process variable contract — verified against live DEV Camunda without deploying silently.
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
-- `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`
-- `.saqifa-work/<service-slug>/03-database-design.md`
+- **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage design-workflow` first. If it exits non-zero (Phase 0 not LOCKED, missing `03-database-design.md`, unconfirmed non-DEV environment, or Camunda `VERSION_BLOCKED`), **STOP immediately** — never silently continue.
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` .. `03-database-design.md`
 - `docs/standards/rules.md` (section 3 Camunda BPMN)
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
@@ -19,7 +18,7 @@ Read first:
 
 ## Step 1: Live DEV Camunda & Codebase Cross-Check (Read-Only)
 
-1. Verify Camunda MCP status (`camunda_server_info` / `camunda_connection`). Confirm version `7.x`, environment (`DEV` / local), and mode.
+1. Verify Camunda MCP status (`camunda_server_info` / `camunda_connection`). Confirm version (`>= 7.15` for Camunda 7), environment (`DEV` / local), and mode. If a lower/unsupported version is returned, record `status: "VERSION_BLOCKED"` + `NOT CHECKED` with the exact version in `service-manifest.yaml` and **STOP** (never silently continue).
 2. Check for process key collisions and inspect deployed versions via `camunda_list_process_definitions` / `camunda_list_deployments` (and `camunda_get_process_definition` with `includeBpmn: true` or `camunda_get_definition` with `includeXml: true` if updating an existing process).
 3. If the BPMN calls another service (`callActivity`), verify the target process key exists on DEV and check its expected input/output variables.
 4. Check `src/Shared/BusinessShared/Camunda/DecisionStatusEnum.cs` and `ProcessVariables.cs` in the repo so you reuse existing enum values and variable constants (no magic numbers or strings).

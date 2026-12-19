@@ -42,13 +42,27 @@ Read first (when present in the repo):
 
 Probe all 5 MCP servers in read-only mode (using whichever npm or NuGet tool name is registered — see `references/mcp-tool-map.md`):
 
-1. **Camunda:** `camunda_server_info` (or `camunda_connection` with `action: "status"`). Verify version (`7.x`), mode (`read-only` vs `read-write`), and confirm environment is **DEV / local** (never Stage or Production for writes).
-2. **Keycloak:** `keycloak_server_info` (or `keycloak_connection`), then verify realm `amana` and read `/Services` (`keycloak_get_group` with `groupPath: "Services"`, `includeChildren: true`).
-3. **ArcGIS / GIS:** `arcgis_server_info` (npm) or `gis_connection` / `gis_health` (NuGet). Verify server reachability (no secrets or raw internal IPs written to artifacts).
-4. **SQL Server:** `sql_server_info` / `sql_list_databases` (npm) or `sql_connection` / `sql_catalog` (NuGet). Verify read-only DB access.
-5. **Elasticsearch:** `elasticsearch_server_info` (npm) or `elasticsearch_connection` (NuGet). Verify log search availability.
+1. **Camunda:** `camunda_server_info` (or `camunda_connection` with `action: "status"`). Verify version (`>= 7.15` for Camunda 7, or `>= 8.5` for Camunda 8; MBMU uses `7.x`), mode (`read-only` vs `read-write`), and environment (`dev` / `local`).
+2. **Keycloak:** `keycloak_server_info` (or `keycloak_connection`). Verify version (**MUST be Keycloak `21.0+`** for `keycloak-iam-mcp` / `GenericMcp.Keycloak`), realm `amana`, and read `/Services` (`keycloak_get_group` with `groupPath: "Services"`, `includeChildren: true`).
+3. **ArcGIS / GIS:** `arcgis_server_info` (npm) or `gis_connection` / `gis_health` (NuGet). Verify server reachability and REST version (`>= 10.6`) — no secrets or raw internal IPs written to artifacts.
+4. **SQL Server:** `sql_server_info` / `sql_list_databases` (npm) or `sql_connection` / `sql_catalog` (NuGet). Verify read-only DB access (`>= 13.0` / SQL Server 2016+).
+5. **Elasticsearch:** `elasticsearch_server_info` (npm) or `elasticsearch_connection` (NuGet). Verify read-only log search availability (`>= 7.0`).
 
-> **Fallback Rule:** If any MCP is offline, unauthenticated, or disabled, record it as `NOT CHECKED` with the exact reason — never mark it healthy, and continue.
+### Environment Safety Hard Stop (MANDATORY — NEVER SILENTLY CONTINUE)
+Because MCP servers have no built-in environment boundary (safety relies on credentials and endpoint URLs):
+- If **ANY** MCP reports a non-DEV environment (`stage`, `production`, or `unknown` host not matching DEV `appsettings.json`) **OR** reports `mode: "read-write"` outside `dev`/`local`:
+  1. **HARD STOP IMMEDIATELY.** Set `environmentSafety.nonDevDetected: true` (and/or `readWriteOutsideDev: true`) and `environmentSafety.humanConfirmationRequired: true` in `service-manifest.yaml`.
+  2. Present the exact server URL(s), mode(s), and risk to the developer.
+  3. **Refuse to proceed** to `grill-srs` or any downstream stage (`check-stage-gate.ps1` will deterministically block with exit code `2`) until the developer either switches to read-only DEV credentials OR explicitly confirms read-only inspection and you record `humanConfirmationRecorded: true`, `confirmedBy`, and `confirmedAt` (GMT+3) in BOTH `01-service-intake.md` and `service-manifest.yaml`.
+
+### Supported Version Gates (MANDATORY — NEVER SILENTLY CONTINUE)
+| MCP System | Minimum Supported Version | On Lower / Unrecognized Version |
+|---|---|---|
+| **Keycloak** (`keycloak-iam-mcp` / `GenericMcp.Keycloak`) | **`21.0+`** | Mark `NOT CHECKED` with exact detected version, set `status: "VERSION_BLOCKED"` & `versionGatePassed: false` in `service-manifest.yaml`, and **BLOCK** `design-iam` and all Keycloak writes until resolved. |
+| **Camunda** (`camunda-workflow-mcp` / `GenericMcp.Camunda`) | **`7.15+`** (or `8.5+`) | Mark `NOT CHECKED` with exact detected version, set `status: "VERSION_BLOCKED"` & `versionGatePassed: false`, and **BLOCK** `design-workflow` and all BPMN deploys until resolved. |
+| **ArcGIS Server** (`arcgis-server-mcp` / `GenericMcp.ArcGis`) | **`10.6+`** | Mark `NOT CHECKED` with exact detected version, set `status: "VERSION_BLOCKED"` & `versionGatePassed: false`, and **BLOCK** `design-gis` when `capabilities.gis == true` until resolved. |
+
+> **Offline Fallback Rule:** If any MCP is offline, unauthenticated, or disabled (distinct from a version failure), record `status: "NOT_CHECKED"` with the exact reason — never mark it healthy, and record every affected item as `NOT CHECKED` in `## Checked vs Assumed`.
 
 ---
 
