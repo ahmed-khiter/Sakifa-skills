@@ -125,7 +125,7 @@ try {
     [System.IO.File]::WriteAllText($m1, $t1, (New-Object System.Text.UTF8Encoding($false)))
     $r1 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n1, '-Stage', 'design-db', '-Json')
     if ($r1.ExitCode -ne 2) { throw "Negative test 1 FAILED: DRAFT Phase 0 did not block design-db (exit $($r1.ExitCode))." }
-    Write-Host "[PASS] Neg 1/4: DRAFT Phase 0 deterministically blocked design-db." -ForegroundColor Green
+    Write-Host "[PASS] Neg 1/7: DRAFT Phase 0 deterministically blocked design-db." -ForegroundColor Green
 
     # Neg 2: Non-DEV without confirmation blocks grill-srs
     $n2 = New-NegCopy 'neg-nondev'
@@ -136,7 +136,7 @@ try {
     [System.IO.File]::WriteAllText($m2, $t2, (New-Object System.Text.UTF8Encoding($false)))
     $r2 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n2, '-Stage', 'grill-srs', '-Json')
     if ($r2.ExitCode -ne 2) { throw "Negative test 2 FAILED: Unconfirmed non-DEV did not block grill-srs (exit $($r2.ExitCode))." }
-    Write-Host "[PASS] Neg 2/4: Unconfirmed non-DEV environment deterministically blocked grill-srs." -ForegroundColor Green
+    Write-Host "[PASS] Neg 2/7: Unconfirmed non-DEV environment deterministically blocked grill-srs." -ForegroundColor Green
 
     # Neg 3: Keycloak VERSION_BLOCKED (< 21) blocks design-iam
     $n3 = New-NegCopy 'neg-kc-version'
@@ -145,14 +145,41 @@ try {
     [System.IO.File]::WriteAllText($m3, $t3, (New-Object System.Text.UTF8Encoding($false)))
     $r3 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n3, '-Stage', 'design-iam', '-Json')
     if ($r3.ExitCode -ne 2) { throw "Negative test 3 FAILED: Keycloak VERSION_BLOCKED did not block design-iam (exit $($r3.ExitCode))." }
-    Write-Host "[PASS] Neg 3/4: Keycloak version < 21 deterministically blocked design-iam." -ForegroundColor Green
+    Write-Host "[PASS] Neg 3/7: Keycloak version < 21 deterministically blocked design-iam." -ForegroundColor Green
 
     # Neg 4: Missing prerequisite artifact blocks design-workflow
     $n4 = New-NegCopy 'neg-missing-db'
     Remove-Item -LiteralPath (Join-Path $n4 '03-database-design.md') -Force
     $r4 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n4, '-Stage', 'design-workflow', '-Json')
     if ($r4.ExitCode -ne 2) { throw "Negative test 4 FAILED: Missing 03-database-design.md did not block design-workflow (exit $($r4.ExitCode))." }
-    Write-Host "[PASS] Neg 4/4: Missing prerequisite artifact deterministically blocked design-workflow." -ForegroundColor Green
+    Write-Host "[PASS] Neg 4/7: Missing prerequisite artifact deterministically blocked design-workflow." -ForegroundColor Green
+
+    # Neg 5: Camunda VERSION_BLOCKED blocks design-workflow
+    $n5 = New-NegCopy 'neg-camunda-version'
+    $m5 = Join-Path $n5 'service-manifest.yaml'
+    $t5 = [regex]::Replace((Get-Content -Raw -LiteralPath $m5), '(camunda:\r?\n\s+status:\s+)"OK"(\r?\n(?:.*\r?\n){0,5}?\s+versionGatePassed:\s+)true', '$1"VERSION_BLOCKED"$2false')
+    [System.IO.File]::WriteAllText($m5, $t5, (New-Object System.Text.UTF8Encoding($false)))
+    $r5 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n5, '-Stage', 'design-workflow', '-Json')
+    if ($r5.ExitCode -ne 2) { throw "Negative test 5 FAILED: Camunda VERSION_BLOCKED did not block design-workflow (exit $($r5.ExitCode))." }
+    Write-Host "[PASS] Neg 5/7: Camunda VERSION_BLOCKED deterministically blocked design-workflow." -ForegroundColor Green
+
+    # Neg 6: ArcGIS VERSION_BLOCKED blocks design-gis
+    $n6 = New-NegCopy 'neg-arcgis-version'
+    $m6 = Join-Path $n6 'service-manifest.yaml'
+    $t6 = [regex]::Replace((Get-Content -Raw -LiteralPath $m6), '(arcgis:\r?\n\s+status:\s+)"OK"(\r?\n(?:.*\r?\n){0,5}?\s+versionGatePassed:\s+)true', '$1"VERSION_BLOCKED"$2false')
+    [System.IO.File]::WriteAllText($m6, $t6, (New-Object System.Text.UTF8Encoding($false)))
+    $r6 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n6, '-Stage', 'design-gis', '-Json')
+    if ($r6.ExitCode -ne 2) { throw "Negative test 6 FAILED: ArcGIS VERSION_BLOCKED did not block design-gis (exit $($r6.ExitCode))." }
+    Write-Host "[PASS] Neg 6/7: ArcGIS VERSION_BLOCKED deterministically blocked design-gis." -ForegroundColor Green
+
+    # Neg 7: Duplicate openQuestions id fails validate-manifest.ps1
+    $n7 = New-NegCopy 'neg-dup-question'
+    $m7 = Join-Path $n7 'service-manifest.yaml'
+    $t7 = (Get-Content -Raw -LiteralPath $m7) -replace 'id: "Q-002"', 'id: "Q-001"'
+    [System.IO.File]::WriteAllText($m7, $t7, (New-Object System.Text.UTF8Encoding($false)))
+    $r7 = Invoke-PsScript -Script $ValidateManifest -ScriptArgs @('-Path', $m7, '-Json')
+    if ($r7.ExitCode -eq 0) { throw "Negative test 7 FAILED: Duplicate Q-001 id was not rejected by validate-manifest.ps1." }
+    Write-Host "[PASS] Neg 7/7: Duplicate question ID (Q-001) deterministically rejected by validate-manifest.ps1." -ForegroundColor Green
 } finally {
     if (Test-Path -LiteralPath $TmpNeg) { Remove-Item -LiteralPath $TmpNeg -Recurse -Force }
 }
