@@ -17,8 +17,9 @@ $ErrorActionPreference = 'Stop'
 
 $TestDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $TestDir
-$AuditScript = Join-Path $RepoRoot 'skills\prepare-pr\scripts\audit-pr.ps1'
+$AuditScript = Join-Path (Join-Path (Join-Path (Join-Path $RepoRoot 'skills') 'prepare-pr') 'scripts') 'audit-pr.ps1'
 $TmpRepo = Join-Path $TestDir '.tmp-audit-test'
+$PsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
 
 function Invoke-GitQuiet {
     param([string[]]$GitArgs)
@@ -37,7 +38,8 @@ function Run-AuditJson {
     $prev = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $raw = & powershell -NoProfile -ExecutionPolicy Bypass -File $AuditScript @ExtraArgs -Json 2>$null
+        $baseArgs = if ($PSVersionTable.PSEdition -eq 'Core') { @('-NoProfile', '-File', $AuditScript) } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $AuditScript) }
+        $raw = & $PsExe @baseArgs @ExtraArgs -Json 2>$null
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prev

@@ -25,7 +25,7 @@ $ErrorActionPreference = 'Stop'
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $ScriptDir
 if ([string]::IsNullOrWhiteSpace($FixtureDir)) {
-    $FixtureDir = Join-Path $RepoRoot 'tests\fixtures\sample-service'
+    $FixtureDir = Join-Path (Join-Path (Join-Path $RepoRoot 'tests') 'fixtures') 'sample-service'
 }
 
 $InputsDir = Join-Path $FixtureDir 'inputs'
@@ -34,13 +34,15 @@ $WorkDir = Join-Path $FixtureDir 'expected-work'
 $ValidateManifest = Join-Path $ScriptDir 'validate-manifest.ps1'
 $ValidateMetrics = Join-Path $ScriptDir 'validate-metrics.ps1'
 $CheckGate = Join-Path $ScriptDir 'check-stage-gate.ps1'
+$PsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
 
 function Invoke-PsScript {
     param([string]$Script, [string[]]$ScriptArgs)
     $prev = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $Script @ScriptArgs 2>&1
+        $baseArgs = if ($PSVersionTable.PSEdition -eq 'Core') { @('-NoProfile', '-File', $Script) } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Script) }
+        $out = & $PsExe @baseArgs @ScriptArgs 2>&1
         return [pscustomobject]@{ ExitCode = $LASTEXITCODE; Output = ($out -join "`n") }
     } finally {
         $ErrorActionPreference = $prev
@@ -104,7 +106,7 @@ foreach ($st in $gatedStages) {
 }
 
 Write-Host "=== 5. Negative stage gate checks (deterministic blocking) ===" -ForegroundColor Cyan
-$TmpNeg = Join-Path $RepoRoot 'tests\.tmp-eval-neg'
+$TmpNeg = Join-Path (Join-Path $RepoRoot 'tests') '.tmp-eval-neg'
 if (Test-Path -LiteralPath $TmpNeg) { Remove-Item -LiteralPath $TmpNeg -Recurse -Force }
 try {
     # Helper to clone expected-work cleanly

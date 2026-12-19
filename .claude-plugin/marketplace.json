@@ -6,7 +6,7 @@
     "name": "Ahmed Khaled Atyia"
   },
   "metadata": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Chained 11-step delivery workflow + daily existing-service enhancement workflow for MBMU / Saqifa microservices: intake, SRS grilling, DB, Camunda BPMN, Keycloak IAM, ArcGIS GIS, phased planning, gated phase implementation, live 5-MCP verification, Arabic/developer handoff guides, automated PR audit, and enhance-service."
   },
   "plugins": [
@@ -14,7 +14,7 @@
       "name": "saqifa-skills",
       "description": "12 MBMU / Saqifa delivery skills (11-step new-service pipeline + daily enhance-service workflow) with 5-MCP integration and deterministic PR audit script.",
       "source": "./",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "development",
       "keywords": [
         "saqifa",

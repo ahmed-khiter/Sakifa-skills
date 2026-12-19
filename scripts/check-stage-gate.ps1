@@ -45,7 +45,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-Import-Module (Join-Path $ScriptDir 'lib\YamlLite.psm1') -Force
+Import-Module (Join-Path (Join-Path $ScriptDir 'lib') 'YamlLite.psm1') -Force
+$PsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
 
 $reasons = New-Object System.Collections.Generic.List[string]
 
@@ -99,7 +100,8 @@ if (-not (Test-Path -LiteralPath $manifestPath)) {
     $prev = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $valOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $valScript -Path $manifestPath -Json 2>$null
+        $psArgs = if ($PSVersionTable.PSEdition -eq 'Core') { @('-NoProfile', '-File', $valScript, '-Path', $manifestPath, '-Json') } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $valScript, '-Path', $manifestPath, '-Json') }
+        $valOut = & $PsExe @psArgs 2>$null
         $valExit = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prev

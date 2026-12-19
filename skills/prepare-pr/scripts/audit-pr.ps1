@@ -177,7 +177,8 @@ foreach ($ctrl in $newControllers) {
 # 4. Optional Source-of-Truth Promotion Enforcement when -WorkDir is supplied
 if (-not [string]::IsNullOrWhiteSpace($WorkDir)) {
     $manifestPath = Join-Path $WorkDir 'service-manifest.yaml'
-    $yamlModule = Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)))) 'scripts\lib\YamlLite.psm1'
+    $repoBase = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)))
+    $yamlModule = Join-Path (Join-Path (Join-Path $repoBase 'scripts') 'lib') 'YamlLite.psm1'
     if (-not (Test-Path -LiteralPath $manifestPath)) {
         Add-Finding -Severity 'BLOCKING' -Category 'Source of Truth' -Location $manifestPath `
             -Rule 'Promotion Rule' -Detail 'WorkDir was provided but service-manifest.yaml is missing.'

@@ -18,7 +18,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-Import-Module (Join-Path $ScriptDir 'lib\YamlLite.psm1') -Force
+Import-Module (Join-Path (Join-Path $ScriptDir 'lib') 'YamlLite.psm1') -Force
 
 $errors = New-Object System.Collections.Generic.List[string]
 

@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate JSON manifests & MCP templates
+      - name: Validate JSON manifests, MCP templates & JSON Schemas
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -23,7 +23,9 @@ jobs:
             'plugin.json',
             'mcp_config.json',
             'mcp-templates/.mcp.npm.json',
-            'mcp-templates/.mcp.nuget.json'
+            'mcp-templates/.mcp.nuget.json',
+            'schemas/service-manifest.schema.json',
+            'schemas/run-metrics.schema.json'
           )
           foreach ($file in $jsons) {
             if (-not (Test-Path $file)) { throw "Missing JSON file: $file" }
@@ -31,11 +33,25 @@ jobs:
             Write-Host "[OK] JSON valid: $file"
           }
 
-      - name: Verify self-contained skill references are in sync
+      - name: Enforce reference drift & Last-Reviewed/Owner metadata
         shell: pwsh
         run: pwsh -NoProfile -File ./scripts/sync-skill-refs.ps1 -Check
 
-      - name: Validate SKILL.md frontmatter, handoffs, and relative links
+      - name: Validate manifest & metrics templates
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File ./scripts/validate-manifest.ps1 -Path ./templates/service-manifest.yaml
+          pwsh -NoProfile -File ./scripts/validate-metrics.ps1 -Path ./templates/run-metrics.yaml
+
+      - name: Run behavior evals & positive/negative stage-gate checks
+        shell: pwsh
+        run: pwsh -NoProfile -File ./scripts/validate-eval-fixture.ps1
+
+      - name: Run audit-pr.ps1 deterministic test suite (clean vs seeded violations)
+        shell: pwsh
+        run: pwsh -NoProfile -File ./tests/test-audit-pr.ps1
+
+      - name: Validate SKILL.md frontmatter, handoffs, and self-contained links
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -59,7 +75,6 @@ jobs:
             if ($raw -match '\.\./\.\./references/') {
               throw "Found non-portable '../../references/' path in $($dir.Name)/SKILL.md (use self-contained 'references/')"
             }
-            # Verify every referenced local file under references/ exists inside the skill folder
             $refMatches = [regex]::Matches($raw, 'references/[A-Za-z0-9_.\-]+\.md')
             foreach ($m in $refMatches) {
               $expected = Join-Path $dir.FullName $m.Value
@@ -70,11 +85,11 @@ jobs:
             Write-Host "[OK] Skill validated: $($dir.Name)"
           }
 
-      - name: Validate PowerShell scripts syntax
+      - name: Validate PowerShell scripts syntax & pure-ASCII portability
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $scripts = Get-ChildItem -Path '.' -Recurse -Filter '*.ps1'
+          $scripts = Get-ChildItem -Path '.' -Recurse -Include '*.ps1','*.psm1'
           foreach ($s in $scripts) {
             $tokens = $null
             $errors = $null
@@ -82,7 +97,12 @@ jobs:
             if ($errors.Count -gt 0) {
               throw "PowerShell syntax error in $($s.FullName): $($errors[0].Message)"
             }
-            Write-Host "[OK] PowerShell syntax valid: $($s.Name)"
+            $bytes = [System.IO.File]::ReadAllBytes($s.FullName)
+            $nonAscii = @($bytes | Where-Object { $_ -gt 127 }).Count
+            if ($nonAscii -gt 0) {
+              throw "Non-ASCII byte(s) ($nonAscii) found in $($s.Name); keep scripts pure ASCII without UTF-8 BOM for PowerShell 5.1/7+ portability."
+            }
+            Write-Host "[OK] PowerShell valid & pure ASCII: $($s.Name)"
           }
 
       - name: Scan for leaked secrets or private IPs
@@ -93,7 +113,7 @@ jobs:
           $ipRegex = '\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b'
           $secretRegex = '(?i)(ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)'
           foreach ($f in $files) {
-            if ($f.Name -eq 'audit-pr.ps1' -or $f.Name -eq 'validate.yml') { continue }
+            if ($f.Name -in @('audit-pr.ps1','validate.yml','test-audit-pr.ps1','scan-public-hygiene.ps1')) { continue }
             $content = Get-Content -Raw $f.FullName
             if ($content -match $ipRegex) { throw "Private IP detected in $($f.FullName)" }
             if ($content -match $secretRegex) { throw "Possible secret/key detected in $($f.FullName)" }

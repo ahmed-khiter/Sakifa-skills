@@ -5,7 +5,7 @@
 > **حزمة مهارات احترافية قابلة للتثبيت بأسلوب Matt Pocock** تقود المطوّر والوكيل الذكي خطوة بخطوة — سواءً عند بناء **خدمة جديدة بالكامل** من متطلبات الـ BA (`User Story + SRS + GIS Layers + Camunda`) حتى فتح الـ Pull Request، أو في **الشغل اليومي لتعديل خدمة قائمة وإصلاح الأخطاء** — مع ربط مباشر بـ **5 خوادم MCP** وفحص حتمي آلي للـ PR وتطبيق صارم لمعايير هندسة منصة سقيفة (MBMU).
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational.svg)
+![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-informational.svg)
 ![Skills: 12](https://img.shields.io/badge/Skills-12%20(11%20Pipeline%20%2B%20Daily%20Enhance)-brightgreen.svg)
 ![MCP Servers: 5](https://img.shields.io/badge/MCP%20Servers-5%20(npm%20%26%20NuGet)-orange.svg)
 ![Compatible](https://img.shields.io/badge/Works%20With-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Codex-purple.svg)
@@ -125,12 +125,29 @@ flowchart LR
 | **SQL Server** | `sqlserver-readonly-mcp` | `GenericMcp.SqlServer` | قراءة فقط بشكل صارم (`SELECT` فقط) |
 | **Elasticsearch** | `elasticsearch-logs-mcp` | `GenericMcp.Elasticsearch` | قراءة فقط بشكل صارم |
 
-### خطوات الربط السريع
-1. راجع المتغيرات المطلوبة في [`.env.example`](.env.example) واضبطها في بيئتك المحلية (**لا ترفع أي كلمة مرور أو Token أبداً**).
-2. اختر القالب المناسب وانسخه إلى جذر مشروعك باسم `.mcp.json`:
+### خطوات الربط السريع وسياسة فصل بيانات الدخول حسب البيئة (Per-Environment Credential Separation)
+1. **مبدأ الأمان الحاسم:** خوادم MCP لا تملك مفهوماً داخلياً لـ DEV مقابل Stage أو Production — الحماية تعتمد على **الحسابات والـ URLs التي تمررها**. لذلك:
+   - خصّص **حساباً منفصلاً لكل بيئة** (`dev-mcp-reader` منفصل عن `stage-mcp-reader` و `prod-mcp-reader`).
+   - اجعل الوضع الافتراضي دائماً **`read-only`** (`MCP_MODE=read-only`). لا تفعّل `read-write` إلا على DEV/local بحساب DEV محدود الصلاحيات فقط.
+   - حسابات SQL (`db_datareader` فقط) و ArcGIS و Elasticsearch يجب أن تكون للقراءة فقط دائماً.
+   - عند اكتشاف أي بيئة غير DEV أو وضع `read-write` خارج DEV، يتوقف `/saqifa-skills:start-service` فوراً (**Hard Stop**) ويمنع `check-stage-gate.ps1` أي مرحلة لاحقة حتى يتم تسجيل موافقة بشرية صريحة.
+2. راجع المتغيرات المطلوبة في [`.env.example`](.env.example) واضبطها في بيئتك المحلية (**لا ترفع أي كلمة مرور أو Token أبداً**).
+3. اختر القالب المناسب وانسخه إلى جذر مشروعك باسم `.mcp.json`:
    - **مستخدمو npm / Node.js:** [`mcp-templates/.mcp.npm.json`](mcp-templates/.mcp.npm.json)
    - **مستخدمو .NET 10 / NuGet:** [`mcp-templates/.mcp.nuget.json`](mcp-templates/.mcp.nuget.json)
    - **مستخدمو Antigravity Plugin:** يُقرأ [`mcp_config.json`](mcp_config.json) تلقائياً عند تفعيل الإضافة.
+
+---
+
+## النضج الهندسي والتحقق الآلي | Engineering Maturity, State, Gates & Docs
+
+- **حالة مهيكلة (`service-manifest.yaml`):** مخطط [`schemas/service-manifest.schema.json`](schemas/service-manifest.schema.json) + قالب [`templates/service-manifest.yaml`](templates/service-manifest.yaml) + مدقّق [`scripts/validate-manifest.ps1`](scripts/validate-manifest.ps1) (القيم المجهولة تبقى `null` دائماً).
+- **بوابات حتمية (`check-stage-gate.ps1`):** لا تبدأ أي مرحلة بدون وجود وتحقق مخرج المرحلة السابقة، وقفل Phase 0 (`LOCKED`)، وتجاوز بوابات الإصدارات (`Keycloak 21+`, `Camunda 7.15+`, `ArcGIS 10.6+`)، وموافقة الأمان عند أي بيئة غير DEV.
+- **قواعد الترقية ومصدر الحقيقة:** [`docs/promotion-rules.md`](docs/promotion-rules.md) (ما يُرقّى إلى `docs/services/<ServiceName>/` مقابل ما يبقى مؤقتاً في `.saqifa-work/`).
+- **قواعد الفشل والاستئناف و `Checked vs Assumed`:** [`references/failure-and-resume-rules.md`](references/failure-and-resume-rules.md).
+- **مقاييس الأداء لكل تشغيل (`run-metrics.yaml`):** [`schemas/run-metrics.schema.json`](schemas/run-metrics.schema.json) + [`scripts/validate-metrics.ps1`](scripts/validate-metrics.ps1).
+- **اختبارات سلوكية و Eval Fixtures:** [`tests/fixtures/sample-service/`](tests/fixtures/sample-service/) + [`scripts/validate-eval-fixture.ps1`](scripts/validate-eval-fixture.ps1) + [`tests/test-audit-pr.ps1`](tests/test-audit-pr.ps1).
+- **وثائق المنتج والإصدارات:** [`CHANGELOG.md`](CHANGELOG.md) | [`COMPATIBILITY.md`](COMPATIBILITY.md) | [`docs/worked-example.md`](docs/worked-example.md) | [`docs/update-policy.md`](docs/update-policy.md) | [`docs/public-repo-hygiene-report.md`](docs/public-repo-hygiene-report.md) *(تقرير فقط بدون إعادة كتابة)*.
 
 ---
 
