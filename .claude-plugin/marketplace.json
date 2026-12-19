@@ -3,8 +3,7 @@
   "name": "saqifa-skills",
   "description": "End-to-end MBMU / Saqifa service delivery skills plugin powered by the 5 generic enterprise MCPs (Camunda, Keycloak, ArcGIS, SQL Server, Elasticsearch).",
   "owner": {
-    "name": "Saqifa Engineering Team",
-    "email": "platform-engineering@example.invalid"
+    "name": "Ahmed Khaled Atyia"
   },
   "metadata": {
     "version": "1.0.0",

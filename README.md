@@ -28,7 +28,7 @@
 ### 1. Claude Code Plugin Marketplace *(موصى به — يظهر `/saqifa-skills:*` مثل Matt Pocock)*
 
 ```text
-/plugin marketplace add <YOUR_GITHUB_ORG_OR_USER>/saqifa-skills
+/plugin marketplace add ahmed-khiter/Sakifa-skills
 /plugin install saqifa-skills@saqifa-skills
 ```
 
@@ -37,7 +37,7 @@
 ### 2. Cross-Agent CLI (`npx skills add`) *(Claude Code, Cursor, Codex, Windsurf, Antigravity)*
 
 ```bash
-npx skills add <YOUR_GITHUB_ORG_OR_USER>/saqifa-skills
+npx skills add ahmed-khiter/Sakifa-skills
 ```
 
 ### 3. Antigravity Plugin أو التثبيت المحلي الفوري (Windows PowerShell)
