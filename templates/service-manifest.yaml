@@ -1,0 +1,173 @@
+# Canonical machine-readable delivery state for a Saqifa service.
+# Copy to .saqifa-work/<service-slug>/service-manifest.yaml during /saqifa-skills:start-service.
+# RULE: Keep every unknown value explicitly null -- NEVER guess or invent values.
+
+schemaVersion: "1.0"
+
+service:
+  name: "YourServiceName"
+  slug: "your-service-slug"
+  arabicName: null
+  processDefinitionKey: null
+  serviceId: null
+  gatewayPrefix: null
+  port: null
+  workItemId: null
+  referenceSibling: null
+  branch: null
+  mode: "new-service"
+
+environmentSafety:
+  targetEnvironment: null
+  nonDevDetected: false
+  readWriteOutsideDev: false
+  humanConfirmationRequired: false
+  humanConfirmationRecorded: false
+  confirmedBy: null
+  confirmedAt: null
+
+mcpPreflight:
+  camunda:
+    status: "NOT_CHECKED"
+    variant: null
+    environment: null
+    mode: null
+    detectedVersion: null
+    minRequiredVersion: "7.15"
+    versionGatePassed: null
+    checkedAt: null
+  keycloak:
+    status: "NOT_CHECKED"
+    variant: null
+    environment: null
+    mode: null
+    detectedVersion: null
+    minRequiredVersion: "21.0"
+    versionGatePassed: null
+    checkedAt: null
+  arcgis:
+    status: "NOT_CHECKED"
+    variant: null
+    environment: null
+    mode: null
+    detectedVersion: null
+    minRequiredVersion: "10.6"
+    versionGatePassed: null
+    checkedAt: null
+  sql:
+    status: "NOT_CHECKED"
+    variant: null
+    environment: null
+    mode: null
+    detectedVersion: null
+    minRequiredVersion: "13.0"
+    versionGatePassed: null
+    checkedAt: null
+  elasticsearch:
+    status: "NOT_CHECKED"
+    variant: null
+    environment: null
+    mode: null
+    detectedVersion: null
+    minRequiredVersion: "7.0"
+    versionGatePassed: null
+    checkedAt: null
+
+capabilities:
+  workflow: null
+  identity: null
+  gis: null
+  data: null
+  integrations: null
+  reports: null
+  jobs: null
+
+phase0:
+  status: "DRAFT"
+  lockedAt: null
+  approvedBy: null
+
+openQuestions: []
+
+lockedDecisions: []
+
+stages:
+  start-service:
+    status: "NOT_STARTED"
+    artifact: "01-service-intake.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  grill-srs:
+    status: "NOT_STARTED"
+    artifact: "02-phase-0-decision-log.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  design-db:
+    status: "NOT_STARTED"
+    artifact: "03-database-design.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  design-workflow:
+    status: "NOT_STARTED"
+    artifact: "04-workflow-design.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  design-iam:
+    status: "NOT_STARTED"
+    artifact: "05-iam-design.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  design-gis:
+    status: "NOT_STARTED"
+    artifact: "06-gis-design.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  plan-implementation:
+    status: "NOT_STARTED"
+    artifact: "07-implementation-plan.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  implement-phase:
+    status: "NOT_STARTED"
+    artifact: "07-implementation-plan.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  verify-and-debug:
+    status: "NOT_STARTED"
+    artifact: "08-verification-report.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  handoff-and-guides:
+    status: "NOT_STARTED"
+    artifact: "09-developer-handoff-and-runbook.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+  prepare-pr:
+    status: "NOT_STARTED"
+    artifact: "11-pr-audit-and-description.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
+
+promotions: []

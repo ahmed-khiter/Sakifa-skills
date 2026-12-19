@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ahmed-khiter/Sakifa-skills/schemas/service-manifest.schema.json",
+  "title": "Saqifa Service Delivery Manifest",
+  "description": "Machine-readable delivery state emitted alongside .saqifa-work/<service-slug>/01-service-intake.md and updated at every pipeline stage. Unknown values MUST stay null (never guessed or invented).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "service",
+    "environmentSafety",
+    "mcpPreflight",
+    "capabilities",
+    "phase0",
+    "openQuestions",
+    "lockedDecisions",
+    "stages",
+    "promotions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "slug",
+        "arabicName",
+        "processDefinitionKey",
+        "serviceId",
+        "gatewayPrefix",
+        "port",
+        "workItemId",
+        "referenceSibling",
+        "branch",
+        "mode"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "arabicName": { "type": ["string", "null"] },
+        "processDefinitionKey": { "type": ["string", "null"] },
+        "serviceId": { "type": ["integer", "string", "null"] },
+        "gatewayPrefix": { "type": ["string", "null"] },
+        "port": { "type": ["integer", "null"] },
+        "workItemId": { "type": ["string", "integer", "null"] },
+        "referenceSibling": { "type": ["string", "null"] },
+        "branch": { "type": ["string", "null"] },
+        "mode": { "type": "string", "enum": ["new-service", "enhance-service"] }
+      }
+    },
+    "environmentSafety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetEnvironment",
+        "nonDevDetected",
+        "readWriteOutsideDev",
+        "humanConfirmationRequired",
+        "humanConfirmationRecorded",
+        "confirmedBy",
+        "confirmedAt"
+      ],
+      "properties": {
+        "targetEnvironment": { "type": ["string", "null"], "enum": ["dev", "local", "stage", "production", "unknown", null] },
+        "nonDevDetected": { "type": "boolean" },
+        "readWriteOutsideDev": { "type": "boolean" },
+        "humanConfirmationRequired": { "type": "boolean" },
+        "humanConfirmationRecorded": { "type": "boolean" },
+        "confirmedBy": { "type": ["string", "null"] },
+        "confirmedAt": { "type": ["string", "null"] }
+      }
+    },
+    "mcpPreflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["camunda", "keycloak", "arcgis", "sql", "elasticsearch"],
+      "properties": {
+        "camunda": { "$ref": "#/$defs/mcpCheck" },
+        "keycloak": { "$ref": "#/$defs/mcpCheck" },
+        "arcgis": { "$ref": "#/$defs/mcpCheck" },
+        "sql": { "$ref": "#/$defs/mcpCheck" },
+        "elasticsearch": { "$ref": "#/$defs/mcpCheck" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow",
+        "identity",
+        "gis",
+        "data",
+        "integrations",
+        "reports",
+        "jobs"
+      ],
+      "properties": {
+        "workflow": { "type": ["boolean", "null"] },
+        "identity": { "type": ["boolean", "null"] },
+        "gis": { "type": ["boolean", "null"] },
+        "data": { "type": ["boolean", "null"] },
+        "integrations": { "type": ["boolean", "null"] },
+        "reports": { "type": ["boolean", "null"] },
+        "jobs": { "type": ["boolean", "null"] }
+      }
+    },
+    "phase0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "lockedAt", "approvedBy"],
+      "properties": {
+        "status": { "type": "string", "enum": ["DRAFT", "LOCKED"] },
+        "lockedAt": { "type": ["string", "null"] },
+        "approvedBy": { "type": ["string", "null"] }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "domain", "owner", "question", "blocking", "status", "answer"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^Q-[0-9]{3,}$" },
+          "domain": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "enum": ["BA", "GIS", "Security", "Platform", "Developer"] },
+          "question": { "type": "string", "minLength": 1 },
+          "blocking": { "type": "boolean" },
+          "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DEFERRED"] },
+          "answer": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "lockedDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "domain", "decision", "rationale", "owner", "decidedAt"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^D-[0-9]{3,}$" },
+          "domain": { "type": "string", "minLength": 1 },
+          "decision": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "decidedAt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start-service",
+        "grill-srs",
+        "design-db",
+        "design-workflow",
+        "design-iam",
+        "design-gis",
+        "plan-implementation",
+        "implement-phase",
+        "verify-and-debug",
+        "handoff-and-guides",
+        "prepare-pr"
+      ],
+      "properties": {
+        "start-service": { "$ref": "#/$defs/stageState" },
+        "grill-srs": { "$ref": "#/$defs/stageState" },
+        "design-db": { "$ref": "#/$defs/stageState" },
+        "design-workflow": { "$ref": "#/$defs/stageState" },
+        "design-iam": { "$ref": "#/$defs/stageState" },
+        "design-gis": { "$ref": "#/$defs/stageState" },
+        "plan-implementation": { "$ref": "#/$defs/stageState" },
+        "implement-phase": { "$ref": "#/$defs/stageState" },
+        "verify-and-debug": { "$ref": "#/$defs/stageState" },
+        "handoff-and-guides": { "$ref": "#/$defs/stageState" },
+        "prepare-pr": { "$ref": "#/$defs/stageState" }
+      }
+    },
+    "promotions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceArtifact", "targetPath", "gate", "approvedBy", "promotedAt", "status"],
+        "properties": {
+          "sourceArtifact": { "type": "string", "minLength": 1 },
+          "targetPath": { "type": "string", "minLength": 1 },
+          "gate": { "type": "string", "minLength": 1 },
+          "approvedBy": { "type": ["string", "null"] },
+          "promotedAt": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["PENDING", "PROMOTED", "SKIPPED"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "mcpCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "variant",
+        "environment",
+        "mode",
+        "detectedVersion",
+        "minRequiredVersion",
+        "versionGatePassed",
+        "checkedAt"
+      ],
+      "properties": {
+        "status": { "type": "string", "enum": ["OK", "NOT_CHECKED", "VERSION_BLOCKED", "ENV_BLOCKED", "ERROR"] },
+        "variant": { "type": ["string", "null"], "enum": ["npm", "nuget", null] },
+        "environment": { "type": ["string", "null"], "enum": ["dev", "local", "stage", "production", "unknown", null] },
+        "mode": { "type": ["string", "null"], "enum": ["read-only", "read-write", null] },
+        "detectedVersion": { "type": ["string", "null"] },
+        "minRequiredVersion": { "type": ["string", "null"] },
+        "versionGatePassed": { "type": ["boolean", "null"] },
+        "checkedAt": { "type": ["string", "null"] }
+      }
+    },
+    "stageState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "artifact", "reRunCount", "verifiedCount", "assumedCount", "lastRunAt"],
+      "properties": {
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "PARTIAL", "COMPLETE", "BLOCKED", "SKIPPED"] },
+        "artifact": { "type": ["string", "null"] },
+        "reRunCount": { "type": "integer", "minimum": 0 },
+        "verifiedCount": { "type": "integer", "minimum": 0 },
+        "assumedCount": { "type": "integer", "minimum": 0 },
+        "lastRunAt": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
