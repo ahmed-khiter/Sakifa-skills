@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Deterministic MBMU / Saqifa standards scanner for git diff (added lines) and working tree hygiene.
 
@@ -26,13 +26,26 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+function Invoke-Git {
+    param([string[]]$GitArgs)
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out = @(& git @GitArgs 2>$null)
+        return [pscustomobject]@{ ExitCode = $LASTEXITCODE; Lines = $out }
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+}
+
 # Ensure we are inside a git repository
-$repoRoot = (& git rev-parse --show-toplevel 2>$null)
-if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($repoRoot)) {
+$rootRes = Invoke-Git @('rev-parse', '--show-toplevel')
+$repoRoot = ($rootRes.Lines -join '').Trim()
+if ($rootRes.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($repoRoot)) {
     throw "Current directory is not inside a Git repository."
 }
 
-$branch = (& git branch --show-current 2>$null).Trim()
+$branch = ((Invoke-Git @('branch', '--show-current')).Lines -join '').Trim()
 $findings = New-Object System.Collections.Generic.List[object]
 
 function Add-Finding {
@@ -64,31 +77,33 @@ if ($protectedBranches -contains $branch) {
 }
 
 # 2. Untracked / staged scratch or artifact files check
-$statusLines = @(& git status --porcelain 2>$null)
+$statusLines = (Invoke-Git @('status', '--porcelain')).Lines
 foreach ($line in $statusLines) {
     if ($line.Length -lt 4) { continue }
     $path = $line.Substring(3).Trim()
-    if ($path -match '(^|[/\\])(\.saqifa-work|bin|obj|TestResults|temp)([/\\]|$)' -or $path -match '\.env(\..+)?$' -and $path -notmatch '\.env\.example$') {
+    if ($path -match '(^|[/\\])(\.saqifa-work|bin|obj|TestResults|temp)([/\\]|$)' -or ($path -match '\.env(\..+)?$' -and $path -notmatch '\.env\.example$')) {
         Add-Finding -Severity 'BLOCKING' -Category 'Git Hygiene' -Location $path `
-            -Rule 'Rules §12 Workspace Hygiene / Secrets' -Detail "Scratch, build output, .saqifa-work, or .env file detected in git status. Keep out of PR."
+            -Rule 'Rules Section 12 Workspace Hygiene / Secrets' -Detail "Scratch, build output, .saqifa-work, or .env file detected in git status. Keep out of PR."
     }
     if ($path -match '(^|[/\\])(ocelot\.json|SharedConfig[/\\])') {
         Add-Finding -Severity 'ADVISORY' -Category 'Approval Gate' -Location $path `
-            -Rule 'HB 19 Rule 7 Human Approval Gate' -Detail "Modified restricted platform file '$path' — confirm Platform Owner approval before merging."
+            -Rule 'HB 19 Rule 7 Human Approval Gate' -Detail "Modified restricted platform file '$path' -- confirm Platform Owner approval before merging."
     }
 }
 
 # 3. Build unified diff (added lines only, 0 context lines so line numbers map cleanly)
 $diffLines = @()
 if ($BaseRef) {
-    $diffLines = @(& git diff --unified=0 "$BaseRef...HEAD" 2>$null)
-    if ($LASTEXITCODE -ne 0) {
-        $diffLines = @(& git diff --unified=0 "$BaseRef" 2>$null)
+    $d = Invoke-Git @('diff', '--unified=0', "$BaseRef...HEAD")
+    if ($d.ExitCode -ne 0) {
+        $d = Invoke-Git @('diff', '--unified=0', $BaseRef)
     }
+    $diffLines = $d.Lines
 } else {
-    $diffLines = @(& git diff --unified=0 HEAD 2>$null)
+    $d = Invoke-Git @('diff', '--unified=0', 'HEAD')
+    $diffLines = $d.Lines
     if ($diffLines.Count -eq 0) {
-        $diffLines = @(& git diff --unified=0 --cached 2>$null)
+        $diffLines = (Invoke-Git @('diff', '--unified=0', '--cached')).Lines
     }
 }
 
@@ -101,11 +116,11 @@ $scanRules = @(
     @{ Severity = 'BLOCKING'; Category = 'Transactions'; Rule = 'HB 7.8 No TransactionScope'; Pattern = '\bnew\s+TransactionScope\b'; FileRegex = '\.cs$'; Detail = 'Use _context.Database.CreateExecutionStrategy() + explicit EF transaction instead of TransactionScope.' },
     @{ Severity = 'BLOCKING'; Category = 'GIS'; Rule = 'GIS District Contract'; Pattern = '\bDISTRICTCODE\b'; FileRegex = '\.(cs|ts|html|sql|json)$'; Detail = 'Never store or send DISTRICTCODE as district ID (not unique); use zero-padded DISTRICT_ID.' },
     @{ Severity = 'BLOCKING'; Category = 'GIS'; Rule = 'GIS TrueCurves Guard'; Pattern = 'returnTrueCurves\s*[:=]\s*true'; FileRegex = '\.(cs|ts)$'; Detail = 'returnTrueCurves must be false (NTS parser crashes on true-curve geometries).' },
-    @{ Severity = 'BLOCKING'; Category = 'Security'; Rule = 'HB 13.1 No Hardcoded Secrets'; Pattern = '(?i)(Password|Pwd|ClientSecret|ApiKey|Bearer)\s*[:=]\s*["'']?(?!\$\{|\<|your-|placeholder|example|dummy)[A-Za-z0-9_\-\.!@#\$%\^&\*]{8,}'; FileRegex = '\.(cs|ts|json|yml|yaml|config|xml)$'; Detail = 'Possible hardcoded credential/secret detected; supply via environment variables or secret store.' },
-    @{ Severity = 'BLOCKING'; Category = 'Security'; Rule = 'Rules §5 No Internal IPs'; Pattern = '\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b'; FileRegex = '\.(cs|ts|json|md|yml|yaml)$'; Detail = 'Private/internal IP literal detected; move host settings to runtime configuration and never commit IPs.' },
+    @{ Severity = 'BLOCKING'; Category = 'Security'; Rule = 'HB 13.1 No Hardcoded Secrets'; Pattern = '(?i)(Password|Pwd|ClientSecret|ApiKey|Bearer)\s*[:=]\s*[\x22\x27]?(?!\$\{|\<|your-|placeholder|example|dummy)[A-Za-z0-9_\-\.!@#\$%\^&\*]{8,}'; FileRegex = '\.(cs|ts|json|yml|yaml|config|xml)$'; Detail = 'Possible hardcoded credential/secret detected; supply via environment variables or secret store.' },
+    @{ Severity = 'BLOCKING'; Category = 'Security'; Rule = 'Rules Section 5 No Internal IPs'; Pattern = '\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b'; FileRegex = '\.(cs|ts|json|md|yml|yaml)$'; Detail = 'Private/internal IP literal detected; move host settings to runtime configuration and never commit IPs.' },
     @{ Severity = 'BLOCKING'; Category = 'Logging'; Rule = 'HB 17 No Base64 in Logs'; Pattern = '(?i)Log(Information|Debug|Warning|Error|Trace)\s*\([^)]*(Base64|FileContent|PdfBytes|ImageData)'; FileRegex = '\.cs$'; Detail = 'Possible base64/file payload logged; log size only: [base64, size: N chars].' },
     @{ Severity = 'ADVISORY'; Category = 'HTTP Client'; Rule = 'HB 7 No Raw HttpClient'; Pattern = '\bnew\s+HttpClient\s*\('; FileRegex = '\.cs$'; Detail = 'Avoid new HttpClient(); inject IHttpClientFactory or Core adapter.' },
-    @{ Severity = 'ADVISORY'; Category = 'Frontend'; Rule = 'Rules §4 Strict TypeScript'; Pattern = ':\s*any\b|\bas\s+any\b'; FileRegex = '\.ts$'; Detail = 'Avoid TypeScript any; specify explicit interfaces/types.' },
+    @{ Severity = 'ADVISORY'; Category = 'Frontend'; Rule = 'Rules Section 4 Strict TypeScript'; Pattern = ':\s*any\b|\bas\s+any\b'; FileRegex = '\.ts$'; Detail = 'Avoid TypeScript any; specify explicit interfaces/types.' },
     @{ Severity = 'ADVISORY'; Category = 'BPMN'; Rule = 'HB 11 Forbidden BPMN Elements'; Pattern = '<(bpmn:)?(parallelGateway|inclusiveGateway|subProcess|boundaryEvent|timerEventDefinition|errorEventDefinition|intermediateThrowEvent)\b'; FileRegex = '\.bpmn$'; Detail = 'BPMN element forbidden under HB 11; verify allowed element set.' }
 )
 
