@@ -1,0 +1,101 @@
+# Lightweight per-run delivery metrics for PermitRenewal behavior-eval fixture.
+# Validated against schemas/run-metrics.schema.json via scripts/validate-metrics.ps1.
+
+schemaVersion: "1.0"
+serviceSlug: "permit-renewal"
+startedAt: "2026-12-19 09:20 GMT+3"
+completedAt: "2026-12-19 17:05 GMT+3"
+
+stages:
+  - stage: "start-service"
+    startedAt: "2026-12-19 09:20 GMT+3"
+    finishedAt: "2026-12-19 09:30 GMT+3"
+    durationMinutes: 10
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "grill-srs"
+    startedAt: "2026-12-19 09:35 GMT+3"
+    finishedAt: "2026-12-19 11:00 GMT+3"
+    durationMinutes: 35
+    reRunCount: 1
+    gateFailures: 1
+  - stage: "design-db"
+    startedAt: "2026-12-19 11:10 GMT+3"
+    finishedAt: "2026-12-19 11:45 GMT+3"
+    durationMinutes: 35
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "design-workflow"
+    startedAt: "2026-12-19 11:50 GMT+3"
+    finishedAt: "2026-12-19 12:30 GMT+3"
+    durationMinutes: 40
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "design-iam"
+    startedAt: "2026-12-19 12:35 GMT+3"
+    finishedAt: "2026-12-19 13:05 GMT+3"
+    durationMinutes: 30
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "design-gis"
+    startedAt: "2026-12-19 13:10 GMT+3"
+    finishedAt: "2026-12-19 13:45 GMT+3"
+    durationMinutes: 35
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "plan-implementation"
+    startedAt: "2026-12-19 13:50 GMT+3"
+    finishedAt: "2026-12-19 14:30 GMT+3"
+    durationMinutes: 40
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "implement-phase"
+    startedAt: "2026-12-19 14:35 GMT+3"
+    finishedAt: "2026-12-19 15:00 GMT+3"
+    durationMinutes: 25
+    reRunCount: 1
+    gateFailures: 0
+  - stage: "verify-and-debug"
+    startedAt: "2026-12-19 15:05 GMT+3"
+    finishedAt: "2026-12-19 15:20 GMT+3"
+    durationMinutes: 15
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "handoff-and-guides"
+    startedAt: "2026-12-19 15:30 GMT+3"
+    finishedAt: "2026-12-19 16:30 GMT+3"
+    durationMinutes: 60
+    reRunCount: 0
+    gateFailures: 0
+  - stage: "prepare-pr"
+    startedAt: "2026-12-19 16:40 GMT+3"
+    finishedAt: "2026-12-19 17:00 GMT+3"
+    durationMinutes: 20
+    reRunCount: 1
+    gateFailures: 1
+
+questions:
+  openedTotal: 3
+  closedTotal: 3
+  byOwner:
+    BA:
+      opened: 1
+      closed: 1
+    GIS:
+      opened: 1
+      closed: 1
+    Security:
+      opened: 1
+      closed: 1
+    Platform:
+      opened: 0
+      closed: 0
+    Developer:
+      opened: 0
+      closed: 0
+
+prAudit:
+  runs: 2
+  blockingCaughtBeforePr: 1
+  advisoryCaughtBeforePr: 1
+  finalVerdict: "READY_FOR_PR"

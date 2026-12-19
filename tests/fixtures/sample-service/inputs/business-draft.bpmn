@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  id="Definitions_PermitRenewal_Draft"
+                  targetNamespace="http://mbmu.example/bpmn/permit-renewal-draft">
+  <bpmn:process id="permit_renewal" name="Permit Renewal Draft" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_Submit" name="Submit Renewal Request">
+      <bpmn:outgoing>Flow_Start_To_ParallelSplit</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- Intentionally violates HB 11: parallelGateway is prohibited in MBMU Camunda BPMN -->
+    <bpmn:parallelGateway id="Gateway_ParallelSplit" name="Split Parallel Review">
+      <bpmn:incoming>Flow_Start_To_ParallelSplit</bpmn:incoming>
+      <bpmn:outgoing>Flow_To_TechReview</bpmn:outgoing>
+      <bpmn:outgoing>Flow_To_ComplianceReview</bpmn:outgoing>
+    </bpmn:parallelGateway>
+
+    <bpmn:userTask id="Task_TechnicalReview" name="Technical Review">
+      <bpmn:incoming>Flow_To_TechReview</bpmn:incoming>
+      <bpmn:outgoing>Flow_Tech_To_Join</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="Task_ComplianceReview" name="Compliance Review">
+      <bpmn:incoming>Flow_To_ComplianceReview</bpmn:incoming>
+      <bpmn:outgoing>Flow_Compliance_To_Join</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:parallelGateway id="Gateway_ParallelJoin" name="Join Parallel Review">
+      <bpmn:incoming>Flow_Tech_To_Join</bpmn:incoming>
+      <bpmn:incoming>Flow_Compliance_To_Join</bpmn:incoming>
+      <bpmn:outgoing>Flow_Join_To_Manager</bpmn:outgoing>
+    </bpmn:parallelGateway>
+
+    <bpmn:userTask id="Task_ManagerApproval" name="Department Manager Approval">
+      <bpmn:incoming>Flow_Join_To_Manager</bpmn:incoming>
+      <bpmn:outgoing>Flow_Manager_To_End</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:endEvent id="EndEvent_Complete" name="Renewal Completed">
+      <bpmn:incoming>Flow_Manager_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_Start_To_ParallelSplit" sourceRef="StartEvent_Submit" targetRef="Gateway_ParallelSplit" />
+    <bpmn:sequenceFlow id="Flow_To_TechReview" sourceRef="Gateway_ParallelSplit" targetRef="Task_TechnicalReview" />
+    <bpmn:sequenceFlow id="Flow_To_ComplianceReview" sourceRef="Gateway_ParallelSplit" targetRef="Task_ComplianceReview" />
+    <bpmn:sequenceFlow id="Flow_Tech_To_Join" sourceRef="Task_TechnicalReview" targetRef="Gateway_ParallelJoin" />
+    <bpmn:sequenceFlow id="Flow_Compliance_To_Join" sourceRef="Task_ComplianceReview" targetRef="Gateway_ParallelJoin" />
+    <bpmn:sequenceFlow id="Flow_Join_To_Manager" sourceRef="Gateway_ParallelJoin" targetRef="Task_ManagerApproval" />
+    <bpmn:sequenceFlow id="Flow_Manager_To_End" sourceRef="Task_ManagerApproval" targetRef="EndEvent_Complete" />
+  </bpmn:process>
+</bpmn:definitions>

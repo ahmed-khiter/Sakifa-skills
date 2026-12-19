@@ -1,0 +1,235 @@
+# Canonical machine-readable delivery state for PermitRenewal behavior-eval fixture.
+# Validated against schemas/service-manifest.schema.json via scripts/validate-manifest.ps1.
+
+schemaVersion: "1.0"
+
+service:
+  name: "PermitRenewal"
+  slug: "permit-renewal"
+  arabicName: "تجديد رخصة إنشائية"
+  processDefinitionKey: "permit_renewal"
+  serviceId: 142
+  gatewayPrefix: "/permit-renewal"
+  port: 5142
+  workItemId: "4821"
+  referenceSibling: "SplitAndMerge"
+  branch: "feature/PermitRenewal/4821-initial-service"
+  mode: "new-service"
+
+environmentSafety:
+  targetEnvironment: "dev"
+  nonDevDetected: false
+  readWriteOutsideDev: false
+  humanConfirmationRequired: false
+  humanConfirmationRecorded: false
+  confirmedBy: null
+  confirmedAt: null
+
+mcpPreflight:
+  camunda:
+    status: "OK"
+    variant: "npm"
+    environment: "dev"
+    mode: "read-write"
+    detectedVersion: "7.22.0"
+    minRequiredVersion: "7.15"
+    versionGatePassed: true
+    checkedAt: "2026-12-19 09:25 GMT+3"
+  keycloak:
+    status: "OK"
+    variant: "npm"
+    environment: "dev"
+    mode: "read-write"
+    detectedVersion: "26.1.0"
+    minRequiredVersion: "21.0"
+    versionGatePassed: true
+    checkedAt: "2026-12-19 09:25 GMT+3"
+  arcgis:
+    status: "OK"
+    variant: "npm"
+    environment: "dev"
+    mode: "read-only"
+    detectedVersion: "11.3"
+    minRequiredVersion: "10.6"
+    versionGatePassed: true
+    checkedAt: "2026-12-19 09:26 GMT+3"
+  sql:
+    status: "OK"
+    variant: "nuget"
+    environment: "dev"
+    mode: "read-write"
+    detectedVersion: "16.0"
+    minRequiredVersion: "13.0"
+    versionGatePassed: true
+    checkedAt: "2026-12-19 09:26 GMT+3"
+  elasticsearch:
+    status: "OK"
+    variant: "npm"
+    environment: "dev"
+    mode: "read-only"
+    detectedVersion: "8.15.0"
+    minRequiredVersion: "7.0"
+    versionGatePassed: true
+    checkedAt: "2026-12-19 09:27 GMT+3"
+
+capabilities:
+  workflow: true
+  identity: true
+  gis: true
+  data: true
+  integrations: true
+  reports: true
+  jobs: false
+
+phase0:
+  status: "LOCKED"
+  lockedAt: "2026-12-19 11:00 GMT+3"
+  approvedBy: "Product, GIS & Security Owners"
+
+openQuestions:
+  - id: "Q-001"
+    domain: "workflow"
+    owner: "BA"
+    question: "HB 11 prohibits bpmn:parallelGateway in MBMU Camunda BPMN. Should the draft parallel Technical + Compliance review be converted to a single Technical Reviewer task with a sequential/looping return-to-applicant flow and internal compliance checklist?"
+    blocking: true
+    status: "RESOLVED"
+    answer: "Confirmed by BA: replace the parallel gateway with a single Technical Review user task (with an internal compliance checklist) looping to Applicant Resubmit on Return, followed by Department Manager Approval."
+  - id: "Q-002"
+    domain: "gis"
+    owner: "GIS"
+    question: "The GIS draft specifies DISTRICTCODE, which is non-unique across municipalities under MBMU GIS rules. Should PermitRenewal persist zero-padded string DISTRICT_ID from the Parcels layer under WKID 9357 instead?"
+    blocking: true
+    status: "RESOLVED"
+    answer: "Confirmed by GIS Owner: persist DISTRICT_ID (nvarchar(20), zero-padded unique district identifier) from Parcels under WKID 9357; never store or transmit DISTRICTCODE."
+  - id: "Q-003"
+    domain: "security"
+    owner: "Security"
+    question: "Should Engineering Office resubmissions enforce HolidayCheckingService, and should Department Managers be restricted to read-only parcel inspection (decision + comment only) during approval?"
+    blocking: true
+    status: "RESOLVED"
+    answer: "Confirmed by Security Owner: enforce HolidayCheckingService on all Engineering Office submissions and resubmissions; Department Managers have read-only access to parcel fields and can only submit approval or rejection decisions via HasEditAccess on the assigned task."
+
+lockedDecisions:
+  - id: "D-001"
+    domain: "workflow"
+    decision: "Replace the BA draft parallelGateway with an HB 11-compliant single TechnicalReview user task plus an ApplicantResubmit loop and exclusive gateways on decision (forward path ${decision == 2}), followed by ManagerApproval and an optional Payment gateway using hasToPay / hasAlreadyPayedInvoice."
+    rationale: "HB 11 forbids parallel gateways, sub-processes, and timer/boundary events; sequential exclusive-gateway routing keeps Camunda state deterministic and auditable."
+    owner: "Product Owner"
+    decidedAt: "2026-12-19 11:00 GMT+3"
+  - id: "D-002"
+    domain: "gis"
+    decision: "Use DISTRICT_ID (zero-padded string) instead of DISTRICTCODE, enforce WKID 9357, pass returnTrueCurves: false with explicit outFields on all ArcGIS queries, lock parcels via ParcelRequestLock, and log full GIS REST payloads on failure per D239."
+    rationale: "DISTRICTCODE is not unique; NTS fails on true curves; D239 requires full REST request/response capture on GIS applyEdits/copy failures for manual recovery."
+    owner: "GIS Owner"
+    decidedAt: "2026-12-19 11:00 GMT+3"
+  - id: "D-003"
+    domain: "security"
+    decision: "Provision Keycloak group hierarchy under /Services/permit renewal with attributes arabic and process_definition_key, enforce [GroupAuthorize] plus HasReadAccess/HasEditAccess, apply HolidayCheckingService to Engineering Office actions, and restrict Department Managers to decision-only edits."
+    rationale: "Matches MBMU Keycloak group path conventions, prevents horizontal privilege escalation across requests, and aligns Engineering Office access with municipal working hours."
+    owner: "Security Owner"
+    decidedAt: "2026-12-19 11:00 GMT+3"
+
+stages:
+  start-service:
+    status: "COMPLETE"
+    artifact: "01-service-intake.md"
+    reRunCount: 0
+    verifiedCount: 7
+    assumedCount: 1
+    lastRunAt: "2026-12-19 09:30 GMT+3"
+  grill-srs:
+    status: "COMPLETE"
+    artifact: "02-phase-0-decision-log.md"
+    reRunCount: 1
+    verifiedCount: 6
+    assumedCount: 0
+    lastRunAt: "2026-12-19 11:00 GMT+3"
+  design-db:
+    status: "COMPLETE"
+    artifact: "03-database-design.md"
+    reRunCount: 0
+    verifiedCount: 5
+    assumedCount: 1
+    lastRunAt: "2026-12-19 11:45 GMT+3"
+  design-workflow:
+    status: "COMPLETE"
+    artifact: "04-workflow-design.md"
+    reRunCount: 0
+    verifiedCount: 6
+    assumedCount: 0
+    lastRunAt: "2026-12-19 12:30 GMT+3"
+  design-iam:
+    status: "COMPLETE"
+    artifact: "05-iam-design.md"
+    reRunCount: 0
+    verifiedCount: 5
+    assumedCount: 0
+    lastRunAt: "2026-12-19 13:05 GMT+3"
+  design-gis:
+    status: "COMPLETE"
+    artifact: "06-gis-design.md"
+    reRunCount: 0
+    verifiedCount: 6
+    assumedCount: 0
+    lastRunAt: "2026-12-19 13:45 GMT+3"
+  plan-implementation:
+    status: "COMPLETE"
+    artifact: "07-implementation-plan.md"
+    reRunCount: 0
+    verifiedCount: 5
+    assumedCount: 0
+    lastRunAt: "2026-12-19 14:30 GMT+3"
+  implement-phase:
+    status: "COMPLETE"
+    artifact: "07-implementation-plan.md"
+    reRunCount: 1
+    verifiedCount: 5
+    assumedCount: 0
+    lastRunAt: "2026-12-19 15:00 GMT+3"
+  verify-and-debug:
+    status: "COMPLETE"
+    artifact: "08-verification-report.md"
+    reRunCount: 0
+    verifiedCount: 6
+    assumedCount: 0
+    lastRunAt: "2026-12-19 15:20 GMT+3"
+  handoff-and-guides:
+    status: "COMPLETE"
+    artifact: "09-developer-handoff-and-runbook.md"
+    reRunCount: 0
+    verifiedCount: 5
+    assumedCount: 0
+    lastRunAt: "2026-12-19 16:30 GMT+3"
+  prepare-pr:
+    status: "COMPLETE"
+    artifact: "11-pr-audit-and-description.md"
+    reRunCount: 1
+    verifiedCount: 6
+    assumedCount: 0
+    lastRunAt: "2026-12-19 17:00 GMT+3"
+
+promotions:
+  - sourceArtifact: "02-phase-0-decision-log.md"
+    targetPath: "docs/services/PermitRenewal/phase-0-decision-log.md"
+    gate: "Phase 0 Lock"
+    approvedBy: "Product, GIS & Security Owners"
+    promotedAt: "2026-12-19 11:05 GMT+3"
+    status: "PROMOTED"
+  - sourceArtifact: "07-implementation-plan.md"
+    targetPath: "docs/services/PermitRenewal/implementation-prompt-plan.md"
+    gate: "Implementation Plan Approval"
+    approvedBy: "Tech Lead"
+    promotedAt: "2026-12-19 14:35 GMT+3"
+    status: "PROMOTED"
+  - sourceArtifact: "09-developer-handoff-and-runbook.md"
+    targetPath: "docs/services/PermitRenewal/AGENTS.md"
+    gate: "Verification Sign-off"
+    approvedBy: "Tech Lead"
+    promotedAt: "2026-12-19 16:10 GMT+3"
+    status: "PROMOTED"
+  - sourceArtifact: "10-user-guide-ar.md"
+    targetPath: "docs/services/PermitRenewal/user-guide-ar.md"
+    gate: "Business & UAT Sign-off"
+    approvedBy: "Product Owner"
+    promotedAt: "2026-12-19 16:35 GMT+3"
+    status: "PROMOTED"
