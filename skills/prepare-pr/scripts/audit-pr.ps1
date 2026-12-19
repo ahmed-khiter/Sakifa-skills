@@ -10,6 +10,10 @@
     Optional git base branch/ref to diff against (e.g. 'origin/production', 'origin/StageNew', 'HEAD').
     When omitted, scans staged + unstaged working tree changes (and commits ahead of origin/production if clean).
 
+.PARAMETER WorkDir
+    Optional path to .saqifa-work/<service-slug>. When provided, enforces Source-of-Truth promotion rules
+    from service-manifest.yaml (blocking PR if required tracked docs were not promoted).
+
 .PARAMETER Json
     Output structured JSON instead of a formatted console report.
 
@@ -20,6 +24,7 @@
 [CmdletBinding()]
 param(
     [string]$BaseRef,
+    [string]$WorkDir,
     [switch]$Json
 )
 
@@ -166,6 +171,35 @@ foreach ($ctrl in $newControllers) {
     if (-not $controllersWithAuth.Contains($ctrl)) {
         Add-Finding -Severity 'BLOCKING' -Category 'Authorization' -Location $ctrl `
             -Rule 'HB 13.1 Controller Authorization' -Detail "Controller added/modified without visible [GroupAuthorize] or [UserAuthorize] in diff; verify endpoint authorization."
+    }
+}
+
+# 4. Optional Source-of-Truth Promotion Enforcement when -WorkDir is supplied
+if (-not [string]::IsNullOrWhiteSpace($WorkDir)) {
+    $manifestPath = Join-Path $WorkDir 'service-manifest.yaml'
+    $yamlModule = Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)))) 'scripts\lib\YamlLite.psm1'
+    if (-not (Test-Path -LiteralPath $manifestPath)) {
+        Add-Finding -Severity 'BLOCKING' -Category 'Source of Truth' -Location $manifestPath `
+            -Rule 'Promotion Rule' -Detail 'WorkDir was provided but service-manifest.yaml is missing.'
+    } elseif (Test-Path -LiteralPath $yamlModule) {
+        Import-Module $yamlModule -Force
+        $mDoc = ConvertFrom-YamlLite -Content (Get-Content -Raw -LiteralPath $manifestPath)
+        $promos = @($mDoc['promotions'])
+        foreach ($p in $promos) {
+            if ($null -eq $p) { continue }
+            $pStatus = [string]$p['status']
+            $target = [string]$p['targetPath']
+            if ($pStatus -eq 'PENDING') {
+                Add-Finding -Severity 'BLOCKING' -Category 'Source of Truth' -Location $target `
+                    -Rule 'Promotion Rule' -Detail "Required tracked artifact from '$($p['sourceArtifact'])' is still PENDING promotion to '$target' (gate: $($p['gate']))."
+            } elseif ($pStatus -eq 'PROMOTED') {
+                $absTarget = Join-Path $repoRoot $target
+                if (-not (Test-Path -LiteralPath $absTarget)) {
+                    Add-Finding -Severity 'BLOCKING' -Category 'Source of Truth' -Location $target `
+                        -Rule 'Promotion Rule' -Detail "Manifest marks '$target' as PROMOTED, but file does not exist in repository."
+                }
+            }
+        }
     }
 }
 
