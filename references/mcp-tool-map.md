@@ -8,8 +8,8 @@ Every skill in `saqifa-skills` works identically whether the developer runs the 
 
 | Domain | npm Package (`npx -y <pkg>`) | NuGet Package (`dnx <pkg> --yes`) | Default Mode | Write Capability |
 |---|---|---|---|---|
-| **Camunda 7 Workflow** | `camunda-workflow-mcp` | `GenericMcp.Camunda` | `read-only` | Guarded DEV writes (`preview` -> human confirm -> `execute`) |
-| **Keycloak IAM** | `keycloak-iam-mcp` | `GenericMcp.Keycloak` | `read-only` | Guarded DEV writes (`preview` -> human confirm -> `execute`) |
+| **Camunda 7 Workflow** | `@ahmed-khiter/camunda-workflow-mcp` | `GenericMcp.Camunda` | `read-only` | Guarded DEV writes (`preview` -> human confirm -> `execute`) |
+| **Keycloak IAM** | `@ahmed-khiter/keycloak-iam-mcp` | `GenericMcp.Keycloak` | `read-only` | Guarded DEV writes (`preview` -> human confirm -> `execute`) |
 | **ArcGIS REST / GIS** | `arcgis-server-mcp` | `GenericMcp.ArcGis` | `read-only` | Strictly read-only |
 | **SQL Server** | `sqlserver-readonly-mcp` | `GenericMcp.SqlServer` | `read-only` | Strictly read-only (checked `SELECT` only) |
 | **Elasticsearch Logs** | `elasticsearch-logs-mcp` | `GenericMcp.Elasticsearch` | `read-only` | Strictly read-only |
@@ -30,7 +30,7 @@ Every skill in `saqifa-skills` works identically whether the developer runs the 
 
 ### A. Camunda 7 (`camunda_*`)
 
-| Capability | npm (`camunda-workflow-mcp`) | NuGet (`GenericMcp.Camunda`) | Type |
+| Capability | npm (`@ahmed-khiter/camunda-workflow-mcp`) | NuGet (`GenericMcp.Camunda`) | Type |
 |---|---|---|---|
 | Server & connection status | `camunda_server_info` | `camunda_server_info`, `camunda_connection` | Read |
 | List process definitions | `camunda_list_process_definitions` | `camunda_list_deployments`, `camunda_get_definition` | Read |
@@ -54,7 +54,7 @@ Every skill in `saqifa-skills` works identically whether the developer runs the 
 
 ### B. Keycloak IAM (`keycloak_*`)
 
-| Capability | npm (`keycloak-iam-mcp`) | NuGet (`GenericMcp.Keycloak`) | Type |
+| Capability | npm (`@ahmed-khiter/keycloak-iam-mcp`) | NuGet (`GenericMcp.Keycloak`) | Type |
 |---|---|---|---|
 | Server, realm & mode check | `keycloak_server_info`, `keycloak_list_realms` | `keycloak_server_info`, `keycloak_connection`, `keycloak_list_realms` | Read |
 | Read exact group + children + attributes | `keycloak_get_group` (`groupPath`, `includeChildren: true`) | `keycloak_get_group` | Read |

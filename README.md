@@ -99,8 +99,8 @@ flowchart TD
 
 | النظام | حزمة npm (`npx -y`) | حزمة NuGet (`dnx --yes`) | الوضع الافتراضي |
 |---|---|---|---|
-| **Camunda 7/8** | `camunda-workflow-mcp` | `GenericMcp.Camunda` | `read-only` (كتابة محمية على DEV فقط) |
-| **Keycloak 21+** | `keycloak-iam-mcp` | `GenericMcp.Keycloak` | `read-only` (كتابة محمية على DEV فقط) |
+| **Camunda 7/8** | `@ahmed-khiter/camunda-workflow-mcp` | `GenericMcp.Camunda` | `read-only` (كتابة محمية على DEV فقط) |
+| **Keycloak 21+** | `@ahmed-khiter/keycloak-iam-mcp` | `GenericMcp.Keycloak` | `read-only` (كتابة محمية على DEV فقط) |
 | **ArcGIS REST** | `arcgis-server-mcp` | `GenericMcp.ArcGis` | قراءة فقط بشكل صارم |
 | **SQL Server** | `sqlserver-readonly-mcp` | `GenericMcp.SqlServer` | قراءة فقط بشكل صارم (`SELECT` فقط) |
 | **Elasticsearch** | `elasticsearch-logs-mcp` | `GenericMcp.Elasticsearch` | قراءة فقط بشكل صارم |

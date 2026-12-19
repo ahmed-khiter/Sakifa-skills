@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "camunda-workflow-mcp"
+        "@ahmed-khiter/camunda-workflow-mcp"
       ],
       "env": {
         "CAMUNDA_BASE_URL": "${CAMUNDA_BASE_URL}",
@@ -20,7 +20,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "keycloak-iam-mcp"
+        "@ahmed-khiter/keycloak-iam-mcp"
       ],
       "env": {
         "KEYCLOAK_BASE_URL": "${KEYCLOAK_BASE_URL}",
