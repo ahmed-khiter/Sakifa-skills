@@ -1,0 +1,41 @@
+# Lightweight per-run delivery metrics (NO secrets, NO personal data).
+# Saved at .saqifa-work/<service-slug>/run-metrics.yaml and updated as stages run.
+
+schemaVersion: "1.0"
+serviceSlug: "your-service-slug"
+startedAt: null
+completedAt: null
+
+stages:
+  - stage: "start-service"
+    startedAt: null
+    finishedAt: null
+    durationMinutes: null
+    reRunCount: 0
+    gateFailures: 0
+
+questions:
+  openedTotal: 0
+  closedTotal: 0
+  byOwner:
+    BA:
+      opened: 0
+      closed: 0
+    GIS:
+      opened: 0
+      closed: 0
+    Security:
+      opened: 0
+      closed: 0
+    Platform:
+      opened: 0
+      closed: 0
+    Developer:
+      opened: 0
+      closed: 0
+
+prAudit:
+  runs: 0
+  blockingCaughtBeforePr: 0
+  advisoryCaughtBeforePr: 0
+  finalVerdict: null

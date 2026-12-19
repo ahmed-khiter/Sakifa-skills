@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ahmed-khiter/Sakifa-skills/schemas/run-metrics.schema.json",
+  "title": "Saqifa Delivery Run Metrics",
+  "description": "Lightweight, zero-secret per-run delivery telemetry stored in .saqifa-work/<service-slug>/run-metrics.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "serviceSlug",
+    "startedAt",
+    "completedAt",
+    "stages",
+    "questions",
+    "prAudit"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "serviceSlug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "startedAt": { "type": ["string", "null"] },
+    "completedAt": { "type": ["string", "null"] },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "startedAt", "finishedAt", "durationMinutes", "reRunCount", "gateFailures"],
+        "properties": {
+          "stage": { "type": "string", "minLength": 1 },
+          "startedAt": { "type": ["string", "null"] },
+          "finishedAt": { "type": ["string", "null"] },
+          "durationMinutes": { "type": ["number", "null"], "minimum": 0 },
+          "reRunCount": { "type": "integer", "minimum": 0 },
+          "gateFailures": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "questions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["openedTotal", "closedTotal", "byOwner"],
+      "properties": {
+        "openedTotal": { "type": "integer", "minimum": 0 },
+        "closedTotal": { "type": "integer", "minimum": 0 },
+        "byOwner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["BA", "GIS", "Security", "Platform", "Developer"],
+          "properties": {
+            "BA": { "$ref": "#/$defs/ownerCounts" },
+            "GIS": { "$ref": "#/$defs/ownerCounts" },
+            "Security": { "$ref": "#/$defs/ownerCounts" },
+            "Platform": { "$ref": "#/$defs/ownerCounts" },
+            "Developer": { "$ref": "#/$defs/ownerCounts" }
+          }
+        }
+      }
+    },
+    "prAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs", "blockingCaughtBeforePr", "advisoryCaughtBeforePr", "finalVerdict"],
+      "properties": {
+        "runs": { "type": "integer", "minimum": 0 },
+        "blockingCaughtBeforePr": { "type": "integer", "minimum": 0 },
+        "advisoryCaughtBeforePr": { "type": "integer", "minimum": 0 },
+        "finalVerdict": { "type": ["string", "null"], "enum": ["READY_FOR_PR", "ACTION_REQUIRED", null] }
+      }
+    }
+  },
+  "$defs": {
+    "ownerCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opened", "closed"],
+      "properties": {
+        "opened": { "type": "integer", "minimum": 0 },
+        "closed": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
