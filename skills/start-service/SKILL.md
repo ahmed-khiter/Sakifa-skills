@@ -61,16 +61,25 @@ Probe all 5 MCP servers in read-only mode (using whichever npm or NuGet tool nam
 
 ---
 
-## Step 3: Write the Intake Artifact
+## Step 3: Write the Intake Artifact, Structured Manifest & Run Metrics
 
-Create `.saqifa-work/<service-slug>/01-service-intake.md` with:
-- Timestamp in GMT+3 (`YYYY-MM-DD HH:mm GMT+3`)
-- Service Identity & Platform Prerequisites table
-- Source Documents Inventory (paths + brief summary of each input)
-- Reference Sibling & Borrowed Patterns table
-- Scope Flags (Portals, GIS, Payment, PDF, SMS, Hangfire, External Integrations)
-- 5-MCP Live Preflight Status table (System, Variant npm/NuGet, Environment, Mode, Status, Notes — **zero secrets, zero tokens, zero internal IPs**)
-- Initial Risk / Prerequisite Watchlist (missing Service ID, gateway prefix, port, or offline MCPs)
+1. Create `.saqifa-work/<service-slug>/service-manifest.yaml` from `templates/service-manifest.yaml`:
+   - Fill known `service.*`, `environmentSafety.*`, `mcpPreflight.*`, `capabilities.*`, and `stages.start-service` fields.
+   - **Rule:** Keep every unknown value explicitly `null` — NEVER invent `serviceId`, `port`, `gatewayPrefix`, or capability booleans.
+   - Populate `promotions[]` with `status: "PENDING"` for every mandatory tracked destination (`docs/services/<ServiceName>/phase-0-decision-log.md`, `docs/services/<ServiceName>/implementation-prompt-plan.md`, `docs/services/<ServiceName>/AGENTS.md`, `docs/services/<ServiceName>/user-guide-ar.md`, and `WorkFlow/<process_key>.bpmn` when workflow is enabled).
+   - Validate with `scripts/validate-manifest.ps1 -Path .saqifa-work/<service-slug>/service-manifest.yaml`.
+2. Create `.saqifa-work/<service-slug>/run-metrics.yaml` from `templates/run-metrics.yaml` (recording stage start/end timestamps, duration, and zero secrets).
+3. Create `.saqifa-work/<service-slug>/01-service-intake.md` with:
+   - Timestamp in GMT+3 (`YYYY-MM-DD HH:mm GMT+3`)
+   - Service Identity & Platform Prerequisites table
+   - Source Documents Inventory (paths + brief summary of each input)
+   - Reference Sibling & Borrowed Patterns table
+   - Scope Flags (Portals, GIS, Payment, PDF, SMS, Hangfire, External Integrations)
+   - 5-MCP Live Preflight Status table (System, Variant npm/NuGet, Environment, Mode, Detected Version, Min Required Version, Version Gate, Status, Notes — **zero secrets, zero tokens, zero internal IPs**)
+   - Environment Safety & Version Gate Summary
+   - Source-of-Truth Promotion Plan (listing which artifacts promote to `docs/services/<ServiceName>/`, at which gate, and approved by whom)
+   - Initial Risk / Prerequisite Watchlist
+   - `## Checked vs Assumed` table (`Item | Source | Status (VERIFIED / ASSUMED / NOT CHECKED) | Evidence`)
 
 ---
 

@@ -10,7 +10,8 @@ You are Stage 2 of the **Saqifa Delivery Pipeline**. Your mission is to kill eve
 **Golden Rule (Phase 0 Gate):** No production code, no EF migrations, no BPMN deployments, and no Keycloak writes happen until `02-phase-0-decision-log.md` is approved by the developer (and product / GIS / security owners where applicable).
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md`
+- Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage grill-srs` first! If it exits non-zero (e.g., missing intake, invalid manifest, or unconfirmed non-DEV environment), **STOP immediately** and resolve the blocking gate reason.
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md`
 - All source documents listed in `01-service-intake.md` (SRS, User Stories, GIS layer list, Business BPMN draft)
 - `docs/standards/rules.md` (note: if the service is `ShopSigns`, its User Stories V0.4 override everything else — see `docs/services/ShopSigns/AGENTS.md`)
 - `references/mcp-tool-map.md`
@@ -73,14 +74,23 @@ If ANY questions were deferred to external owners, create `.saqifa-work/<service
   3. **أسئلة للأمن والصلاحيات والمنصة (Security & Platform Owner)**
 - Each question presented in **clear Arabic + English**, citing the exact SRS section / live DEV mismatch found, plus a **Proposed Default (المقترح الافتراضي)** so stakeholders can simply approve or override.
 
-### Deliverable 2: Phase 0 Decision Log
-Create `.saqifa-work/<service-slug>/02-phase-0-decision-log.md` (and note it is ready to be copied to `docs/services/<ServiceName>/phase-0-decision-log.md` once approved):
+### Deliverable 2: Phase 0 Decision Log, Manifest Lock & Promotion
+Create `.saqifa-work/<service-slug>/02-phase-0-decision-log.md`:
 - Timestamp (`YYYY-MM-DD HH:mm GMT+3`) and Status (`DRAFT — AWAITING STAKEHOLDER ANSWERS` or `LOCKED — READY FOR DESIGN`)
 - Section 1: Live DEV Cross-Check Findings (Camunda, Keycloak, ArcGIS, SQL — verified facts vs. discrepancies)
 - Section 2: Locked Decisions Table (`ID | Domain | Question | Locked Decision | Rationale | Owner`)
 - Section 3: Explicit Scope Boundaries (In Scope vs. Explicitly Out of Scope)
 - Section 4: Unresolved / Blocking Questions (empty if fully locked; linked to `02-ba-clarification-brief.md` if pending)
 - Section 5: MBMU Non-Negotiables Sign-off (HB 11 BPMN constraints, `DISTRICT_ID`, `returnTrueCurves: false`, DB-before-remote transactions, Arabic-only RTL UI, zero secrets)
+- Section 6: `## Checked vs Assumed` table (`Item | Source | Status | Evidence`)
+
+**Structured State & Source-of-Truth Promotion (MANDATORY):**
+1. Update `.saqifa-work/<service-slug>/service-manifest.yaml`:
+   - Upsert all `openQuestions[]` (`Q-001`, ...) and `lockedDecisions[]` (`D-001`, ...) **by ID** — NEVER duplicate IDs on re-runs.
+   - Set `phase0.status: "LOCKED"`, `phase0.lockedAt`, and `phase0.approvedBy` ONLY when zero `blocking: true` questions remain `OPEN` and the developer confirms stakeholder approval.
+   - Update `stages.grill-srs` and `.saqifa-work/<service-slug>/run-metrics.yaml` (questions opened/closed by owner, stage duration, re-run count).
+   - Validate with `scripts/validate-manifest.ps1`.
+2. **Promote at Phase 0 Lock Gate:** Once `phase0.status == "LOCKED"`, copy `02-phase-0-decision-log.md` to tracked `docs/services/<ServiceName>/phase-0-decision-log.md` and mark that entry `PROMOTED` (with `approvedBy` and `promotedAt`) in `service-manifest.yaml -> promotions[]`.
 
 ---
 

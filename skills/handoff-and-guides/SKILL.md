@@ -11,7 +11,8 @@ You are Stage 10 of the **Saqifa Delivery Pipeline**. Your job is to eliminate d
 2. **Polished Arabic User Guide for Municipal Employees / Operators** (`.saqifa-work/<service-slug>/10-user-guide-ar.md`)
 
 Read first:
-- `.saqifa-work/<service-slug>/01-service-intake.md` through `08-verification-report.md`
+- Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage handoff-and-guides` first! If blocked, **STOP** until `08-verification-report.md` and prerequisite gates pass.
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `08-verification-report.md`
 - Actual implemented files in `src/Services/<ServiceName>/`, `src/Shared/BusinessShared/`, `src/Web/ClientApp/`, `src/CitizenSPA/` (verify every route, config key, BPMN path, and group path against real code — never trust stale drafts!)
 - `docs/standards/rules.md` (section 7 Documentation Rules — GMT+3 timestamps, code+title links, zero sensitive info)
 - `references/mbmu-standards-cheatsheet.md`
@@ -70,6 +71,17 @@ Create `.saqifa-work/<service-slug>/10-user-guide-ar.md` written in **clear, for
 6. **إرشادات الخريطة والبيانات المكانية (إن وُجدت):** كيفية اختيار/مراجعة قطعة الأرض على الخريطة، التحقق من الحي، وما يعنيه قفل القطعة لطلب نشط آخر.
 7. **المخرجات والتقارير (إن وُجدت):** الفرق بين معاينة المسودة (`مسودة`) والوثيقة النهائية المعتمدة (الباركود/رمز QR والتوقيع والاعتماد).
 8. **الرسائل الشائعة وحل المشكلات (الأسئلة الشائعة):** جدول "المشكلة / الرسالة -> السبب المحتمل -> الإجراء المطلوب" (مثلاً: عدم ظهور المهمة، قطعة مقفلة لطلب آخر، تعذّر السداد، انتهاء الجلسة) وكيفية التصعيد للدعم الفني.
+9. أضف في نهاية الملفين جدول `## Checked vs Assumed` لتوثيق ما تم التحقق منه مقابل ما هو مفترض.
+
+---
+
+## Source-of-Truth Promotion (MANDATORY BEFORE PR)
+
+After developer review and approval of both deliverables:
+1. Promote **Part A** of `09-developer-handoff-and-runbook.md` to tracked **`docs/services/<ServiceName>/AGENTS.md`** (approved by Service Owner + Secondary Owner).
+2. Promote **`10-user-guide-ar.md`** to tracked **`docs/services/<ServiceName>/user-guide-ar.md`** (approved by Product Owner / Operations Lead).
+3. Update `.saqifa-work/<service-slug>/service-manifest.yaml` -> `promotions[]` (`status: "PROMOTED"`, `approvedBy`, `promotedAt`) and `stages.handoff-and-guides`, plus `run-metrics.yaml`.
+4. Confirm with `scripts/validate-manifest.ps1`. (Any unpromoted mandatory doc will deterministically block `prepare-pr` via `audit-pr.ps1 -WorkDir`.)
 
 ---
 

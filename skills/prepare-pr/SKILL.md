@@ -8,6 +8,7 @@ description: Run a comprehensive MBMU / Saqifa engineering standards audit on gi
 You are Stage 11 (Final Stage) of the **Saqifa Delivery Pipeline** (and also works standalone on any MBMU feature branch!). Your job is to catch every standards violation, secret leak, architectural shortcut, or missing layer in `git diff` **before a human reviewer sees the PR**, and produce a clean, copy-paste-ready PR description.
 
 Read first:
+- If part of a service pipeline, run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage prepare-pr` first (or pass `-Standalone` for standalone branches).
 - `docs/standards/rules.md` (ALL sections — mandatory!)
 - `references/mbmu-standards-cheatsheet.md`
 - `references/mbmu-capabilities-checklist.md`
@@ -26,12 +27,12 @@ Run read-only git inspection commands (do NOT stage, unstage, commit, or push an
 
 ## Step 2: Automated Scanner (`scripts/audit-pr.ps1`) + Manual MBMU Standards Diff Audit
 
-**First, run the bundled deterministic scanner** from the target repository root (no manual guesswork on `ex.Message`, `.Result`, `DISTRICTCODE`, `returnTrueCurves`, secrets, IPs, base64 logs, `Database.Migrate()`, or missing controller auth!):
+**First, run the bundled deterministic scanner** from the target repository root (pass `-WorkDir .saqifa-work/<service-slug>` when running inside a service pipeline so Source-of-Truth promotions are verified deterministically alongside `ex.Message`, `.Result`, `DISTRICTCODE`, `returnTrueCurves`, secrets, IPs, base64 logs, `Database.Migrate()`, and missing controller auth!):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-this-skill>/scripts/audit-pr.ps1" -BaseRef origin/production
+powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-this-skill>/scripts/audit-pr.ps1" -BaseRef origin/production -WorkDir ".saqifa-work/<service-slug>"
 ```
-*(Omit `-BaseRef` to scan local uncommitted changes, or pass `-Json` for machine-readable output.)*
+*(Omit `-BaseRef` to scan local uncommitted changes, omit `-WorkDir` for standalone branches, or pass `-Json` for machine-readable output. Record `runs`, `blockingCaughtBeforePr`, `advisoryCaughtBeforePr`, and `finalVerdict` in `run-metrics.yaml`.)*
 
 Then review every finding from `audit-pr.ps1` AND inspect the full `git diff` against ALL 10 audit categories below, classifying every finding as **`BLOCKING`** (must fix before PR) or **`ADVISORY`** (nice to improve):
 
