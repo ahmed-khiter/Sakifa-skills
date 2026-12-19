@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Deterministic MBMU / Saqifa standards scanner for git diff (added lines) and working tree hygiene.
 
