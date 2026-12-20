@@ -1,6 +1,6 @@
 # Worked Example Run: `PermitRenewal` (End-to-End Walkthrough)
 
-This walkthrough shows a complete, real-world run of the 11-step `saqifa-skills` pipeline using the repository's CI-verified fixture scenario (`tests/fixtures/sample-service/`).
+This walkthrough shows a complete, real-world run of the 12-step `saqifa-skills` pipeline using the repository's CI-verified fixture scenario (`tests/fixtures/sample-service/`).
 
 ---
 
@@ -42,30 +42,31 @@ The developer receives 3 files (see [`tests/fixtures/sample-service/inputs/`](..
 
 ---
 
-## 3. Stages 3–6 — Architecture Blueprints
+## 3. Stages 3–7 — Architecture & UI Design Blueprints
 
-Each stage runs `check-stage-gate.ps1` first, cross-checks live DEV via its MCP, writes its Mermaid diagram + blueprint + `## Checked vs Assumed` table, and updates `service-manifest.yaml` & `run-metrics.yaml`:
+Each stage runs `check-stage-gate.ps1` first, cross-checks live DEV / codebase standards, writes its Mermaid diagram + blueprint + `## Checked vs Assumed` table, and updates `service-manifest.yaml` & `run-metrics.yaml`:
 - **Stage 3 (`design-db`):** [`03-database-design.md`](../tests/fixtures/sample-service/expected-work/03-database-design.md) — Mermaid `erDiagram`, PascalCase tables, `IsDeleted`/`DeletedAt`, audit trail, guarded `Up` + commented `Down`, `CreateExecutionStrategy()`.
 - **Stage 4 (`design-workflow`):** [`04-workflow-design.md`](../tests/fixtures/sample-service/expected-work/04-workflow-design.md) — Replaces parallel gateways with HB 11 compliant exclusive gateways (`${decision == 2}`), `DecisionStatusEnum`, `hasToPay`/`hasAlreadyPayedInvoice`, `formKey="details"`, preview-only Camunda validation.
 - **Stage 5 (`design-iam`):** [`05-iam-design.md`](../tests/fixtures/sample-service/expected-work/05-iam-design.md) — `/Services/permit renewal` (`arabic`, `process_definition_key`), role children, `Groups.cs`, `[GroupAuthorize]`, `HasReadAccess`/`HasEditAccess`.
 - **Stage 6 (`design-gis`):** [`06-gis-design.md`](../tests/fixtures/sample-service/expected-work/06-gis-design.md) — `GISServicesConfig`, `WKID 9357`, `DISTRICT_ID`, `returnTrueCurves: false`, explicit `outFields`, `ParcelRequestLock`, D239 uncut failure logging, Angular `ngOnDestroy` disposal.
+- **Stage 7 (`design-ui`):** [`07-ui-design.md`](../tests/fixtures/sample-service/expected-work/07-ui-design.md) — Amana / Saqifa UI & UX blueprints for both Employee Portal (`ux2025` 2-column layout, shared primitives, `text-start`/`text-end`, no `ngb-pagination`) and Citizen Portal (C2-A Figma 2-column vertical stepper, MVC BFF, `statuses_request.css`, no `.card-body` / bare `.success`/`.danger`/`.alert`, self-hosted `TheSansArabPlain`, WCAG 2.2 AA).
 
 ---
 
-## 4. Stages 7–8 — Plan & Gated Implementation
+## 4. Stages 8–9 — Plan & Gated Implementation
 
-- **Stage 7 (`plan-implementation`):** [`07-implementation-plan.md`](../tests/fixtures/sample-service/expected-work/07-implementation-plan.md) — 6 vertical gated phases covering DB, BusinessShared, API, GIS/PDF/Payments, Ocelot + Angular RTL UI, and Tests, with explicit Human-Approval Gates. Promoted to `docs/services/PermitRenewal/implementation-prompt-plan.md`.
-- **Stage 8 (`implement-phase`):** Executes one phase at a time with tests + build verification, writing real `Done When` evidence into `07-implementation-plan.md` and stopping at each gate.
+- **Stage 8 (`plan-implementation`):** [`08-implementation-plan.md`](../tests/fixtures/sample-service/expected-work/08-implementation-plan.md) — 6 vertical gated phases covering DB, BusinessShared, API, GIS/PDF/Payments, Ocelot + Angular Saqifa RTL UI, and Tests, with explicit Human-Approval Gates. Promoted to `docs/services/PermitRenewal/implementation-prompt-plan.md`.
+- **Stage 9 (`implement-phase`):** Executes one phase at a time with tests + build verification, writing real `Done When` evidence into `08-implementation-plan.md` and stopping at each gate.
 
 ---
 
-## 5. Stages 9–11 — Verify, Handoff & Automated PR Audit
+## 5. Stages 10–12 — Verify, Handoff & Automated PR Audit
 
-- **Stage 9 (`verify-and-debug`):** [`08-verification-report.md`](../tests/fixtures/sample-service/expected-work/08-verification-report.md) — Traces smoke-test request across Camunda, SQL, Keycloak, ArcGIS, and Elasticsearch (`5/5 PASS`).
-- **Stage 10 (`handoff-and-guides`):** Produces [`09-developer-handoff-and-runbook.md`](../tests/fixtures/sample-service/expected-work/09-developer-handoff-and-runbook.md) (Part A promoted to `docs/services/PermitRenewal/AGENTS.md`) and [`10-user-guide-ar.md`](../tests/fixtures/sample-service/expected-work/10-user-guide-ar.md) (promoted to `docs/services/PermitRenewal/user-guide-ar.md`).
-- **Stage 11 (`prepare-pr`):** Runs `audit-pr.ps1 -BaseRef origin/production -WorkDir .saqifa-work/permit-renewal`:
+- **Stage 10 (`verify-and-debug`):** [`09-verification-report.md`](../tests/fixtures/sample-service/expected-work/09-verification-report.md) — Traces smoke-test request across Camunda, SQL, Keycloak, ArcGIS, and Elasticsearch (`5/5 PASS`).
+- **Stage 11 (`handoff-and-guides`):** Produces [`10-developer-handoff-and-runbook.md`](../tests/fixtures/sample-service/expected-work/10-developer-handoff-and-runbook.md) (Part A promoted to `docs/services/PermitRenewal/AGENTS.md`) and [`11-user-guide-ar.md`](../tests/fixtures/sample-service/expected-work/11-user-guide-ar.md) (promoted to `docs/services/PermitRenewal/user-guide-ar.md`).
+- **Stage 12 (`prepare-pr`):** Runs `audit-pr.ps1 -BaseRef origin/production -WorkDir .saqifa-work/permit-renewal`:
   - First run caught `1` blocking finding (fixed before PR) and `1` advisory finding (recorded in `run-metrics.yaml`).
-  - Second run returned `READY_FOR_PR` (exit code `0`) and generated [`11-pr-audit-and-description.md`](../tests/fixtures/sample-service/expected-work/11-pr-audit-and-description.md).
+  - Second run returned `READY_FOR_PR` (exit code `0`) and generated [`12-pr-audit-and-description.md`](../tests/fixtures/sample-service/expected-work/12-pr-audit-and-description.md).
 
 ---
 

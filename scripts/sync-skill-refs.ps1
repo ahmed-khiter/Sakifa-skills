@@ -23,17 +23,18 @@ $SkillsDir = Join-Path $RepoRoot 'skills'
 # Map each skill to the exact canonical references it cites
 $skillRefMap = @{
     'start-service'       = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
-    'grill-srs'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'grill-srs'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
     'design-db'           = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
     'design-workflow'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
     'design-iam'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
     'design-gis'          = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
-    'plan-implementation' = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
-    'implement-phase'     = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'design-ui'           = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
+    'plan-implementation' = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
+    'implement-phase'     = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
     'verify-and-debug'    = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
     'handoff-and-guides'  = @('mbmu-standards-cheatsheet.md', 'failure-and-resume-rules.md')
-    'prepare-pr'          = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
-    'enhance-service'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'failure-and-resume-rules.md')
+    'prepare-pr'          = @('mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
+    'enhance-service'     = @('mcp-tool-map.md', 'mbmu-standards-cheatsheet.md', 'mbmu-capabilities-checklist.md', 'saqifa-design-system.md', 'failure-and-resume-rules.md')
 }
 
 $driftCount = 0
@@ -91,7 +92,7 @@ if ($Check) {
     if ($driftCount -gt 0) {
         throw "Found $driftCount out-of-sync skill reference file(s). Run .\scripts\sync-skill-refs.ps1 to sync."
     }
-    Write-Host "[OK] All 12 skills have synchronized, self-contained references/." -ForegroundColor Green
+    Write-Host "[OK] All $($skillRefMap.Count) skills have synchronized, self-contained references/." -ForegroundColor Green
 } else {
-    Write-Host "[OK] Synced canonical references into all 12 skills." -ForegroundColor Green
+    Write-Host "[OK] Synced canonical references into all $($skillRefMap.Count) skills." -ForegroundColor Green
 }

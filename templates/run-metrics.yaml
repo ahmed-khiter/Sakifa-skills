@@ -30,6 +30,9 @@ questions:
     Platform:
       opened: 0
       closed: 0
+    UIUX:
+      opened: 0
+      closed: 0
     Developer:
       opened: 0
       closed: 0

@@ -1,6 +1,6 @@
 # Update Policy (When MBMU Standards or MCP Servers Change)
 
-**Last Reviewed:** 2026-12-19  
+**Last Reviewed:** 2026-12-20  
 **Owner:** Platform Owner & Skills Maintainers
 
 ---
@@ -10,6 +10,7 @@
 | Area Changed Upstream | Responsible Owner | Files to Update in `saqifa-skills` |
 |---|---|---|
 | `docs/standards/rules.md`, `development-handbook.md`, `gis.md`, `security.md`, `testing.md` | Platform Owner & Architecture Leads | `references/mbmu-standards-cheatsheet.md`, `rules/AGENTS.md`, `skills/prepare-pr/scripts/audit-pr.ps1` (if automatable), affected `skills/*/SKILL.md` |
+| `src/Web/ClientApp/src/app/layout/css/*`, `src/CitizenSPA/ClientApp/src/assets/{sakifa-style,style-ar,statuses_request}.css`, `docs/standards/development-handbook.md` §8 | UI/UX & Frontend Architecture Leads | `references/saqifa-design-system.md`, `skills/design-ui/SKILL.md`, `skills/prepare-pr/scripts/audit-pr.ps1`, `rules/AGENTS.md` |
 | `BusinessShared/Integrations`, `Invoices`, `AmanaServiceRecords`, PDF adapter, Ocelot conventions | Domain Service Leads | `references/mbmu-capabilities-checklist.md` |
 | Any of the 5 npm or NuGet MCP servers (tool rename, new version floor, auth/env change) | MCP Maintainers | `references/mcp-tool-map.md`, `COMPATIBILITY.md`, `mcp_config.json`, `mcp-templates/.mcp.*.json`, `.env.example`, `scripts/check-stage-gate.ps1` |
 | Stage gate logic, manifest schema, metrics schema, promotion rules | Skills Maintainers | `schemas/*.schema.json`, `templates/*.yaml`, `scripts/validate-*.ps1`, `scripts/check-stage-gate.ps1`, `tests/fixtures/sample-service/` |

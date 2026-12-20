@@ -5,7 +5,7 @@ description: Initialize a new MBMU / Saqifa domain service delivery pipeline: ga
 
 # Start Service — Pipeline Intake & 5-MCP Preflight
 
-You are launching Stage 1 of the 11-step **Saqifa Delivery Pipeline**. Your job is to remove setup friction, verify live DEV connectivity across all 5 MCPs, validate repository & platform prerequisites, and write the canonical intake artifact that every downstream skill will consume.
+You are launching Stage 1 of the 12-step **Saqifa Delivery Pipeline**. Your job is to remove setup friction, verify live DEV connectivity across all 5 MCPs, validate repository & platform prerequisites, and write the canonical intake artifact that every downstream skill will consume.
 
 Read first (when present in the repo):
 - `docs/standards/rules.md`
@@ -33,8 +33,9 @@ Read first (when present in the repo):
    - `RegulateGovernmentalParcel.API` — default service layout & structure
    - `OrganizedAndPlannedZawayidPurchasing` — workflow involving engineering offices (`xtp/engineering offices`)
    - `UpdateApprovedPlanned` — long Hangfire jobs (`FinalizeUpdateGISBackgroundJob`) & distributed GIS locking (`SqlDistributedLockService`)
-5. **Portals & capabilities scope (initial flags):**
-   - Employee Portal (`src/Web/ClientApp`)? Citizen Portal (`src/CitizenSPA`)? Engineering Offices?
+5. **Portals, UI design & capabilities scope (initial flags):**
+   - Employee Portal (`src/Web/ClientApp` -> `capabilities.employeePortal`)? Citizen Portal (`src/CitizenSPA` -> `capabilities.citizenPortal`)? Engineering Offices?
+   - Any Figma design link, UX2025 layout expectation, or Arabic User Stories version (remember: for `ShopSigns`, User Stories V0.4 override everything else)?
    - GIS / ArcGIS layers involved? Payment / Invoice integration? PDF Reports / SMS / Hangfire jobs?
 
 ---
@@ -81,7 +82,7 @@ Because MCP servers have no built-in environment boundary (safety relies on cred
 1. Create `.saqifa-work/<service-slug>/service-manifest.yaml` from `templates/service-manifest.yaml`:
    - Fill known `service.*`, `environmentSafety.*`, `mcpPreflight.*`, `capabilities.*`, and `stages.start-service` fields.
    - **Rule:** Keep every unknown value explicitly `null` — NEVER invent `serviceId`, `port`, `gatewayPrefix`, or capability booleans.
-   - Populate `promotions[]` with `status: "PENDING"` for every mandatory tracked destination (`docs/services/<ServiceName>/phase-0-decision-log.md`, `docs/services/<ServiceName>/implementation-prompt-plan.md`, `docs/services/<ServiceName>/AGENTS.md`, `docs/services/<ServiceName>/user-guide-ar.md`, and `WorkFlow/<process_key>.bpmn` when workflow is enabled).
+   - Populate `promotions[]` with `status: "PENDING"` for every mandatory tracked destination (`docs/services/<ServiceName>/phase-0-decision-log.md`, `docs/services/<ServiceName>/implementation-prompt-plan.md` from `08-implementation-plan.md`, `docs/services/<ServiceName>/AGENTS.md` from `10-developer-handoff-and-runbook.md`, `docs/services/<ServiceName>/user-guide-ar.md` from `11-user-guide-ar.md`, and `WorkFlow/<process_key>.bpmn` when workflow is enabled).
    - Validate with `scripts/validate-manifest.ps1 -Path .saqifa-work/<service-slug>/service-manifest.yaml`.
 2. Create `.saqifa-work/<service-slug>/run-metrics.yaml` from `templates/run-metrics.yaml` (recording stage start/end timestamps, duration, and zero secrets).
 3. Create `.saqifa-work/<service-slug>/01-service-intake.md` with:

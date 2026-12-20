@@ -1,6 +1,6 @@
-# Compatibility Matrix (`saqifa-skills` v1.2.0)
+# Compatibility Matrix (`saqifa-skills` v1.3.0)
 
-**Last Reviewed:** 2026-12-19  
+**Last Reviewed:** 2026-12-20  
 **Owner:** Platform Engineering / Skills Maintainers
 
 ---
@@ -9,7 +9,7 @@
 
 | Agent / Tool | Supported Method | Slash Command / Invocation | Notes |
 |---|---|---|---|
-| **Claude Code** | Plugin Marketplace (`/plugin marketplace add ahmed-khiter/Sakifa-skills` + `/plugin install saqifa-skills@saqifa-skills`) | `/saqifa-skills:<skill>` | Full support for all 12 skills, templates, and `.mcp.json` |
+| **Claude Code** | Plugin Marketplace (`/plugin marketplace add ahmed-khiter/Sakifa-skills` + `/plugin install saqifa-skills@saqifa-skills`) | `/saqifa-skills:<skill>` | Full support for all 13 skills, templates, and `.mcp.json` |
 | **Antigravity** | Local plugin (`scripts/install-local.ps1 -Target antigravity`) or workspace `.agents/plugins/saqifa-skills` | Skill name + always-on `rules/AGENTS.md` | Reads `plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, and `skills/` |
 | **Cursor / Codex / Windsurf / Multi-Agent** | `npx skills add ahmed-khiter/Sakifa-skills` | Skill name (`start-service`, `grill-srs`, ...) | Every skill carries self-contained `skills/<name>/references/` (zero broken relative links) |
 

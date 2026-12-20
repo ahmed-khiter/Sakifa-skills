@@ -45,12 +45,13 @@
         "byOwner": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["BA", "GIS", "Security", "Platform", "Developer"],
+          "required": ["BA", "GIS", "Security", "Platform", "UIUX", "Developer"],
           "properties": {
             "BA": { "$ref": "#/$defs/ownerCounts" },
             "GIS": { "$ref": "#/$defs/ownerCounts" },
             "Security": { "$ref": "#/$defs/ownerCounts" },
             "Platform": { "$ref": "#/$defs/ownerCounts" },
+            "UIUX": { "$ref": "#/$defs/ownerCounts" },
             "Developer": { "$ref": "#/$defs/ownerCounts" }
           }
         }

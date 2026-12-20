@@ -17,6 +17,7 @@ Read first:
 - `references/mcp-tool-map.md`
 - `references/mbmu-standards-cheatsheet.md`
 - `references/mbmu-capabilities-checklist.md` (when PDF reports, Payments/Invoices, External Integrations, or `AmanaServiceRecords` are in scope)
+- `references/saqifa-design-system.md` (for Employee Portal & Citizen Portal UI/UX scope, layout patterns, and Figma alignment)
 - `references/failure-and-resume-rules.md` (resume without duplicating `Q-xxx` / `D-xxx` IDs)
 
 ---
@@ -59,8 +60,9 @@ Walk systematically down every branch of the requirement tree until every branch
    - **GIS Spatial Rules:** Which exact layers are read vs. edited? Geometry type & WKID (`9357`)? Must parcels be locked (`ParcelRequestLock`) and unlocked on final approval/rejection/cancel? What happens if `applyEdits` fails after DB commit (compensation / Hangfire retry)?
    - **Payments & Integrations:** Does the service issue an invoice (`hasToPay` / `hasAlreadyPayedInvoice`)? Which external integrations are called (Deeds, Endowment, SuspendedDeed, Balady, SMS, Digital Signature)? What happens when an external API is down or times out?
    - **Reports & Outputs:** Draft (`مسودة`) vs. Final PDF (QR, barcode, signature, approval date)? Excel export?
-   - **Non-Functional & Rollout:** Expected volume? Long-running Hangfire jobs? Migration/backfill needed? Portal screens (Employee Portal, CitizenSPA, or both)?
-4. **Track deferred items.** Whenever the developer says "I don't know / ask BA / ask GIS / ask Security", immediately capture it with owner (`BA`, `GIS`, `Security`, `Platform Owner`) and move to the next branch.
+   - **UI / UX & Portals (Saqifa Design System):** Which portals are in scope (Employee Portal `src/Web/ClientApp`, Citizen Portal `src/CitizenSPA`, or both)? Is there an approved Figma design? Does the Employee screen use `CustomRoutes.Service.ux2025`? Does the Citizen flow use the modern 2-column vertical-stepper wizard (C2-A) or classic stacked cards (C2-B)? Are deficiency completion (`استكمال نواقص`), invoice payment CTA, certificate download, and WCAG 2.2 AA / DGA public-portal accessibility in scope?
+   - **Non-Functional & Rollout:** Expected volume? Long-running Hangfire jobs? Migration/backfill needed?
+4. **Track deferred items.** Whenever the developer says "I don't know / ask BA / ask GIS / ask Security / ask UI/UX", immediately capture it with owner (`BA`, `GIS`, `Security`, `UIUX`, `Platform`) and move to the next branch.
 5. **Stop grilling** only when every branch is either **RESOLVED** (with an explicit decision) or **DEFERRED TO OWNER** (logged for the Clarification Brief).
 
 ---
@@ -73,6 +75,7 @@ If ANY questions were deferred to external owners, create `.saqifa-work/<service
   1. **أسئلة لمحلل الأعمال / مالك المنتج (Business Analyst / Product Owner)**
   2. **أسئلة لفريق نظم المعلومات الجغرافية (GIS Team)**
   3. **أسئلة للأمن والصلاحيات والمنصة (Security & Platform Owner)**
+  4. **أسئلة لفريق تجربة المستخدم والتصميم (UI/UX & Figma Owner)** *(when UI/design questions exist)*
 - Each question presented in **clear Arabic + English**, citing the exact SRS section / live DEV mismatch found, plus a **Proposed Default (المقترح الافتراضي)** so stakeholders can simply approve or override.
 
 ### Deliverable 2: Phase 0 Decision Log, Manifest Lock & Promotion

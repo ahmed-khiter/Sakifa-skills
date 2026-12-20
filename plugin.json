@@ -1,8 +1,8 @@
 {
   "name": "saqifa-skills",
   "displayName": "Saqifa Delivery Skills",
-  "version": "1.2.0",
-  "description": "12 MBMU / Saqifa delivery skills (11-step new-service pipeline + daily existing-service enhancement workflow) integrated with the 5 enterprise MCP servers and always-on guardrails.",
+  "version": "1.3.0",
+  "description": "13 MBMU / Saqifa delivery skills (12-step new-service pipeline including Amana/Saqifa Employee & Citizen UI design system + daily existing-service enhancement workflow) integrated with the 5 enterprise MCP servers and always-on guardrails.",
   "author": {
     "name": "Ahmed Khaled Atyia"
   },
@@ -11,6 +11,7 @@
   "suggestedPrompts": [
     "/saqifa-skills:start-service Start a new Saqifa service intake from my SRS and check all 5 DEV MCP connections",
     "/saqifa-skills:grill-srs Cross-check my SRS, GIS layers, and BPMN draft against live DEV MCPs and grill every ambiguity into a Phase 0 decision log",
+    "/saqifa-skills:design-ui Design Employee Portal (ux2025) and Citizen Portal (CitizenSPA) screens following the Amana / Saqifa design system",
     "/saqifa-skills:verify-and-debug Trace a stuck Saqifa request across Camunda, SQL Server, Keycloak, ArcGIS, and Elasticsearch logs"
   ]
 }

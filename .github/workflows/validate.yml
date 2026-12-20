@@ -56,7 +56,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $skills = Get-ChildItem -Path './skills' -Directory | Sort-Object Name
-          if ($skills.Count -lt 12) { throw "Expected at least 12 skills, found $($skills.Count)" }
+          if ($skills.Count -lt 13) { throw "Expected at least 13 skills, found $($skills.Count)" }
           foreach ($dir in $skills) {
             $skillFile = Join-Path $dir.FullName 'SKILL.md'
             if (-not (Test-Path $skillFile)) { throw "Missing SKILL.md in $($dir.Name)" }

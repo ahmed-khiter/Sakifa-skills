@@ -80,6 +80,8 @@ capabilities:
   integrations: true
   reports: true
   jobs: false
+  employeePortal: true
+  citizenPortal: true
 
 phase0:
   status: "LOCKED"
@@ -172,37 +174,44 @@ stages:
     verifiedCount: 6
     assumedCount: 0
     lastRunAt: "2026-12-19 13:45 GMT+3"
+  design-ui:
+    status: "COMPLETE"
+    artifact: "07-ui-design.md"
+    reRunCount: 0
+    verifiedCount: 5
+    assumedCount: 0
+    lastRunAt: "2026-12-19 14:05 GMT+3"
   plan-implementation:
     status: "COMPLETE"
-    artifact: "07-implementation-plan.md"
+    artifact: "08-implementation-plan.md"
     reRunCount: 0
     verifiedCount: 5
     assumedCount: 0
     lastRunAt: "2026-12-19 14:30 GMT+3"
   implement-phase:
     status: "COMPLETE"
-    artifact: "07-implementation-plan.md"
+    artifact: "08-implementation-plan.md"
     reRunCount: 1
     verifiedCount: 5
     assumedCount: 0
     lastRunAt: "2026-12-19 15:00 GMT+3"
   verify-and-debug:
     status: "COMPLETE"
-    artifact: "08-verification-report.md"
+    artifact: "09-verification-report.md"
     reRunCount: 0
     verifiedCount: 6
     assumedCount: 0
     lastRunAt: "2026-12-19 15:20 GMT+3"
   handoff-and-guides:
     status: "COMPLETE"
-    artifact: "09-developer-handoff-and-runbook.md"
+    artifact: "10-developer-handoff-and-runbook.md"
     reRunCount: 0
     verifiedCount: 5
     assumedCount: 0
     lastRunAt: "2026-12-19 16:30 GMT+3"
   prepare-pr:
     status: "COMPLETE"
-    artifact: "11-pr-audit-and-description.md"
+    artifact: "12-pr-audit-and-description.md"
     reRunCount: 1
     verifiedCount: 6
     assumedCount: 0
@@ -215,19 +224,19 @@ promotions:
     approvedBy: "Product, GIS & Security Owners"
     promotedAt: "2026-12-19 11:05 GMT+3"
     status: "PROMOTED"
-  - sourceArtifact: "07-implementation-plan.md"
+  - sourceArtifact: "08-implementation-plan.md"
     targetPath: "docs/services/PermitRenewal/implementation-prompt-plan.md"
     gate: "Implementation Plan Approval"
     approvedBy: "Tech Lead"
     promotedAt: "2026-12-19 14:35 GMT+3"
     status: "PROMOTED"
-  - sourceArtifact: "09-developer-handoff-and-runbook.md"
+  - sourceArtifact: "10-developer-handoff-and-runbook.md"
     targetPath: "docs/services/PermitRenewal/AGENTS.md"
     gate: "Verification Sign-off"
     approvedBy: "Tech Lead"
     promotedAt: "2026-12-19 16:10 GMT+3"
     status: "PROMOTED"
-  - sourceArtifact: "10-user-guide-ar.md"
+  - sourceArtifact: "11-user-guide-ar.md"
     targetPath: "docs/services/PermitRenewal/user-guide-ar.md"
     gate: "Business & UAT Sign-off"
     approvedBy: "Product Owner"

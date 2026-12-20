@@ -5,7 +5,7 @@
     Creates an isolated temporary git repository inside tests/.tmp-audit-test (cleaned up in finally)
     and verifies:
       1. Clean feature branch diff -> PASS (exit 0, READY_FOR_PR, 0 blocking).
-      2. Seeded violations diff (11 blocking patterns) -> FAIL (exit 1, ACTION_REQUIRED, all rules caught).
+      2. Seeded violations diff (13 blocking patterns including Saqifa UI rules) -> FAIL (exit 1, ACTION_REQUIRED, all rules caught).
       3. Protected branch (main) -> FAIL (HB 6 Branch Protection).
       4. Pending promotion via -WorkDir -> FAIL (Source of Truth Promotion Rule).
 #>
@@ -126,7 +126,16 @@ public class LeakyController : ControllerBase
 }
 '@
     Set-Content -Path 'src/Services/PermitRenewal/Controllers/LeakyController.cs' -Value $badCtrl -Encoding ASCII
-    Invoke-GitQuiet @('add', 'src/Services/PermitRenewal/Controllers/LeakyController.cs')
+    New-Item -ItemType Directory -Path 'src/Web/ClientApp/src/app/workflow/permit' -Force | Out-Null
+    $badEmpHtml = @'
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo">
+<span jhiTranslate="app.title">Title</span>
+<ngb-pagination [collectionSize]="50" [(page)]="page"></ngb-pagination>
+'@
+    Set-Content -Path 'src/Web/ClientApp/src/app/workflow/permit/list.component.html' -Value $badEmpHtml -Encoding ASCII
+    New-Item -ItemType Directory -Path 'src/CitizenSPA/ClientApp/src/app/workflow-services/permit' -Force | Out-Null
+    Set-Content -Path 'src/CitizenSPA/ClientApp/src/app/workflow-services/permit/apply.component.html' -Value '<div class="card"><div class="card-body">Form</div></div>' -Encoding ASCII
+    Invoke-GitQuiet @('add', 'src/Services/PermitRenewal/Controllers/LeakyController.cs', 'src/Web/ClientApp/src/app/workflow/permit/list.component.html', 'src/CitizenSPA/ClientApp/src/app/workflow-services/permit/apply.component.html')
     Invoke-GitQuiet @('commit', '-m', 'test: seeded violations')
 
     $tBad = Run-AuditJson -ExtraArgs @('-BaseRef', 'main')
@@ -144,7 +153,11 @@ public class LeakyController : ControllerBase
         'HB 13.1 No Hardcoded Secrets',
         'Rules Section 5 No Internal IPs',
         'HB 17 No Base64 in Logs',
-        'HB 13.1 Controller Authorization'
+        'HB 13.1 Controller Authorization',
+        'Web Delivery No Foreign Fonts',
+        'HB 8.5 Arabic-Only No i18n Engine',
+        'Employee Portal No ngb-pagination',
+        'CitizenSPA Card-Body Height Trap'
     )
     $caughtRules = @($tBad.Result.findings | ForEach-Object { $_.rule } | Select-Object -Unique)
     foreach ($er in $expectedRules) {

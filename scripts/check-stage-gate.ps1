@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Deterministic stage gate enforcer for the 11-step Saqifa Delivery Pipeline.
+    Deterministic stage gate enforcer for the 12-step Saqifa Delivery Pipeline.
 .DESCRIPTION
     Verifies before a stage starts that:
       1. service-manifest.yaml exists and passes schema validation.
@@ -13,7 +13,7 @@
 .PARAMETER Stage
     Target stage about to start (grill-srs .. prepare-pr).
 .PARAMETER Standalone
-    Allow verify-and-debug or prepare-pr to run standalone outside a full greenfield pipeline.
+    Allow design-ui, verify-and-debug, or prepare-pr to run standalone outside a full greenfield pipeline.
 .PARAMETER Json
     Output machine-readable JSON result.
 #>
@@ -29,6 +29,7 @@ param(
         'design-workflow',
         'design-iam',
         'design-gis',
+        'design-ui',
         'plan-implementation',
         'implement-phase',
         'verify-and-debug',
@@ -77,7 +78,7 @@ function Require-Artifact {
     }
 }
 
-if ($Standalone -and ($Stage -eq 'verify-and-debug' -or $Stage -eq 'prepare-pr')) {
+if ($Standalone -and ($Stage -eq 'design-ui' -or $Stage -eq 'verify-and-debug' -or $Stage -eq 'prepare-pr')) {
     $res = [pscustomobject]@{
         stage   = $Stage
         workDir = $WorkDir
@@ -127,7 +128,7 @@ if ($null -ne $doc) {
     }
 
     # 2. Prerequisite artifact chain & Phase 0 lock
-    $phase0RequiredStages = @('design-db','design-workflow','design-iam','design-gis','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
+    $phase0RequiredStages = @('design-db','design-workflow','design-iam','design-gis','design-ui','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
 
     # Always require 01-service-intake.md
     Require-Artifact -FileName '01-service-intake.md' -RequiredPatterns @('GMT\+3', '(?i)Preflight|MCP', '(?i)Checked vs Assumed')
@@ -175,24 +176,30 @@ if ($null -ne $doc) {
                 }
             }
         }
+        'design-ui' {
+            Require-Artifact -FileName '04-workflow-design.md' -RequiredPatterns @('(?i)Decision')
+            Require-Artifact -FileName '05-iam-design.md' -RequiredPatterns @('(?i)Groups')
+            Require-Artifact -FileName '06-gis-design.md' -RequiredPatterns @('GMT\+3', '(?i)Checked vs Assumed')
+        }
         'plan-implementation' {
             Require-Artifact -FileName '03-database-design.md' -RequiredPatterns @('erDiagram')
             Require-Artifact -FileName '04-workflow-design.md' -RequiredPatterns @('(?i)Decision')
             Require-Artifact -FileName '05-iam-design.md' -RequiredPatterns @('(?i)Groups')
             Require-Artifact -FileName '06-gis-design.md' -RequiredPatterns @('GMT\+3', '(?i)Checked vs Assumed')
+            Require-Artifact -FileName '07-ui-design.md' -RequiredPatterns @('GMT\+3', '(?i)Saqifa|RTL|#007167', '(?i)Checked vs Assumed')
         }
         'implement-phase' {
-            Require-Artifact -FileName '07-implementation-plan.md' -RequiredPatterns @('GMT\+3', '(?i)Phase 1', '(?i)Done When')
+            Require-Artifact -FileName '08-implementation-plan.md' -RequiredPatterns @('GMT\+3', '(?i)Phase 1', '(?i)Done When')
         }
         'verify-and-debug' {
-            Require-Artifact -FileName '07-implementation-plan.md' -RequiredPatterns @('(?i)Phase 1')
+            Require-Artifact -FileName '08-implementation-plan.md' -RequiredPatterns @('(?i)Phase 1')
         }
         'handoff-and-guides' {
-            Require-Artifact -FileName '08-verification-report.md' -RequiredPatterns @('GMT\+3', '(?i)Verification', '(?i)Checked vs Assumed')
+            Require-Artifact -FileName '09-verification-report.md' -RequiredPatterns @('GMT\+3', '(?i)Verification', '(?i)Checked vs Assumed')
         }
         'prepare-pr' {
-            Require-Artifact -FileName '09-developer-handoff-and-runbook.md' -RequiredPatterns @('GMT\+3', '(?i)AGENTS\.md|Runbook', '(?i)Checked vs Assumed')
-            Require-Artifact -FileName '10-user-guide-ar.md' -RequiredPatterns @('GMT\+3')
+            Require-Artifact -FileName '10-developer-handoff-and-runbook.md' -RequiredPatterns @('GMT\+3', '(?i)AGENTS\.md|Runbook', '(?i)Checked vs Assumed')
+            Require-Artifact -FileName '11-user-guide-ar.md' -RequiredPatterns @('GMT\+3')
         }
     }
 }

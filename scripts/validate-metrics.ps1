@@ -69,7 +69,7 @@ if (-not (Test-Path -LiteralPath $Path)) {
             $byO = $q['byOwner']
             $sumOpened = 0
             $sumClosed = 0
-            foreach ($o in @('BA','GIS','Security','Platform','Developer')) {
+            foreach ($o in @('BA','GIS','Security','Platform','UIUX','Developer')) {
                 if (-not $byO.Contains($o)) { Add-Err "questions.byOwner missing '$o'."; continue }
                 $oc = $byO[$o]
                 Check-NonNegInt -Val $oc['opened'] -Field "questions.byOwner.$o.opened"

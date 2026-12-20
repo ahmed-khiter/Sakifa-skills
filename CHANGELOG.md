@@ -5,6 +5,21 @@ This project follows [Semantic Versioning](https://semver.org/) and [Keep a Chan
 
 ---
 
+## [1.3.0] - 2026-12-20
+
+### Added
+- **Saqifa / Amana UI & UX Design System Reference (`references/saqifa-design-system.md`):** Code-verified design system covering BOTH the **Employee Portal (`src/Web/ClientApp`)** and **Citizen Portal (`src/CitizenSPA/ClientApp`)**: canonical color tokens (`#007167`, `#1F514D`, `#00958A`, `#0C6E6B`), self-hosted `TheSansArabPlain` typography, unified `statuses_request` badges, Employee `ux2025` 2-column & shared-primitive schemas, Citizen Figma 2-column vertical-stepper (C2-A) & classic stacked-card (C2-B) schemas, MVC BFF contract, RTL isolation (`<span dir="ltr" style="unicode-bidi: isolate;">`), WCAG 2.2 AA / DGA readiness, and portal-specific CSS trap guards.
+- **New Skill `/saqifa-skills:design-ui` (`skills/design-ui/SKILL.md`):** Stage 7 of the 12-step delivery pipeline (`07-ui-design.md`) AND supports `-Standalone` mode for redesigning or modifying screens on any existing Employee or Citizen Portal service.
+- **Automated Frontend & Saqifa Design Audit Rules (`skills/prepare-pr/scripts/audit-pr.ps1` + `tests/test-audit-pr.ps1`):** Deterministically catches Google Fonts / foreign font CDNs, dead `@ngx-translate` / `jhiTranslate` usage, Employee Portal `ngb-pagination` runtime crash, CitizenSPA `.card-body` global 339px height trap, `::ng-deep`, and unsafe `[innerHTML]` / `bypassSecurityTrust*`.
+- **Manifest & Metrics Portal Capabilities (`schemas/*.schema.json`, `templates/*.yaml`, `scripts/validate-*.ps1`):** Added `capabilities.employeePortal`, `capabilities.citizenPortal`, `stages.design-ui`, and `UIUX` question owner tracking.
+- **Stage Gate & Eval Fixture Coverage (`scripts/check-stage-gate.ps1`, `scripts/validate-eval-fixture.ps1`, `tests/fixtures/sample-service/`):** Added `design-ui` pipeline & standalone gate checks, `07-ui-design.md` fixture, and negative test verifying missing `07-ui-design.md` blocks `plan-implementation`.
+
+### Changed
+- Updated `start-service`, `grill-srs`, `design-gis`, `plan-implementation`, `implement-phase`, `verify-and-debug`, `handoff-and-guides`, `prepare-pr`, `enhance-service`, `rules/AGENTS.md`, and `references/mbmu-standards-cheatsheet.md` to enforce the Saqifa Design System and chain cleanly across all 13 skills (`01`..`12` + daily `enhance-service`).
+- Updated `scripts/sync-skill-refs.ps1` to distribute `references/saqifa-design-system.md` into all UI-relevant skills and raised CI skill-count check in `.github/workflows/validate.yml` to `13`.
+
+---
+
 ## [1.2.0] - 2026-12-19
 
 ### Added

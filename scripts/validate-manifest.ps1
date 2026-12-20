@@ -131,7 +131,7 @@ if (-not (Test-Path -LiteralPath $Path)) {
 
             # capabilities
             $cap = $doc['capabilities']
-            $capKeys = @('workflow','identity','gis','data','integrations','reports','jobs')
+            $capKeys = @('workflow','identity','gis','data','integrations','reports','jobs','employeePortal','citizenPortal')
             if (Require-Keys -Map $cap -Keys $capKeys -Prefix 'capabilities') {
                 foreach ($ck in $capKeys) {
                     Check-Bool -Val $cap[$ck] -Field "capabilities.$ck" -AllowNull $true
@@ -156,7 +156,7 @@ if (-not (Test-Path -LiteralPath $Path)) {
                     $qid = [string]$q['id']
                     if ($qid -notmatch '^Q-[0-9]{3,}$') { Add-Err "Invalid openQuestions id '$qid' (expected Q-001)." }
                     if (-not $seenQ.Add($qid)) { Add-Err "Duplicate openQuestions id detected: $qid" }
-                    Check-Enum -Val $q['owner'] -Allowed @('BA','GIS','Security','Platform','Developer') -Field "openQuestions[$qid].owner"
+                    Check-Enum -Val $q['owner'] -Allowed @('BA','GIS','Security','Platform','UIUX','Developer') -Field "openQuestions[$qid].owner"
                     Check-Bool -Val $q['blocking'] -Field "openQuestions[$qid].blocking"
                     Check-Enum -Val $q['status'] -Allowed @('OPEN','RESOLVED','DEFERRED') -Field "openQuestions[$qid].status"
                 }
@@ -175,7 +175,7 @@ if (-not (Test-Path -LiteralPath $Path)) {
             }
 
             # stages
-            $stageNames = @('start-service','grill-srs','design-db','design-workflow','design-iam','design-gis','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
+            $stageNames = @('start-service','grill-srs','design-db','design-workflow','design-iam','design-gis','design-ui','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
             $stMap = $doc['stages']
             if (Require-Keys -Map $stMap -Keys $stageNames -Prefix 'stages') {
                 foreach ($sn in $stageNames) {

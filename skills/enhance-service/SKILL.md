@@ -1,18 +1,20 @@
 ---
 name: enhance-service
-description: Safely modify, enhance, or fix a bug in an EXISTING MBMU / Saqifa service (daily developer workflow). Reads the service guide (AGENTS.md) and bug register, verifies current DEV state across the 5 MCPs, writes characterization tests first, applies the smallest clean full-stack change without breaking existing contracts, and hands off to verify-and-debug and prepare-pr. Use for any change, new feature, or bug fix on an existing Saqifa service.
+description: Safely modify, enhance, or fix a bug in an EXISTING MBMU / Saqifa service (daily developer workflow). Reads the service guide (AGENTS.md), Saqifa UI Design System reference, and bug register, verifies current DEV state across the 5 MCPs, writes characterization tests first, applies the smallest clean full-stack change without breaking existing contracts or portal design standards, and hands off to verify-and-debug and prepare-pr. Use for any change, new feature, UI update, or bug fix on an existing Saqifa service.
 ---
 
 # Enhance Service — Daily Workflow for Existing Services & Bug Fixes
 
-Use this skill for **day-to-day tickets on an existing MBMU / Saqifa service** (adding a field/decision/screen, updating GIS/BPMN/permissions, or fixing a production bug) without running the full greenfield 11-step pipeline.
+Use this skill for **day-to-day tickets on an existing MBMU / Saqifa service** (adding a field/decision/screen, updating UI/GIS/BPMN/permissions, or fixing a production bug) without running the full greenfield 12-step pipeline.
 
 Read first:
 - `docs/standards/rules.md` (mandatory!)
 - `docs/services/<ServiceName>/AGENTS.md` (if present — if missing, state clearly that no service guide exists and carry on)
   - **Special Authority Rule:** If the service is `ShopSigns`, its **User Stories V0.4** override code, older docs, and earlier answers — read `docs/services/ShopSigns/AGENTS.md` section "Requirements authority" FIRST.
 - If fixing a registered production bug: `docs/production-bugs/services/<ServiceName>.md` and `docs/production-bugs/bug-fixing-agent-prompt.md`
-- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/mbmu-capabilities-checklist.md`, and `references/failure-and-resume-rules.md`
+- `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/mbmu-capabilities-checklist.md`, `references/saqifa-design-system.md`, and `references/failure-and-resume-rules.md`
+
+> **New Screen or Major UI Redesign?** If this enhancement adds a new portal screen, wizard step, or redesigns existing Employee/Citizen UI, run **`/saqifa-skills:design-ui`** (standalone mode) first to lock the Saqifa layout, tokens, shared components, and portal trap guards before coding.
 
 ---
 
@@ -51,7 +53,11 @@ Apply the change across EVERY affected layer (`rules.md` §6 Full-Stack Complete
 - Respect all Human-Approval Gates (`ocelot.json`, `SharedConfig/*`, `MDMBU.Tests.sln`, BPMN deploy, shared public APIs).
 - If fixing a registered production bug (`docs/production-bugs/`):
   - Add `// FIX(<BUG-CODE>)` comment on the fix line(s) and include `Register: <BUG-CODE>` in the commit message (do NOT edit the register itself from a developer fix branch).
-- Enforce all MBMU guardrails (no `ex.Message` leaks, Arabic user messages, guarded `Up` + commented `Down` migration if DB changes, `CreateExecutionStrategy()` DB-before-remote transactions, `returnTrueCurves: false`, `DISTRICT_ID`, `[AutomaticRetry(Attempts = 0)]` on interface, Arabic-only RTL templates).
+- Enforce all MBMU guardrails (no `ex.Message` leaks, Arabic user messages, guarded `Up` + commented `Down` migration if DB changes, `CreateExecutionStrategy()` DB-before-remote transactions, `returnTrueCurves: false`, `DISTRICT_ID`, `[AutomaticRetry(Attempts = 0)]` on interface).
+- **UI & Saqifa Design System Compliance (`references/saqifa-design-system.md`):** Whenever touching `src/Web/ClientApp` or `src/CitizenSPA`:
+  - Use canonical Saqifa palette (`#007167`/`#1F514D`/`#00958A`), `TheSansArabPlain` font (zero Google Fonts), `.btn-alpha`/`.btn-beta`/`.btn-prev`, `.requestStatus_*` pills, and `<span dir="ltr" style="unicode-bidi: isolate;">` for business keys/dates.
+  - **Employee Portal:** Reuse shared primitives (`app-request-summary`, `app-amana-simple-stepper`, `app-task-decision`, `app-attachments-group`, `map-calcite`), use `text-start`/`text-end` (NEVER inverted `.text-left`/`.text-right`), NEVER add `ngb-pagination`.
+  - **Citizen Portal:** Route calls through MVC BFF controllers only; NEVER use `.card-body` (339px global height trap!) or bare `.success`/`.danger`/`.new`/`.finished`/`.alert` (use `.white-container`/`.card-box` and `.tone-*`); use `.scss` for nested CSS; verify WCAG 2.2 AA labels/ARIA/breakpoints.
 
 ---
 

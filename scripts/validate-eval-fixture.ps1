@@ -5,14 +5,15 @@
     Verifies:
       1. All known fixture inputs exist (SRS excerpt, GIS layers, business BPMN draft).
       2. Structured state (service-manifest.yaml) and metrics (run-metrics.yaml) pass schema validators.
-      3. Every stage artifact (01..11) exists, is complete, has GMT+3 timestamp, Checked vs Assumed section,
+      3. Every stage artifact (01..12) exists, is complete, has GMT+3 timestamp, Checked vs Assumed section,
          and contains its mandatory stage sections/decisions.
-      4. Positive gate eval: check-stage-gate.ps1 PASSES for all 10 gated stages in sequence.
+      4. Positive gate eval: check-stage-gate.ps1 PASSES for all 11 gated stages in sequence (plus standalone design-ui).
       5. Negative gate evals (in isolated temporary copy inside tests/.tmp-eval-neg, deleted in finally):
          - Phase 0 DRAFT blocks design-db (exit 2)
          - Non-DEV without human confirmation blocks grill-srs (exit 2)
          - Keycloak VERSION_BLOCKED (< 21) blocks design-iam (exit 2)
          - Missing prerequisite artifact blocks design-workflow (exit 2)
+         - Missing 07-ui-design.md blocks plan-implementation (exit 2)
 #>
 [CmdletBinding()]
 param(
@@ -75,11 +76,12 @@ $stageSpecs = @(
     @{ File = '04-workflow-design.md'; Patterns = @('GMT\+3', 'flowchart LR', '\$\{decision == 2\}', 'DecisionStatusEnum', '(?i)Checked vs Assumed') },
     @{ File = '05-iam-design.md'; Patterns = @('GMT\+3', 'flowchart TD', 'Groups\.cs', 'GroupAuthorize', '(?i)Checked vs Assumed') },
     @{ File = '06-gis-design.md'; Patterns = @('GMT\+3', 'DISTRICT_ID', 'returnTrueCurves', 'GISServicesConfig', '(?i)Checked vs Assumed') },
-    @{ File = '07-implementation-plan.md'; Patterns = @('GMT\+3', '(?i)Phase 1', '(?i)Done When', '(?i)Checked vs Assumed') },
-    @{ File = '08-verification-report.md'; Patterns = @('GMT\+3', '(?i)Verification', '(?i)Camunda', '(?i)Checked vs Assumed') },
-    @{ File = '09-developer-handoff-and-runbook.md'; Patterns = @('GMT\+3', 'AGENTS\.md', '(?i)Runbook|Deployment', '(?i)Checked vs Assumed') },
-    @{ File = '10-user-guide-ar.md'; Patterns = @('GMT\+3', 'flowchart TD', '(?i)Checked vs Assumed') },
-    @{ File = '11-pr-audit-and-description.md'; Patterns = @('GMT\+3', 'READY_FOR_PR|READY FOR PR', 'audit-pr\.ps1', '(?i)Checked vs Assumed') }
+    @{ File = '07-ui-design.md'; Patterns = @('GMT\+3', '#007167', 'TheSansArabPlain', 'ux2025', 'CitizenSPA', '(?i)Checked vs Assumed') },
+    @{ File = '08-implementation-plan.md'; Patterns = @('GMT\+3', '(?i)Phase 1', '(?i)Done When', '(?i)Checked vs Assumed') },
+    @{ File = '09-verification-report.md'; Patterns = @('GMT\+3', '(?i)Verification', '(?i)Camunda', '(?i)Checked vs Assumed') },
+    @{ File = '10-developer-handoff-and-runbook.md'; Patterns = @('GMT\+3', 'AGENTS\.md', '(?i)Runbook|Deployment', '(?i)Checked vs Assumed') },
+    @{ File = '11-user-guide-ar.md'; Patterns = @('GMT\+3', 'flowchart TD', '(?i)Checked vs Assumed') },
+    @{ File = '12-pr-audit-and-description.md'; Patterns = @('GMT\+3', 'READY_FOR_PR|READY FOR PR', 'audit-pr\.ps1', '(?i)Checked vs Assumed') }
 )
 
 foreach ($spec in $stageSpecs) {
@@ -95,8 +97,8 @@ foreach ($spec in $stageSpecs) {
     Write-Host "[OK] Artifact complete: $($spec.File)" -ForegroundColor Green
 }
 
-Write-Host "=== 4. Positive stage gate checks (all 10 gated stages) ===" -ForegroundColor Cyan
-$gatedStages = @('grill-srs','design-db','design-workflow','design-iam','design-gis','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
+Write-Host "=== 4. Positive stage gate checks (all 11 gated stages + standalone design-ui) ===" -ForegroundColor Cyan
+$gatedStages = @('grill-srs','design-db','design-workflow','design-iam','design-gis','design-ui','plan-implementation','implement-phase','verify-and-debug','handoff-and-guides','prepare-pr')
 foreach ($st in $gatedStages) {
     $gRes = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $WorkDir, '-Stage', $st, '-Json')
     if ($gRes.ExitCode -ne 0) {
@@ -104,6 +106,11 @@ foreach ($st in $gatedStages) {
     }
     Write-Host "[PASS] Stage gate allowed: $st" -ForegroundColor Green
 }
+$gStandaloneUi = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $WorkDir, '-Stage', 'design-ui', '-Standalone', '-Json')
+if ($gStandaloneUi.ExitCode -ne 0) {
+    throw "Positive standalone gate check FAILED for design-ui:`n$($gStandaloneUi.Output)"
+}
+Write-Host "[PASS] Stage gate allowed (standalone): design-ui" -ForegroundColor Green
 
 Write-Host "=== 5. Negative stage gate checks (deterministic blocking) ===" -ForegroundColor Cyan
 $TmpNeg = Join-Path (Join-Path $RepoRoot 'tests') '.tmp-eval-neg'
@@ -125,7 +132,7 @@ try {
     [System.IO.File]::WriteAllText($m1, $t1, (New-Object System.Text.UTF8Encoding($false)))
     $r1 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n1, '-Stage', 'design-db', '-Json')
     if ($r1.ExitCode -ne 2) { throw "Negative test 1 FAILED: DRAFT Phase 0 did not block design-db (exit $($r1.ExitCode))." }
-    Write-Host "[PASS] Neg 1/7: DRAFT Phase 0 deterministically blocked design-db." -ForegroundColor Green
+    Write-Host "[PASS] Neg 1/8: DRAFT Phase 0 deterministically blocked design-db." -ForegroundColor Green
 
     # Neg 2: Non-DEV without confirmation blocks grill-srs
     $n2 = New-NegCopy 'neg-nondev'
@@ -136,7 +143,7 @@ try {
     [System.IO.File]::WriteAllText($m2, $t2, (New-Object System.Text.UTF8Encoding($false)))
     $r2 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n2, '-Stage', 'grill-srs', '-Json')
     if ($r2.ExitCode -ne 2) { throw "Negative test 2 FAILED: Unconfirmed non-DEV did not block grill-srs (exit $($r2.ExitCode))." }
-    Write-Host "[PASS] Neg 2/7: Unconfirmed non-DEV environment deterministically blocked grill-srs." -ForegroundColor Green
+    Write-Host "[PASS] Neg 2/8: Unconfirmed non-DEV environment deterministically blocked grill-srs." -ForegroundColor Green
 
     # Neg 3: Keycloak VERSION_BLOCKED (< 21) blocks design-iam
     $n3 = New-NegCopy 'neg-kc-version'
@@ -145,14 +152,14 @@ try {
     [System.IO.File]::WriteAllText($m3, $t3, (New-Object System.Text.UTF8Encoding($false)))
     $r3 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n3, '-Stage', 'design-iam', '-Json')
     if ($r3.ExitCode -ne 2) { throw "Negative test 3 FAILED: Keycloak VERSION_BLOCKED did not block design-iam (exit $($r3.ExitCode))." }
-    Write-Host "[PASS] Neg 3/7: Keycloak version < 21 deterministically blocked design-iam." -ForegroundColor Green
+    Write-Host "[PASS] Neg 3/8: Keycloak version < 21 deterministically blocked design-iam." -ForegroundColor Green
 
     # Neg 4: Missing prerequisite artifact blocks design-workflow
     $n4 = New-NegCopy 'neg-missing-db'
     Remove-Item -LiteralPath (Join-Path $n4 '03-database-design.md') -Force
     $r4 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n4, '-Stage', 'design-workflow', '-Json')
     if ($r4.ExitCode -ne 2) { throw "Negative test 4 FAILED: Missing 03-database-design.md did not block design-workflow (exit $($r4.ExitCode))." }
-    Write-Host "[PASS] Neg 4/7: Missing prerequisite artifact deterministically blocked design-workflow." -ForegroundColor Green
+    Write-Host "[PASS] Neg 4/8: Missing prerequisite artifact deterministically blocked design-workflow." -ForegroundColor Green
 
     # Neg 5: Camunda VERSION_BLOCKED blocks design-workflow
     $n5 = New-NegCopy 'neg-camunda-version'
@@ -161,7 +168,7 @@ try {
     [System.IO.File]::WriteAllText($m5, $t5, (New-Object System.Text.UTF8Encoding($false)))
     $r5 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n5, '-Stage', 'design-workflow', '-Json')
     if ($r5.ExitCode -ne 2) { throw "Negative test 5 FAILED: Camunda VERSION_BLOCKED did not block design-workflow (exit $($r5.ExitCode))." }
-    Write-Host "[PASS] Neg 5/7: Camunda VERSION_BLOCKED deterministically blocked design-workflow." -ForegroundColor Green
+    Write-Host "[PASS] Neg 5/8: Camunda VERSION_BLOCKED deterministically blocked design-workflow." -ForegroundColor Green
 
     # Neg 6: ArcGIS VERSION_BLOCKED blocks design-gis
     $n6 = New-NegCopy 'neg-arcgis-version'
@@ -170,7 +177,7 @@ try {
     [System.IO.File]::WriteAllText($m6, $t6, (New-Object System.Text.UTF8Encoding($false)))
     $r6 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n6, '-Stage', 'design-gis', '-Json')
     if ($r6.ExitCode -ne 2) { throw "Negative test 6 FAILED: ArcGIS VERSION_BLOCKED did not block design-gis (exit $($r6.ExitCode))." }
-    Write-Host "[PASS] Neg 6/7: ArcGIS VERSION_BLOCKED deterministically blocked design-gis." -ForegroundColor Green
+    Write-Host "[PASS] Neg 6/8: ArcGIS VERSION_BLOCKED deterministically blocked design-gis." -ForegroundColor Green
 
     # Neg 7: Duplicate openQuestions id fails validate-manifest.ps1
     $n7 = New-NegCopy 'neg-dup-question'
@@ -179,7 +186,14 @@ try {
     [System.IO.File]::WriteAllText($m7, $t7, (New-Object System.Text.UTF8Encoding($false)))
     $r7 = Invoke-PsScript -Script $ValidateManifest -ScriptArgs @('-Path', $m7, '-Json')
     if ($r7.ExitCode -eq 0) { throw "Negative test 7 FAILED: Duplicate Q-001 id was not rejected by validate-manifest.ps1." }
-    Write-Host "[PASS] Neg 7/7: Duplicate question ID (Q-001) deterministically rejected by validate-manifest.ps1." -ForegroundColor Green
+    Write-Host "[PASS] Neg 7/8: Duplicate question ID (Q-001) deterministically rejected by validate-manifest.ps1." -ForegroundColor Green
+
+    # Neg 8: Missing 07-ui-design.md blocks plan-implementation
+    $n8 = New-NegCopy 'neg-missing-ui'
+    Remove-Item -LiteralPath (Join-Path $n8 '07-ui-design.md') -Force
+    $r8 = Invoke-PsScript -Script $CheckGate -ScriptArgs @('-WorkDir', $n8, '-Stage', 'plan-implementation', '-Json')
+    if ($r8.ExitCode -ne 2) { throw "Negative test 8 FAILED: Missing 07-ui-design.md did not block plan-implementation (exit $($r8.ExitCode))." }
+    Write-Host "[PASS] Neg 8/8: Missing 07-ui-design.md deterministically blocked plan-implementation." -ForegroundColor Green
 } finally {
     if (Test-Path -LiteralPath $TmpNeg) { Remove-Item -LiteralPath $TmpNeg -Recurse -Force }
 }

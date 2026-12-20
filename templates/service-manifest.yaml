@@ -81,6 +81,8 @@ capabilities:
   integrations: null
   reports: null
   jobs: null
+  employeePortal: null
+  citizenPortal: null
 
 phase0:
   status: "DRAFT"
@@ -134,37 +136,44 @@ stages:
     verifiedCount: 0
     assumedCount: 0
     lastRunAt: null
+  design-ui:
+    status: "NOT_STARTED"
+    artifact: "07-ui-design.md"
+    reRunCount: 0
+    verifiedCount: 0
+    assumedCount: 0
+    lastRunAt: null
   plan-implementation:
     status: "NOT_STARTED"
-    artifact: "07-implementation-plan.md"
+    artifact: "08-implementation-plan.md"
     reRunCount: 0
     verifiedCount: 0
     assumedCount: 0
     lastRunAt: null
   implement-phase:
     status: "NOT_STARTED"
-    artifact: "07-implementation-plan.md"
+    artifact: "08-implementation-plan.md"
     reRunCount: 0
     verifiedCount: 0
     assumedCount: 0
     lastRunAt: null
   verify-and-debug:
     status: "NOT_STARTED"
-    artifact: "08-verification-report.md"
+    artifact: "09-verification-report.md"
     reRunCount: 0
     verifiedCount: 0
     assumedCount: 0
     lastRunAt: null
   handoff-and-guides:
     status: "NOT_STARTED"
-    artifact: "09-developer-handoff-and-runbook.md"
+    artifact: "10-developer-handoff-and-runbook.md"
     reRunCount: 0
     verifiedCount: 0
     assumedCount: 0
     lastRunAt: null
   prepare-pr:
     status: "NOT_STARTED"
-    artifact: "11-pr-audit-and-description.md"
+    artifact: "12-pr-audit-and-description.md"
     reRunCount: 0
     verifiedCount: 0
     assumedCount: 0

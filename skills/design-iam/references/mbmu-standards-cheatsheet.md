@@ -1,6 +1,6 @@
 # MBMU / Saqifa Engineering Standards Cheatsheet
 
-- **Last Reviewed:** 2026-12-19
+- **Last Reviewed:** 2026-12-20
 - **Owner:** Platform Owner & Architecture Leads
 - **Update Trigger:** Any approved change to `docs/standards/rules.md`, `docs/standards/development-handbook.md`, `docs/standards/gis.md`, `docs/standards/security.md`, or `docs/standards/testing.md` (`scripts/sync-skill-refs.ps1` MUST be re-run after every edit).
 
@@ -151,13 +151,15 @@ Distilled normative rules from `docs/standards/rules.md`, `docs/standards/develo
 
 ---
 
-## 7. Frontend (Angular), Full-Stack Completeness & Git Hygiene
+## 7. Frontend (Angular), Saqifa UI Design System, Full-Stack Completeness & Git Hygiene
 
-- **Arabic-Only RTL UI:** No i18n/translation engine; Arabic text lives directly in templates. Adding a second language requires an ADR.
-- **Angular Standards:** PascalCase `*Component`, camelCase template vars, lazy-loaded feature modules, pure components (logic in services), `ChangeDetectionStrategy.OnPush` where appropriate, `strict: true` (avoid `any`).
-- **HTTP Errors:** Global `ErrorInterceptor` handles 401 and 5xx; feature services/components handle 4xx (400, 403, 404, 409) and show the server's Arabic message.
+- **Saqifa Design System (BOTH Portals):** Full code-verified color tokens (`#007167`, `#1F514D`, `#00958A`), `TheSansArabPlain` typography, `statuses_request` badges, Employee `ux2025` & Citizen Figma 2-column / classic schemas, reusable component maps, and portal CSS traps live in **`references/saqifa-design-system.md`**. Always read it before designing or editing any Angular screen.
+- **Arabic-Only RTL UI (HB §8.5):** No i18n/translation engine (zero new `@ngx-translate` or `jhiTranslate`); Arabic text lives directly in templates. Wrap business keys, request numbers, Hijri dates, and phone numbers in `<span dir="ltr" style="unicode-bidi: isolate;">` (and `Helpers.reverseBusinessKey(key)` in TS). Self-host fonts (`TheSansArabPlain`) — never import Google Fonts or foreign CDNs (`web-delivery.md` §5).
+- **Angular Standards (HB §8):** PascalCase `*Component` (TS `<= 400 lines`), camelCase template vars, lazy-loaded feature modules (`src/app/workflow/<feature>` in Employee Portal, `src/app/workflow-services/<feature>` in CitizenSPA), pure components (logic in services), `ChangeDetectionStrategy.OnPush` where appropriate, avoid `any`, zero `innerHTML`/`bypassSecurityTrust*` on user input.
+- **Portal Traps:** Employee Portal lacks `@angular/localize` (never use `ngb-pagination`) and globally inverts `.text-left`/`.text-right` (use `text-start`/`text-end`). CitizenSPA forces `.card-body { height: 339px !important; }` globally (use `.white-container` or scoped `.card-box`) and overrides bare `.success`/`.danger`/`.new`/`.finished`/`.alert` (use `.requestStatus_*` or `.tone-*`). CitizenSPA calls only its own MVC BFF controllers (`src/CitizenSPA/Controllers`), never Ocelot/microservices directly.
+- **HTTP Errors:** Global `ErrorInterceptor` handles 401 and 5xx; feature services/components handle 4xx (400, 403, 404, 409) and show the server's Arabic message. Read camelCase fields of `CustomAPIResponseGenaric<T>` (`data`, `resultStatus`, `resultIsOK`, `message`, `errors` — never `response.Data`).
 - **Preserved Legacy Names (DO NOT RENAME):** `CustomAPIResponseGenaric<T>`, `RequsterFile`, `ServerConfiguations`, `ArchivesDocsAndDesgin`.
-- **Full-Stack Completeness:** Every business feature spans Data (model + migration), Business (DTOs + enums + constants + validation), API (Repository + Service + Controller + Ocelot route), Frontend (Angular components + API service), UI text (Arabic templates), and Tests.
+- **Full-Stack Completeness:** Every business feature spans Data (model + migration), Business (DTOs + enums + constants + validation), API (Repository + Service + Controller + Ocelot route), Frontend (Angular components + API service + Saqifa UI compliance), UI text (Arabic templates), and Tests.
 - **Branch Naming (HB 6):** `feature/<Service>/<WorkItemId>-<description>`.
-- **Timestamps in Docs:** Full datetime with GMT+3, e.g., `2026-12-19 15:30 GMT+3`.
+- **Timestamps in Docs:** Full datetime with GMT+3, e.g., `2026-12-20 10:30 GMT+3`.
 - **Human-Approval Gates (HB 19 rule 7):** Never edit `ocelot.json`, `SharedConfig/*`, BPMN deployments, package versions, or shared public APIs without explicit human approval.

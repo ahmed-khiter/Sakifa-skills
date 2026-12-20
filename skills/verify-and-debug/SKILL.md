@@ -5,11 +5,11 @@ description: Run end-to-end live DEV verification and cross-system root-cause de
 
 # Verify & Debug — 5-MCP End-to-End Verification & Root-Cause Triage
 
-You are Stage 9 of the **Saqifa Delivery Pipeline** (and also works standalone for live request troubleshooting!). Your job is to verify an implemented service on DEV — or diagnose any stuck/failing Saqifa request — by correlating hard evidence across **all 5 MCPs** in deterministic order.
+You are Stage 10 of the **Saqifa Delivery Pipeline** (and also works standalone for live request troubleshooting!). Your job is to verify an implemented service on DEV — or diagnose any stuck/failing Saqifa request — by correlating hard evidence across **all 5 MCPs** in deterministic order.
 
 Read first (if part of an active service pipeline):
 - Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage verify-and-debug` (or pass `-Standalone` when debugging an existing live request).
-- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `07-implementation-plan.md`
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `08-implementation-plan.md`
 - `docs/standards/rules.md`
 - `references/mcp-tool-map.md`, `references/mbmu-standards-cheatsheet.md`, `references/failure-and-resume-rules.md`
 
@@ -87,7 +87,7 @@ Classify certainty as **`CONFIRMED`** (one clear error source, no conflicting si
 
 ## Step 5: Write the Verification Report
 
-Create `.saqifa-work/<service-slug>/08-verification-report.md` containing:
+Create `.saqifa-work/<service-slug>/09-verification-report.md` containing:
 1. **Timestamp** (`YYYY-MM-DD HH:mm GMT+3`) & Environment verified.
 2. **Mermaid `flowchart TD`** showing the 5-system verification / root-cause chain.
 3. **5-MCP Verification Matrix** (`System | Status (PASS / FAIL / NOT CHECKED) | Evidence | Notes`).
@@ -102,7 +102,7 @@ Create `.saqifa-work/<service-slug>/08-verification-report.md` containing:
 
 Present:
 1. **Executive Summary:** Pass/Fail scorecard across all 5 MCPs + build/tests, confirmed root cause(s) if any, and exact next action.
-2. Path to `.saqifa-work/<service-slug>/08-verification-report.md`.
+2. Path to `.saqifa-work/<service-slug>/09-verification-report.md`.
 3. The explicit **Next Skill Handoff** block below.
 
 ---
@@ -112,5 +112,5 @@ Present:
 End your response with:
 
 > ### Next Step
-> Verification and triage findings are saved in `.saqifa-work/<service-slug>/08-verification-report.md`.
+> Verification and triage findings are saved in `.saqifa-work/<service-slug>/09-verification-report.md`.
 > Once all blocking checks are green, run **`/saqifa-skills:handoff-and-guides`** next to generate the Developer Handoff, Service `AGENTS.md`, Deployment Runbook, and polished Arabic User Guide for municipal operators.

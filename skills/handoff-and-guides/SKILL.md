@@ -1,18 +1,18 @@
 ---
 name: handoff-and-guides
-description: Generate complete post-verification documentation for a Saqifa / MBMU service: (1) Developer Handoff, ready-to-commit docs/services/<ServiceName>/AGENTS.md, and Deployment Runbook, PLUS (2) a polished formal Arabic User Guide (10-user-guide-ar.md) for municipal employees and operators. Never exposes secrets, tokens, or internal IPs. Use after verify-and-debug passes.
+description: Generate complete post-verification documentation for a Saqifa / MBMU service: (1) Developer Handoff, ready-to-commit docs/services/<ServiceName>/AGENTS.md, and Deployment Runbook, PLUS (2) a polished formal Arabic User Guide (11-user-guide-ar.md) for municipal employees and operators. Never exposes secrets, tokens, or internal IPs. Use after verify-and-debug passes.
 ---
 
 # Handoff & Guides — Developer Runbook, Service `AGENTS.md` & Arabic User Guide
 
-You are Stage 10 of the **Saqifa Delivery Pipeline**. Your job is to eliminate documentation drift by producing TWO crisp, production-grade deliverables directly from the verified artifacts (`01` through `08`) and actual implemented source files:
+You are Stage 11 of the **Saqifa Delivery Pipeline**. Your job is to eliminate documentation drift by producing TWO crisp, production-grade deliverables directly from the verified artifacts (`01` through `09`) and actual implemented source files:
 
-1. **Developer Handoff, Service `AGENTS.md` & Deployment Runbook** (`.saqifa-work/<service-slug>/09-developer-handoff-and-runbook.md`)
-2. **Polished Arabic User Guide for Municipal Employees / Operators** (`.saqifa-work/<service-slug>/10-user-guide-ar.md`)
+1. **Developer Handoff, Service `AGENTS.md` & Deployment Runbook** (`.saqifa-work/<service-slug>/10-developer-handoff-and-runbook.md`)
+2. **Polished Arabic User Guide for Municipal Employees / Operators** (`.saqifa-work/<service-slug>/11-user-guide-ar.md`)
 
 Read first:
-- Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage handoff-and-guides` first! If blocked, **STOP** until `08-verification-report.md` and prerequisite gates pass.
-- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `08-verification-report.md`
+- Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage handoff-and-guides` first! If blocked, **STOP** until `09-verification-report.md` and prerequisite gates pass.
+- `.saqifa-work/<service-slug>/service-manifest.yaml` and `01-service-intake.md` through `09-verification-report.md`
 - Actual implemented files in `src/Services/<ServiceName>/`, `src/Shared/BusinessShared/`, `src/Web/ClientApp/`, `src/CitizenSPA/` (verify every route, config key, BPMN path, and group path against real code — never trust stale drafts!)
 - `docs/standards/rules.md` (section 7 Documentation Rules — GMT+3 timestamps, code+title links, zero sensitive info)
 - `references/mbmu-standards-cheatsheet.md`
@@ -31,7 +31,7 @@ Before writing a single word into EITHER deliverable:
 
 ## Deliverable 1: Developer Handoff, Service `AGENTS.md` & Deployment Runbook
 
-Create `.saqifa-work/<service-slug>/09-developer-handoff-and-runbook.md` containing:
+Create `.saqifa-work/<service-slug>/10-developer-handoff-and-runbook.md` containing:
 
 ### Part A — Ready-to-Save `docs/services/<ServiceName>/AGENTS.md`
 Concise, high-signal guide for future developers and AI agents touching this service:
@@ -41,8 +41,9 @@ Concise, high-signal guide for future developers and AI agents touching this ser
 - Camunda workflow summary (`process_definition_key`, `WorkFlow/<key>.bpmn`, allowed decisions per task, critical process variables)
 - Keycloak groups (`Groups.cs` constants, `/Services/{service}` attributes, shared groups)
 - GIS layers & locking (`GISServicesConfig` keys, WKID `9357`, `DISTRICT_ID`, `ParcelRequestLock`, `returnTrueCurves: false`)
+- Portal UI & Saqifa Design System contracts (Employee Portal `ux2025` routes/shared components, Citizen Portal MVC BFF & wizard pattern, Figma link if any, and service-specific CSS/RTL notes from `07-ui-design.md`)
 - Local build & test commands (`dotnet build`, `dotnet test`, Angular build)
-- Preserved names / gotchas / troubleshooting tips (from `08-verification-report.md`)
+- Preserved names / gotchas / troubleshooting tips (from `09-verification-report.md`)
 
 ### Part B — Ordered Deployment Runbook (HB Appendix B.2)
 Exact ordered deployment sequence for DevOps / Platform / Camunda / Keycloak / GIS administrators:
@@ -58,9 +59,9 @@ Include a **Mermaid `flowchart LR`** deployment dependency diagram showing exact
 
 ---
 
-## Deliverable 2: Polished Arabic User Guide (`10-user-guide-ar.md`)
+## Deliverable 2: Polished Arabic User Guide (`11-user-guide-ar.md`)
 
-Create `.saqifa-work/<service-slug>/10-user-guide-ar.md` written in **clear, formal, natural Saudi municipal Arabic (فصحى إدارية واضحة ومباشرة)** tailored for Amana employees, managers, and operators (no developer jargon, no raw C#/SQL/Keycloak internals, no internal IPs):
+Create `.saqifa-work/<service-slug>/11-user-guide-ar.md` written in **clear, formal, natural Saudi municipal Arabic (فصحى إدارية واضحة ومباشرة)** tailored for Amana employees, managers, and operators (no developer jargon, no raw C#/SQL/Keycloak internals, no internal IPs):
 
 1. **العنوان وبيانات الدليل:** اسم الخدمة الرسمي، تاريخ الإصدار (`YYYY-MM-DD HH:mm GMT+3`)، الفئة المستهدفة.
 2. **نبذة عن الخدمة والهدف منها:** شرح مبسط لمتى تُستخدم الخدمة ومن المستفيد (مواطن / مكتب هندسي / موظف أمانة).
@@ -79,8 +80,8 @@ Create `.saqifa-work/<service-slug>/10-user-guide-ar.md` written in **clear, for
 ## Source-of-Truth Promotion (MANDATORY BEFORE PR)
 
 After developer review and approval of both deliverables:
-1. Promote **Part A** of `09-developer-handoff-and-runbook.md` to tracked **`docs/services/<ServiceName>/AGENTS.md`** (approved by Service Owner + Secondary Owner).
-2. Promote **`10-user-guide-ar.md`** to tracked **`docs/services/<ServiceName>/user-guide-ar.md`** (approved by Product Owner / Operations Lead).
+1. Promote **Part A** of `10-developer-handoff-and-runbook.md` to tracked **`docs/services/<ServiceName>/AGENTS.md`** (approved by Service Owner + Secondary Owner).
+2. Promote **`11-user-guide-ar.md`** to tracked **`docs/services/<ServiceName>/user-guide-ar.md`** (approved by Product Owner / Operations Lead).
 3. Update `.saqifa-work/<service-slug>/service-manifest.yaml` -> `promotions[]` (`status: "PROMOTED"`, `approvedBy`, `promotedAt`) and `stages.handoff-and-guides`, plus `run-metrics.yaml`.
 4. Confirm with `scripts/validate-manifest.ps1`. (Any unpromoted mandatory doc will deterministically block `prepare-pr` via `audit-pr.ps1 -WorkDir`.)
 
@@ -91,8 +92,8 @@ After developer review and approval of both deliverables:
 Present:
 1. **Executive Summary** confirming both files were generated, sanitized (zero secrets/IPs), and verified against actual code.
 2. Paths to:
-   - `.saqifa-work/<service-slug>/09-developer-handoff-and-runbook.md` (with note on copying Part A to `docs/services/<ServiceName>/AGENTS.md`)
-   - `.saqifa-work/<service-slug>/10-user-guide-ar.md`
+   - `.saqifa-work/<service-slug>/10-developer-handoff-and-runbook.md` (with note on copying Part A to `docs/services/<ServiceName>/AGENTS.md`)
+   - `.saqifa-work/<service-slug>/11-user-guide-ar.md`
 3. The explicit **Next Skill Handoff** block below.
 
 ---
@@ -102,5 +103,5 @@ Present:
 End your response with:
 
 > ### Next Step
-> Developer Handoff (`AGENTS.md` + Deployment Runbook) is saved in `.saqifa-work/<service-slug>/09-developer-handoff-and-runbook.md`, and the Arabic User Guide is saved in `.saqifa-work/<service-slug>/10-user-guide-ar.md`.
+> Developer Handoff (`AGENTS.md` + Deployment Runbook) is saved in `.saqifa-work/<service-slug>/10-developer-handoff-and-runbook.md`, and the Arabic User Guide is saved in `.saqifa-work/<service-slug>/11-user-guide-ar.md`.
 > Run **`/saqifa-skills:prepare-pr`** next to run a full MBMU engineering standards audit on your `git diff` and generate a ready-to-paste Pull Request description.

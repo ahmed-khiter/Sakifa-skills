@@ -1,7 +1,7 @@
 {
   "name": "saqifa-skills",
-  "version": "1.2.0",
-  "description": "End-to-end MBMU / Saqifa service delivery skills plugin: 12 slash commands (11-step greenfield pipeline from SRS grilling & gated implementation to PR audit + daily enhance-service workflow) with 5-MCP integration.",
+  "version": "1.3.0",
+  "description": "End-to-end MBMU / Saqifa service delivery skills plugin: 13 slash commands (12-step greenfield pipeline from SRS grilling & DB/BPMN/IAM/GIS/UI design to PR audit + daily enhance-service workflow) with 5-MCP integration and Amana/Saqifa UI design system.",
   "author": {
     "name": "Ahmed Khaled Atyia"
   },

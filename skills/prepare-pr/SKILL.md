@@ -5,15 +5,16 @@ description: Run a comprehensive MBMU / Saqifa engineering standards audit on gi
 
 # Prepare PR — MBMU Standards Diff Audit & PR Description Generator
 
-You are Stage 11 (Final Stage) of the **Saqifa Delivery Pipeline** (and also works standalone on any MBMU feature branch!). Your job is to catch every standards violation, secret leak, architectural shortcut, or missing layer in `git diff` **before a human reviewer sees the PR**, and produce a clean, copy-paste-ready PR description.
+You are Stage 12 (Final Stage) of the **Saqifa Delivery Pipeline** (and also works standalone on any MBMU feature branch!). Your job is to catch every standards violation, secret leak, architectural shortcut, UI design-system violation, or missing layer in `git diff` **before a human reviewer sees the PR**, and produce a clean, copy-paste-ready PR description.
 
 Read first:
 - If part of a service pipeline, run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage prepare-pr` first (or pass `-Standalone` for standalone branches).
 - `docs/standards/rules.md` (ALL sections — mandatory!)
 - `references/mbmu-standards-cheatsheet.md`
 - `references/mbmu-capabilities-checklist.md`
+- `references/saqifa-design-system.md`
 - `references/failure-and-resume-rules.md`
-- `.saqifa-work/<service-slug>/07-implementation-plan.md`, `08-verification-report.md`, `09-developer-handoff-and-runbook.md` (if present)
+- `.saqifa-work/<service-slug>/07-ui-design.md`, `08-implementation-plan.md`, `09-verification-report.md`, `10-developer-handoff-and-runbook.md` (if present)
 
 ---
 
@@ -73,8 +74,11 @@ Then review every finding from `audit-pr.ps1` AND inspect the full `git diff` ag
    - `returnTrueCurves: false` on `Layer_QueryAsync<Feature>`; explicit `outFields` (no `"*"` unless full copy); `returnGeometry: false` when unused.
    - `DISTRICT_ID` used (ZERO `DISTRICTCODE` stored/sent as ID); WKID `9357` from config; parcel locking & batch `applyEdits`.
    - Angular reuses `core/gis` + `ConfigurationsService.configuration.GisConfigurations` and disposes resources in `ngOnDestroy`.
-9. **Frontend (Angular) & Full-Stack Completeness (BLOCKING / ADVISORY):**
-   - Arabic-only RTL templates (no i18n keys); `CustomAPIResponseGenaric<T>` (not renamed); strict TS (no `any`); lazy loading; 4xx handled in feature.
+9. **Frontend (Angular), Saqifa UI Design System & Full-Stack Completeness (BLOCKING / ADVISORY):**
+   - Arabic-only RTL templates (zero new `@ngx-translate` / `jhiTranslate`); self-hosted `TheSansArabPlain` font (zero Google Fonts / foreign CDNs); canonical Saqifa palette (`#007167`/`#1F514D`/`#00958A`, `statuses_request` pills); `<span dir="ltr" style="unicode-bidi: isolate;">` for business keys/dates.
+   - **Employee Portal (`src/Web/ClientApp`):** `CustomRoutes.Service.ux2025` for new screens, shared primitives reused (`app-request-summary`, `app-amana-simple-stepper`, `app-task-decision`, `app-attachments-group`, `map-calcite`), ZERO `ngb-pagination` (runtime crash!), `text-start`/`text-end` instead of inverted `.text-left`/`.text-right`.
+   - **Citizen Portal (`src/CitizenSPA/ClientApp`):** MVC BFF only (no direct Ocelot/service calls), ZERO Bootstrap `.card-body` (339px global height trap!) and ZERO bare `.success`/`.danger`/`.new`/`.finished`/`.alert` classes (use `.white-container`/`.card-box`, `.requestStatus_*`, `.tone-*`), `.scss` for nested selectors, WCAG 2.2 AA labels/ARIA/breakpoints.
+   - `CustomAPIResponseGenaric<T>` (not renamed; camelCase properties); strict TS (no `any`); zero `innerHTML`/`bypassSecurityTrust*` on user input; lazy loading; component TS `<= 400 lines`; 4xx handled in feature.
    - Full-Stack Completeness verified across Data, Business, API, Gateway, Frontend, Arabic UI text, and Tests.
 10. **Tests & Documentation (BLOCKING / ADVISORY):**
     - Developer branch carries unit/contract/wire-string tests in the same change set (`docs/standards/rules.md` section 11); zero skipped/deleted tests.
@@ -84,7 +88,7 @@ Then review every finding from `audit-pr.ps1` AND inspect the full `git diff` ag
 
 ## Step 3: Write the PR Audit & Ready-to-Paste PR Description
 
-Create `.saqifa-work/<service-slug>/11-pr-audit-and-description.md` (or `.saqifa-work/pr-audit-<branch-slug>.md` if run standalone) containing:
+Create `.saqifa-work/<service-slug>/12-pr-audit-and-description.md` (or `.saqifa-work/pr-audit-<branch-slug>.md` if run standalone) containing:
 1. **Audit Verdict:** `READY FOR PR` (0 blocking findings) OR `ACTION REQUIRED — FIX BLOCKING ITEMS FIRST` (with exact count).
 2. **Findings Table:** `Severity (BLOCKING / ADVISORY) | Category | File:Line | Rule Violated | Exact Fix Required`.
 3. **10-Category MBMU Compliance Scorecard** (`PASS / FAIL / N/A`).
@@ -106,7 +110,7 @@ Present:
 1. **Audit Verdict & Executive Summary** (blocking count, advisory count, scorecard highlights).
 2. Every **BLOCKING** finding inline (with `file:line` and concrete fix) so the developer can resolve them immediately.
 3. The **Ready-to-Paste PR Description** inline (or note that it is ready once blocking items are fixed).
-4. Path to `.saqifa-work/<service-slug>/11-pr-audit-and-description.md`.
+4. Path to `.saqifa-work/<service-slug>/12-pr-audit-and-description.md`.
 
 ---
 
@@ -116,4 +120,4 @@ End your response with:
 
 > ### Pipeline Complete
 > - If **BLOCKING findings > 0**: fix them, re-run **`/saqifa-skills:verify-and-debug`** if behavior changed, then re-run **`/saqifa-skills:prepare-pr`** until verdict is `READY FOR PR`.
-> - If **READY FOR PR**: open your Pull Request using the generated description in `.saqifa-work/<service-slug>/11-pr-audit-and-description.md`, tag the secondary owner (and Platform Owner if `ocelot.json` / `BusinessShared` / `CoreAPI` changed), and share `10-user-guide-ar.md` with operations!
+> - If **READY FOR PR**: open your Pull Request using the generated description in `.saqifa-work/<service-slug>/12-pr-audit-and-description.md`, tag the secondary owner (and Platform Owner if `ocelot.json` / `BusinessShared` / `CoreAPI` changed), and share `11-user-guide-ar.md` with operations!

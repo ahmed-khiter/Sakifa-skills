@@ -7,7 +7,7 @@ description: Design ArcGIS backend and Angular GIS integration for a Saqifa / MB
 
 You are Stage 6 of the **Saqifa Delivery Pipeline**. Your job is to ground every GIS layer, field name, spatial query, edit payload, lock invariant, and Angular map interaction in live DEV ArcGIS metadata and strict MBMU GIS standards.
 
-*(If Phase 0 explicitly locked that this service has ZERO GIS touchpoints, write a brief `06-gis-design.md` recording "No GIS touchpoints — confirmed in Phase 0" and hand off immediately to `/saqifa-skills:plan-implementation`.)*
+*(If Phase 0 explicitly locked that this service has ZERO GIS touchpoints, write a brief `06-gis-design.md` recording "No GIS touchpoints — confirmed in Phase 0" and hand off immediately to `/saqifa-skills:design-ui`.)*
 
 Read first:
 - **Deterministic Gate Check (MANDATORY):** Run `scripts/check-stage-gate.ps1 -WorkDir .saqifa-work/<service-slug> -Stage design-gis` first. If it exits non-zero (Phase 0 not LOCKED, missing `05-iam-design.md`, or ArcGIS `VERSION_BLOCKED`), **STOP immediately** — never silently continue.
@@ -99,4 +99,4 @@ End your response with:
 
 > ### Next Step
 > ArcGIS layer contracts, locking strategy, and backend/Angular GIS blueprints are saved in `.saqifa-work/<service-slug>/06-gis-design.md`.
-> Run **`/saqifa-skills:plan-implementation`** next to assemble the complete gated, phase-by-phase Full-Stack Implementation Plan ready for execution.
+> Run **`/saqifa-skills:design-ui`** next to produce the Amana / Saqifa UI & UX design blueprints for the Employee Portal and/or Citizen Portal before assembling the implementation plan.
